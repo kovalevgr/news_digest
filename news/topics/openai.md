@@ -4,12 +4,16 @@ aliases:
   - Open AI
 sources:
   - https://openai.com/news/rss.xml
-updated: 2026-11-23
+updated: 2026-11-24
 ---
 
 MOC page for **OpenAI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W47
+
+- **2026-11-24** — [GPT-6 models demonstrate intrinsic protein-design capabilities](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/) — OpenAI shows GPT-6 models designing protein structures/sequences via reasoning and code alone; with partner Onava, 35 of 322 designed minibinders (10.9%) bound their targets across five targets. Backfilled: missed by the 2026-11-27/28 gap-scrapes, confirmed today via primary source.
+- **2026-11-24** — [Searching for distant planets with Astra](https://openai.com/index/searching-for-distant-planets-with-astra/) — Amateur astronomers use Codex and Astra to search public telescope data for exoplanet candidates; one search of ~100,000 Kepler stars yielded 2 candidates confirmed by a SETI Institute astronomer, another of ~19M stars yielded 49 first-pass candidates. Backfilled: missed by the 2026-11-27/28 gap-scrapes, confirmed today via primary source.
+- **2026-11-23** — [OpenAI and Cisco introduce Shirudo](https://openai.com/index/introducing-shirudo/) — OpenAI and Cisco launch Shirudo, an open-source eBPF-based runtime for applying temporary security "shields" to running Linux systems while patches are prepared; a Codex-generated shield blocked a Java4Shell exploit against a live Elasticsearch service without a restart. Backfilled: missed by the 2026-11-27/28 gap-scrapes, confirmed today via primary source.
 
 - **2026-11-22** — [Perplexity and Intelligence](https://openai.com/index/perplexity-and-intelligence/) — OpenAI Chief Scientist Jakub Pachocki proposes perplexity (cross-entropy loss) as a shared industry metric for tracking capability and grounding safety-pacing agreements between labs; publishes OpenAI's own internal perplexity curve from GPT-3.5 onward. Found via gap-scrape (WebFetch — openai.com/news listing).
 - **2026-11-20** — [MedChemBench: Benchmarking AI for medicinal chemistry](https://openai.com/index/introducing-medchembench/) — OpenAI introduces MedChemBench, a 99-problem benchmark drawn from 117 published papers/patents testing AI reasoning about medicinal chemistry; GPT-6.2 Astra scores highest at 84.5% at max reasoning effort. Found via gap-scrape (WebFetch — openai.com/news listing).

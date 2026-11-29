@@ -9261,3 +9261,69 @@ latent-space/reddit/personal-domain-allowlist blockages, all already flagged rep
 runs.
 
 Commit: `news: radar run 2026-11-29 (+9 items, 2 highlights, Linear unavailable)`.
+
+## 2026-11-29 06:0x UTC — daily — ok (+3 items, 1 company fresh, Linear unavailable)
+
+**Branch note.** Session started with HEAD detached at `c0f97d0` (tip of this morning's radar
+run) and local `main` stale at `149b59f`; `git fetch origin main` confirmed `origin/main` was
+already at `c0f97d0` (same recurring stale-container-snapshot pattern as every daily/radar run
+since 2026-11-19) — checked out `main` and fast-forwarded (13 commits, no divergence/missing
+work).
+
+`fetch_feeds.py` ran clean (exit 0, confirmed HTTP 304 on nvidia and huggingface). Window since
+`2026-11-28T04:01 UTC` (last successful daily run: 2026-11-28 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebFetch openai.com/news listing) | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news) | - |
+| google-deepmind | rss | 0 | yes (WebFetch deepmind.google/blog listing) | - |
+| google-research | rss | 0 | yes (WebFetch research.google/blog listing) | - |
+| microsoft | rss | 0 | yes (WebFetch microsoft.com/en-us/research/blog listing) | - |
+| nvidia | rss | 0 | no (confirmed HTTP 304 not-modified) | - |
+| xai | jina | 0 | yes (anonymous Jina — worked cleanly this run) | - |
+| mistral | rss | 0 | yes (WebFetch mistral.ai/news listing) | - |
+| huggingface | rss | 0 | no (confirmed HTTP 304 not-modified) | - |
+| cursor | rss | 0 | yes (WebFetch cursor.com/changelog listing) | - |
+| perplexity | jina | 0 | yes (Jina 403 AbuseAlleviation, anonymous access blocked — see Transport notes) | - |
+
+Totals: 3 items, 1 company fresh (openai) — 9 gap-scrapes attempted (openai, anthropic,
+google-deepmind, google-research, microsoft, xai, mistral, cursor, perplexity); nvidia/huggingface
+skipped per the established 304 precedent.
+
+**OpenAI — gap-scrape found 3 items the prior two runs missed.** TIER-1 rss returned zero fresh
+with no 304, so one fallback was made: WebFetch of the `openai.com/news` listing surfaced three
+posts — "GPT-6 models demonstrate intrinsic protein-design capabilities" (Nov 24; with partner
+Onava, 35/322 designed minibinders bound their targets across five targets), "Searching for
+distant planets with Astra" (Nov 24; amateur astronomers Kevin Bond and Ethan Byrd used Codex +
+Astra on public telescope data, yielding 2 SETI-confirmed Kepler candidates and 49 first-pass
+candidates from ~19M stars, one forwarded to TESS researchers), and "OpenAI and Cisco introduce
+Shirudo" (Nov 23; an open-source eBPF runtime for temporary security "shields" on running Linux
+systems, demoed blocking a Java4Shell exploit against a live Elasticsearch service without a
+restart). None of the three appeared in the 2026-11-27 or 2026-11-28 daily gap-scrapes of the same
+listing page (both logged 0 found for openai) — treated as backfills, confirmed today against the
+primary source, written to `topics/openai.md` + three artifacts under their original publish
+dates.
+
+**Anthropic / Google DeepMind / Google Research / Microsoft / Mistral / Cursor / xAI — gap-scrape
+came up empty.** Each fallback (WebFetch or Jina) confirmed the newest listed post is already
+captured in `topics/`; nothing new in-window.
+
+**Perplexity — Jina blocked, WebSearch fallback found nothing verifiable.** Anonymous Jina
+returned HTTP 403 `AbuseAlleviationError` (domain-wide block on `www.perplexity.ai`, unrelated to
+this run, until ~06:25 UTC today) — `JINA_API_KEY` still not set, per the established failure
+mode. Per the recipe's fallback, ran a WebSearch last-resort; it surfaced only secondary coverage
+(a revenue-milestone writeup, a Japanese recap of "Perplexity Teammates" from Nov 4-6) with no
+confirmable primary-source URL/date for an in-window item, so nothing was added — never invent
+facts without a source. Owner's manual check of the hub once Jina/the key is available would
+close this gap.
+
+**NVIDIA / Hugging Face — skipped gap-scrape (304-confirmed, per established precedent).** Both
+returned a server-confirmed HTTP 304 not-modified on the TIER-1 feed.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **98 days**). No
+News-digest cards created; today's 3 items are fully covered in `topics/openai.md` and the three
+new artifacts, to be backfilled to Linear once reconnected.
+
+Commit: `news: daily run 2026-11-29 (+3 items, 1 company fresh, Linear unavailable)`.
