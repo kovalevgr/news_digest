@@ -9136,3 +9136,128 @@ new-but-likely-transient deepmind rss TRAP (worth a human glance, not urgent —
 covered the company this run).
 
 Commit: `news: daily run 2026-11-28 (+0 items, 0 companies fresh, Linear unavailable)`.
+
+## 2026-11-29 05:0x UTC — radar — ok (+9 items, 2 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-11-28T03:03 UTC` (last successful radar
+run: 2026-11-28 05:0x UTC).
+
+**Branch note.** Session started with HEAD detached at `65c810f` (yesterday's daily-run tip);
+local `main` was stale at `149b59f` while `origin/main` was already at `65c810f` — same recurring
+stale-container-snapshot pattern as every run since 2026-11-19. Fixed by checking out `main` and
+fast-forwarding to `origin/main` (12 commits, no divergence/missing work).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | 0 |
+| inference-infra | 0 | 0 | 0 |
+| oss-ml-systems | 0 | 0 | 1 (eleuther HTTP 404) |
+| bigtech-eng | 0 | 0 | 0 |
+| research-institutes | 0 | 0 | 0 |
+| technical-newsletters | 0 | 0 | 0 |
+| practitioner-blogs | 1 | 1 | 1 (latent-space proxy-tunnel 403) |
+| youtube | 3 | 2 | 0 |
+| community | 22 | 6 | 1 (reddit HTTP 404) |
+| mistral-watch | 0 | 0 | 0 |
+
+Totals: 26 raw candidates, 9 confirmed, 3 source errors.
+
+**Repeat failure modes, no new ones.** `eleuther` HTTP 404 again (sixth run in a row — the feed
+URL has very likely moved/retired; still worth the owner's manual check of `blog.eleuther.ai`).
+`latent-space` (`https://www.latent.space/feed`) failed with the same proxy-tunnel 403 as every
+recent run — standing allowlist gap, not site-side. `reddit` HTTP 404 again (same shape as the
+last two runs, not the usual 429) — one-fetch/day, no retry per policy.
+
+**Dedup (2 cross-run, several cross-feed).** `facebook/sam-3d-body-dinov3` (HF trending models)
+resurfaced today's trending snapshot with the identical canonical URL already written to
+`community.md` under this week's heading (2025-11-17 dated entry, verified 2026-11-23ish run) —
+same story, dropped on canonical-URL match. `yt-gpu-mode`'s fresh item
+(`https://www.youtube.com/watch?v=YGLXuyaq_sI`, titled "Helion: High-Level Kernel Programming Meets
+Agents and Megakernels") is the **same video ID** already in `youtube.md` since 2026-11-19
+(titled "Helion: Megakernels and the CuTe backend" then) — the channel appears to have retitled
+the video, which re-bumped its feed `published` timestamp; dropped on canonical-URL match
+regardless of the title change. It is also plausibly the edited-cut counterpart of the raw
+"Lecture 124: Helion High-Level Kernel Programming Meets Agents and Megakernels" livestream logged
+2026-11-27 (same GPU MODE talk, different video ID) — either reading points to the same drop.
+Within `community`'s 22 raw candidates, several Show-HN stories were returned by 2-4 of the
+`hn-show-*` keyword feeds at once (`WebBrain` by rag/mcp/agents, `bouncemarket` by ai50/rag,
+`Venndetta`/`Pippin`/`Fleetlayer` by rag/agents) — each triaged once, not re-counted per feed.
+
+**community (6/22 confirmed).** Triage drops, all off-topic/consumer-app false positives via the
+broad HN keyword searches (same recurring pattern as prior runs): `Show HN: I made a tiny live
+replica of SFO`, `Show HN: bouncemarket` (prediction-market game; AI traders mentioned but the
+story is the game, not the AI), `Show HN: Venndetta` (trivia game), `Show HN: Archive95` (web
+archive, no AI), `Show HN: Luciole Mono` (terminal font), `Show HN: unLAB.run` (homelab/virtualization
+tool, no AI angle), `Show HN: DragDropMath` (math-learning tool) — none are AI/technical content,
+all dropped per the technical bar. `Show HN: Pippin – Message your agents from any device` — agent
+in the name but the substance is a thin QR-code messaging relay with no technique disclosed;
+dropped as low-effort/consumer, not builder-relevant. `facebook/sam-3d-body-dinov3` dropped as a
+cross-run duplicate (see Dedup above).
+
+Confirmed, in brief: `Show HN: WebBrain – Open-source browser agent for local LLMs` — verified via
+`git clone` (README), a real GPL-3.0 browser-extension agent with Ask/Act/Dev permission modes and
+genuine multi-backend local-model support (llama.cpp/Ollama/vLLM/SGLang/LM Studio/etc.),
+`highlight`. `ai-sage/GigaChat4-708B-A41B` (HF trending models) — verified via WebFetch, Sber's
+708B/41B-active flagship MoE, MIT-licensed, with transparent before/after numbers vs. its
+predecessor and named competitors (DeepSeek V4 Flash, Qwen 3.5 397B), `highlight`. `Show HN:
+Fleetlayer – Framework for running many AI agents on multiple machines` — `fleetlayer.ai` is
+outside this session's network allowlist (WebFetch DNS failure), kept on the HN text only; HIGH
+fit by topic (multi-agent orchestration, born from parallel-Claude-Code-session pain) but out of
+highlight consideration for the unverified transport. `GGUF LLM Models with Hidden Malware on
+Hugging Face Reached 2400 Victims` — `malspark.com` outside the allowlist (WebFetch DNS failure),
+kept on title/engagement only (289 pts/91 comments, exceptionally high for this file); an
+AI-supply-chain-security story on this file's core distribution channel (HF/GGUF), flagged for the
+owner's attention despite the unverified transport and no exact-topic match in `interests.md`.
+`Knuth: Moratorium on Bug Reports` (lobste.rs, tags ai/art) — `www-cs-faculty.stanford.edu` outside
+the allowlist (WebFetch DNS failure); kept on title/tags only — the lobsters `ai` tag implies the
+bug reports in question are AI-generated, but this run could not confirm that framing, flagging
+the ambiguity explicitly. `HuggingFaceSwarms/PyBot` (HF trending Spaces) — WebFetch succeeded but
+the page surfaced no description/SDK, only status and like count; kept on org-name guess only
+(LOW-MEDIUM fit, "HuggingFaceSwarms" suggests multi-agent adjacency).
+
+**youtube (2/3 confirmed).** `Autocomplete for Actions: System One from the UI to the DB — Scott
+Roberts, Workday` and `Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo` (both AI
+Engineer-channel talks) kept — WebFetch returned only YouTube's navigation shell on the latter
+(standing transport limitation, no transcript ever recovered from a watch page in this file's
+history); both title/channel-only. HIGH fit on the LLM-judge talk ("Evals in practice"),
+MEDIUM-HIGH on the autocomplete talk ("context engineering"). Neither promoted to highlight for
+lack of verified substance. Third fresh item (`yt-gpu-mode` Helion) dropped as a cross-run
+duplicate (see Dedup above).
+
+**practitioner-blogs (1/1 confirmed).** `Code-driven AI illustrations are more useful than images
+from dedicated image models` (Simon Willison) — verified via WebFetch, full technical detail
+(Gemini 4 Neon SVG-poster worked example, code-vs-bitmap tradeoffs, named tools) but no actual code
+shown in the post (prompts only); MEDIUM fit — practitioner-voice technique observation adjacent to
+"Reproducible techniques," not a core agent/local-model/MCP hit, not promoted to highlight on fit.
+
+**VERIFY SUBSTANCE.** Succeeded: `webbrain-one/webbrain` via `git clone` (README, full detail);
+`ai-sage/GigaChat4-708B-A41B` via WebFetch (full model-card detail); `simonwillison.net` post via
+WebFetch (full detail); `HuggingFaceSwarms/PyBot` via WebFetch (page loaded, no description
+present). Transport blocked (DNS/allowlist failures, no retry attempted — same standing
+personal-domain-allowlist gap flagged in prior runs): `fleetlayer.ai`, `malspark.com`,
+`www-cs-faculty.stanford.edu`. YouTube watch-page nav-shell-only (standing limitation):
+`DQwcuXgAIA0`.
+
+2 top picks marked `highlight` today: `webbrain-one/webbrain` (a real, inspectable multi-backend
+local-model browser agent — direct hit on two HIGH-interest buckets at once) and
+`ai-sage/GigaChat4-708B-A41B` (a major open-weight flagship release with transparent competitor
+benchmarks). A quieter day than the recent run of 11-13-item days — the 22 raw `community`
+candidates were unusually consumer-app-heavy (8 dropped Show HN stories), and three of the
+day's strongest-by-topic candidates (Fleetlayer, the GGUF-malware story, Knuth/lobsters) all hit
+the personal-domain network-allowlist gap and stayed unverified. Silent categories today (0 raw
+candidates): lab-engineering, inference-infra, oss-ml-systems (one error only), bigtech-eng,
+research-institutes, technical-newsletters, mistral-watch (silent again, consistent with Mistral's
+~23+ day quiet stretch already noted in the daily company run).
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **97 days**). No
+review-queue cards created; today's 9 items are fully covered in `radar/community.md`,
+`radar/youtube.md` and `radar/practitioner-blogs.md` and should be backfilled to Linear once
+reconnected.
+
+No push notification sent via the owner-facing channel for this run: a normal, fully-sourced day
+with 2 solid highlights and no new failure mode beyond the standing Linear/eleuther/
+latent-space/reddit/personal-domain-allowlist blockages, all already flagged repeatedly in prior
+runs.
+
+Commit: `news: radar run 2026-11-29 (+9 items, 2 highlights, Linear unavailable)`.
