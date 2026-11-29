@@ -9327,3 +9327,74 @@ News-digest cards created; today's 3 items are fully covered in `topics/openai.m
 new artifacts, to be backfilled to Linear once reconnected.
 
 Commit: `news: daily run 2026-11-29 (+3 items, 1 company fresh, Linear unavailable)`.
+
+## 2026-11-29 07:1x UTC — weekly digest 2026-W48 — ok (Linear unavailable)
+
+**Scope.** ISO week 2026-W48 = 23–29 November. Read all `topics/*.md`, all 18 matching
+`artifacts/` card blocks, this week's `## 2026-W48` sections of all 10 `radar/*.md` files, and
+`radar/deep/`.
+
+**SCOPE ANOMALY — the W48 items are filed under `## 2026-W47`.** No `topics/*.md` file has a
+`## 2026-W48` heading: the daily runs of 11-23/24/25/26 appended their items under the still-open
+`## 2026-W47` heading and explicitly deferred the roll decision to this digest (see the
+2026-11-26 entry: "continuing that established precedent rather than rolling to a strict-ISO
+`## 2026-W48` unilaterally"). Naive heading-based scoping would therefore have produced an EMPTY
+W48 digest while 17 in-window items sat in the files. This run scoped **by publication date**
+instead: 17 items dated 11-23 … 11-26, zero dated 11-27/28/29 (material collected those days had
+earlier publish dates). The `topics/` files were NOT restructured — a 12-file edit is the owner's
+call and the real fix belongs in the daily run's heading logic (`workflow.md` step 5 WRITE STATE),
+not in a post-hoc digest. Flagged to the owner in the digest body and by push notification.
+
+**One backfill item added (18th).** `openai.com/index/perplexity-and-intelligence/` is dated
+11-22 (W47) but was collected by a daily run AFTER the W47 digest was generated on 11-22, so it
+never appeared there — verified mechanically: its URL is absent from
+`news/weeks/2026-W47/summary.md`. Included here under its real date with an explicit
+*backfill за W47* marker, per the same precedent the W47 digest used for the two Perplexity items
+dated 11-11/11-12. Not silently reshuffled.
+
+**Written.** `news/weeks/2026-W48/summary.md` (new — no prior file for this week, so a fresh
+write, not a regeneration): 18 items, 6 companies fresh, 11 tracked. Verified mechanically before
+commit — the 18 item URLs in the digest are a 1:1 set match against the 18 in-window URLs in
+`topics/*.md` (no additions, no omissions, no duplicates); all 12 wikilinks resolve to existing
+`topics/` pages. 11 items marked ⭐ per the Linear High(2) priority rubric, each carrying 3–4
+trimmed `**Деталі:**` bullets.
+
+**Coverage.** Fresh: huggingface (5), openai (4 incl. the backfill), nvidia (3),
+google-deepmind (2), google-research (2), perplexity (2). Silent and reported silent, not padded:
+anthropic, microsoft, xai, mistral, cursor. Cohere remains out of the tracked 11 (cut 2026-08-08).
+
+**Radar week.** 72 items under the `## 2026-W48` headings across 7 of 10 categories, 15
+highlights. 65 of 72 dated in-window; 7 dated earlier (oldest 2025-11-17) — HF-trending
+resurfacing of older releases, noted in the digest as a published-vs-collected distinction.
+Top-3: ERNIE 5.5 Flash 102→1074 tok/s on SGLang (open HALOps kernels), Ternary-Bonsai-2.5-27B
+ternary quantization (5.93GB vs 53.8GB FP16, SWE-bench Verified 75.6 vs 80.6), Simon Willison's
+three-inflection-points essay. Also called out: an Inkling 2 Mini community pickup wave (≥5
+independent derivatives in one week) that the company half of the digest shows from the other side
+via the llama.cpp AMD dashboard. **Deep dives this week: 0** — `radar/deep/` still holds only
+`TEMPLATE.md`; the routine feeds on `hot`-labeled cards and Linear has been down, so the final
+pipeline stage starves end-to-end. `hot` vs expired: unmeasurable, no review queue exists.
+
+**File defect noted (not fixed).** `radar/community.md` has the `## 2026-W48` heading TWICE
+(lines 1045 and 1063) — a radar run added a second heading instead of appending under the first.
+Cosmetic; no content lost. Recorded in the digest's radar section.
+
+**Linear: UNAVAILABLE this run** — reconnecting to the Linear MCP server with its existing sign-in
+was refused again; the owner needs to sign in and a non-interactive scheduled session cannot
+complete the OAuth flow (`plugin:design:linear` separately failed with `ERR_PROXY_TUNNEL`, proxy
+403). Steps 4 (DIGEST CARD) and 5 (Close the board week) of THE WEEKLY DIGEST were therefore
+**not performed**: no `📰 Тижневий дайджест 2026-W48` card in "News digest", no Todo→Done
+close-out for this week's stories, no Radar review-queue cleanup. Running since 2026-08-24 —
+**98 days, 14 weeks**. Owner action needed (unchanged): reconnect the Linear connector
+(claude.ai Settings → Connectors) or authorize it via `/mcp` in an interactive session. Digest
+delivered to the owner by push notification instead.
+
+**Week gap status.** `news/weeks/2026-W47/summary.md` exists, so W48 follows W47 without a hole.
+The older `news/weeks/2026-W45/` gap is still open and can be backfilled by a separate run.
+
+**Collection notes.** Standing failure modes only: `perplexity.ai` anonymous Jina
+`403 AbuseAlleviationError` with `JINA_API_KEY` still unset (two Perplexity posts did land on
+11-25 during a brief window when Jina opened), and the OpenAI `category_keep` filter dropping
+substantive `Science`-tagged posts for the fourth time — three of this week's four OpenAI items
+arrived only via listing gap-scrape, not RSS. Worth the owner's eye.
+
+Commit: `news: weekly digest 2026-W48`.
