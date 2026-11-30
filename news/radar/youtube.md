@@ -1,6 +1,6 @@
 ---
 category: youtube
-updated: 2026-11-27
+updated: 2026-11-30
 ---
 
 # Radar: youtube
@@ -124,3 +124,9 @@ All 7 `yt-*` feeds recovered today after HTTP 404 on every channel for the 3rd r
 - **2026-11-27** — [The Paradox of Random Noise and Algorithmic Statistics #shorts](https://www.youtube.com/shorts/4HGQvNT8guw) — ML Street Talk Short on algorithmic statistics (Kolmogorov-style two-part-code framing) and randomness. Title/channel only, Shorts format, no transcript fetched. LOW-MEDIUM fit — theoretical-ML adjacent, no exact match in `interests.md`'s named buckets; kept for MLST's track record of substantive shorts, out of highlight consideration for the thin, unverified format.
 - **2026-11-28** — [Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday](https://www.youtube.com/watch?v=5hhlNHRVxB4) — AI Engineer-channel conference talk by Scott Roberts (Workday) on action-level autocomplete propagating from UI interactions down to the database layer. Title/channel only, no transcript fetched (standing YouTube watch-page transport limitation). MEDIUM-HIGH fit — "AI agents in practice: context engineering," an applied enterprise-systems angle.
 - **2026-11-28** — [Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo](https://www.youtube.com/watch?v=DQwcuXgAIA0) — AI Engineer-channel conference talk by Brian Kennedy (ZoomInfo) on LLM-as-judge evaluators themselves hallucinating. Title/channel only, no transcript fetched. HIGH fit — direct hit on "Evals in practice: how people actually measure agents and models."
+
+## 2026-W49
+
+- **2026-11-29** — [The True Cost of AI Coding — Scott Tolinski, Syntax](https://www.youtube.com/watch?v=6zJIyE-Wy_8) — AI Engineer-channel conference talk by Scott Tolinski (Syntax podcast) on the real costs (time, money, quality) of AI-assisted coding. YouTube blocked WebFetch with a bot-check redirect — title/channel only, no transcript fetched. HIGH fit on title/speaker — direct hit on "AI agents in practice: coding agents" — out of highlight consideration for the unverified content.
+- **2026-11-29** — [Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley](https://www.youtube.com/watch?v=438fSpJ-FjE) — AI Engineer-channel conference talk by Frank Coyle (UC Berkeley) on using ontologies to constrain/guardrail agent behavior. YouTube blocked WebFetch with a bot-check redirect — title/channel only, no transcript fetched. MEDIUM-HIGH fit — "AI agents in practice: agent harnesses, context engineering" — an academic framing rather than a shipped technique; out of highlight consideration for the unverified content.
+- **2026-11-29** — [Qwenputer: A Computer Inside an LLM — Yohei Nakajima, Untapped Capital](https://www.youtube.com/watch?v=FE8To1gW1Jw) — Latent Space-channel talk by Yohei Nakajima (BabyAGI; Untapped Capital) on running a simulated/virtual computer inside an LLM's own generation. YouTube blocked WebFetch (redirected to a Google bot-check page) — title/channel only, no transcript fetched. HIGH fit on title/speaker — direct hit on "AI agents in practice" + "Reproducible techniques WITH CODE" if the talk ships code — out of highlight consideration for the unverified content.

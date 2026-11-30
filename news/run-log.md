@@ -9398,3 +9398,108 @@ substantive `Science`-tagged posts for the fourth time — three of this week's 
 arrived only via listing gap-scrape, not RSS. Worth the owner's eye.
 
 Commit: `news: weekly digest 2026-W48`.
+
+## 2026-11-30 05:0x UTC — radar — ok (+5 items, 0 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-11-29T03:03 UTC` (last successful radar
+run: 2026-11-29 05:0x UTC).
+
+**Branch note.** Session started with HEAD detached at `cf9cd60` (yesterday's weekly-digest tip);
+local `main` was stale at `149b59f` while `origin/main` was already at `cf9cd60` — same recurring
+stale-container-snapshot pattern as every run since 2026-11-19. Confirmed via `git fetch
+origin main`: no divergence, `origin/main` matches the detached HEAD exactly, nothing missing.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | 0 |
+| inference-infra | 0 | 0 | 0 |
+| oss-ml-systems | 0 | 0 | 1 (eleuther HTTP 404) |
+| bigtech-eng | 0 | 0 | 0 |
+| research-institutes | 0 | 0 | 0 |
+| technical-newsletters | 0 | 0 | 0 |
+| practitioner-blogs | 0 | 0 | 1 (latent-space proxy-tunnel 403) |
+| youtube | 3 | 3 | 0 |
+| community | 19 | 2 | 1 (reddit HTTP 429) |
+| mistral-watch | 0 | 0 | 0 |
+
+Totals: 22 raw candidates, 5 confirmed, 3 source errors.
+
+**Repeat failure modes, no new ones.** `eleuther` HTTP 404 again (seventh run in a row — the feed
+URL has very likely moved/retired; still worth the owner's manual check of `blog.eleuther.ai`).
+`latent-space` (`https://www.latent.space/feed`) failed with the same proxy-tunnel 403 as every
+recent run — standing allowlist gap, not site-side. `reddit` HTTP 429 this time (back to the usual
+shape after yesterday's one-off 404) — one-fetch/day, no retry per policy.
+
+**Dedup (4 cross-run).** Four of today's `community` candidates are exact canonical-URL repeats of
+items already written to `radar/community.md` under last week's `## 2026-W48` heading (dated
+2026-11-29, from yesterday's radar run): `Show HN: WebBrain – Open-source browser agent for local
+LLMs` (surfaced again via `hn-show-mcp`/`hn-show-rag`/`hn-show-agents`), `Show HN: Fleetlayer –
+Framework for running many AI agents on multiple machines` (via `hn-show-rag`/`hn-show-agents`),
+`GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims` (via `hn-trend-llm`),
+and `nari-labs/Qwen3.8-27B-NariQ-GGUF` (via `hf-trending-models`' snapshot-diff — it re-entered
+today's trending snapshot after yesterday, trending score 132→93, likes 162→321). All four
+dropped on canonical-URL match against the target file; none re-added. Verification work already
+done on WebBrain and NariQ before the dedup check landed (git-clone README, WebFetch model card
+respectively) only confirmed they match what's already in the file — no new information, no
+wasted write.
+
+**community (2/19 confirmed).** Triage drops, all off-topic/consumer-app false positives via the
+broad HN keyword searches (same recurring pattern as prior runs): `Show HN: I made a tiny live
+replica of SFO` (flight-sim toy, no AI content despite the `ai50` tag match), `Show HN: Venndetta`
+(trivia game), `Show HN: Archive95` (web archive, no AI), `Show HN: Luciole Mono` (terminal font,
+"vibe-clauded" mention only), `Show HN: unLAB.run` (homelab/unkernel tool, no AI angle) — none are
+AI/technical content, all dropped per the technical bar. `Show HN: Pippin – Message your agents
+from any device` resurfaced (published 2026-11-28, now inside the window) — same item this file's
+owner-facing judgment already dropped yesterday as a thin, low-effort QR-code messaging relay with
+no technique disclosed; dropped again for consistency, not re-litigated. `cfahlgren1/slack-moji`
+(HF trending Spaces) dropped as a novelty app (Slack emoji generator), no technical substance.
+
+Confirmed, in brief: `Show HN: Flat fee inference limited by speed, not tokens` (wideband.dev) —
+`wideband.dev` is outside this session's network allowlist (WebFetch DNS failure), kept on the HN
+post's text only; MEDIUM fit — direct hit on "Local/self-hosted models: serving cost/perf" by
+topic, but a pricing-model pitch rather than a technical build as described, out of highlight
+consideration for the unverified transport. `inclusionAI/Ming-Image-0.2-Design` (HF trending
+models) — not independently verified beyond the trending listing (outside the verification cap);
+a text-to-image release, LOW fit (image generation sits outside `interests.md`'s named buckets),
+kept for budget headroom since no stronger candidate needed cutting this run.
+
+**youtube (3/3 confirmed).** `The True Cost of AI Coding — Scott Tolinski, Syntax`, `Ontologies as
+Guardrails for Agents — Frank Coyle, UC Berkeley` (both AI Engineer-channel talks), and `Qwenputer:
+A Computer Inside an LLM — Yohei Nakajima, Untapped Capital` (Latent Space channel) — all kept on
+title/channel only; YouTube blocked WebFetch on all three with its standing bot-check/consent-page
+redirect (same transport limitation noted in every prior run touching a YouTube watch page). HIGH
+fit on title/speaker for the coding-cost talk ("AI agents in practice: coding agents") and the
+Qwenputer talk ("AI agents in practice" + "Reproducible techniques WITH CODE" if the talk ships
+code); MEDIUM-HIGH on the ontologies talk (academic framing of agent guardrails/context
+engineering). None promoted to highlight for lack of verified substance.
+
+**VERIFY SUBSTANCE.** Attempted on the 4 highest-scored candidates before the dedup check caught
+them: `webbrain-one/webbrain` via `git clone` (README, full detail — matches the file's existing
+2026-11-29 entry), `nari-labs/Qwen3.8-27B-NariQ-GGUF` via WebFetch (full model-card detail —
+matches the file's existing 2026-11-20 entry). Transport blocked (DNS/allowlist failures, no retry
+attempted — same standing personal-domain-allowlist gap flagged in every recent run):
+`malspark.com`, `fleetlayer.ai` (both also cross-run duplicates — see Dedup above),
+`wideband.dev`. YouTube watch-page redirect/bot-check-only (standing limitation): all three of
+today's confirmed videos.
+
+**0 top picks marked `highlight` today.** Every candidate that scored HIGH on owner-fit was either
+a cross-run duplicate of an already-highlighted item (WebBrain, NariQ) or hit a transport block
+before substance could be confirmed (wideband.dev) or is a YouTube watch page this file has never
+been able to read past the nav shell. Zero highlights is a valid, non-padded outcome per workflow
+policy, not a failure — the underlying signal (local-model quantization, agent browser tooling)
+was already captured and highlighted yesterday. Silent categories today (0 raw candidates):
+lab-engineering, inference-infra, oss-ml-systems (one error only), bigtech-eng,
+research-institutes, technical-newsletters, mistral-watch (silent again, consistent with Mistral's
+ongoing quiet stretch already noted in the daily company run).
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **98 days**). No
+review-queue cards created; today's 5 items are fully covered in `radar/community.md` and
+`radar/youtube.md` and should be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: a quiet, fully-sourced day
+with 0 highlights (the two strongest candidates both turned out to be yesterday's items resurfacing)
+and no new failure mode beyond the standing Linear/eleuther/latent-space/personal-domain-allowlist
+blockages, all already flagged repeatedly in prior runs.
+
+Commit: `news: radar run 2026-11-30 (+5 items, 0 highlights, Linear unavailable)`.
