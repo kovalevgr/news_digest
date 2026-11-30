@@ -9503,3 +9503,58 @@ and no new failure mode beyond the standing Linear/eleuther/latent-space/persona
 blockages, all already flagged repeatedly in prior runs.
 
 Commit: `news: radar run 2026-11-30 (+5 items, 0 highlights, Linear unavailable)`.
+
+## 2026-11-30 06:0x UTC — daily — ok (+0 items, 0 companies fresh, Linear unavailable)
+
+**Branch note.** Session started with local `main` stale at `149b59f` (16 commits behind
+`origin/main`, same recurring stale-container-snapshot pattern as every recent daily/radar run);
+`git fetch origin main` + fast-forward merge brought local `main` to `077b20f` (this morning's
+radar run) before the fetch step, no divergence/missing work.
+
+`fetch_feeds.py` ran clean (exit 0). Window since `2026-11-29T04:01 UTC` (last successful daily
+run: 2026-11-29 06:0x UTC). TIER-1 returned zero fresh candidates for every company — nvidia,
+mistral, and huggingface confirmed HTTP 304 not-modified (skipped gap-scrape per established
+precedent); the remaining 8 all triggered the gap-scrape ladder.
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebFetch openai.com/news listing) | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news) | - |
+| google-deepmind | rss | 0 | yes (WebFetch deepmind.google/blog listing) | - |
+| google-research | rss | 0 | yes (WebFetch research.google/blog listing) | - |
+| microsoft | rss | 0 | yes (WebFetch microsoft.com/en-us/research/blog listing) | - |
+| nvidia | rss | 0 | no (confirmed HTTP 304 not-modified) | - |
+| xai | jina | 0 | yes (anonymous Jina — worked cleanly this run) | - |
+| mistral | rss | 0 | no (confirmed HTTP 304 not-modified) | - |
+| huggingface | rss | 0 | no (confirmed HTTP 304 not-modified) | - |
+| cursor | rss | 0 | yes (WebFetch cursor.com/changelog listing) | - |
+| perplexity | jina→websearch | 0 | yes (Jina 403 AbuseAlleviation, anonymous access blocked; WebSearch fallback found nothing newer/unconfirmable) | - |
+
+Totals: 0 items, 0 companies fresh — 8 gap-scrapes attempted (openai, anthropic, google-deepmind,
+google-research, microsoft, xai, cursor, perplexity), all came up empty in-window; nvidia/mistral/
+huggingface skipped per the 304 precedent.
+
+**All eight gap-scraped companies — fallback confirmed nothing newer than what's already
+captured.** OpenAI's listing's two newest posts (Nov 24, protein-design + Astra exoplanets) match
+the existing `topics/openai.md` entries. Anthropic's newest (`ipo-close`, Nov 20) is already
+captured. Google DeepMind's listing surfaced several November titles (Hydrogen, Carbon, AlphaGenome
+2, AlphaProof Code, Gemini Robotics 2.5, Omni 1.2 Flash, Agentic cheminformatics, Opening weather
+datasets) but every one of them canonical-URL-matches an entry already in `topics/google-deepmind.md`
+dated 2026-11-03 through 2026-11-13 — none newer than the file's existing 2026-11-25 entry.
+Google Research's newest (`verifiable-social-reasoning...`, Nov 25) and Microsoft's newest
+(`tokeneconomizer...`, Nov 16) are both already captured. Cursor's newest changelog entry
+(`voice-chat`, Nov 6) is already captured. xAI's listing (anonymous Jina, no 403 this run) tops
+out at "Building an accounting team with Grok Bot" (Nov 16), already captured — nothing newer.
+
+**Perplexity — Jina blocked again, WebSearch fallback found nothing confirmable newer than the
+existing capture.** Anonymous Jina returned HTTP 403 `AbuseAlleviationError` again (`JINA_API_KEY`
+still not set, standing failure mode). WebSearch surfaced only secondary/aggregator coverage of
+announcements already dated Nov 4–18 (Teammates, Frontier Research, $1B ARR run-rate, Monitor
+API) — all older than the file's existing 2026-11-25 entries, and none with a primary-source
+URL/date confirming anything newer; nothing added, per the never-invent rule.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **99 days**). Moot this
+run regardless: zero new items means nothing to queue.
+
+Commit: `news: daily run 2026-11-30 (+0 items, 0 companies fresh, Linear unavailable)`.
