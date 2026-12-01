@@ -9589,3 +9589,112 @@ No push notification sent: the Linear blockage is a standing, repeatedly-flagged
 the weekly digest), and this run surfaced nothing else new.
 
 Commit: `news: deep dive 2026-11-30 (0 cards, blocked — Linear unavailable)`.
+
+## 2026-12-01 05:0x UTC — radar — ok (+15 items, 3 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-11-30T03:03 UTC` (last successful radar
+run: 2026-11-30 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | 0 |
+| inference-infra | 0 | 0 | 0 |
+| oss-ml-systems | 1 | 1 | 1 (eleuther HTTP 404) |
+| bigtech-eng | 3 | 3 | 0 |
+| research-institutes | 2 | 2 | 0 |
+| technical-newsletters | 1 | 0 | 0 |
+| practitioner-blogs | 1 | 1 | 1 (latent-space proxy-tunnel 403) |
+| youtube | 4 | 2 | 0 |
+| community | 13 | 6 | 1 (reddit HTTP 404) |
+| mistral-watch | 0 | 0 | 0 |
+
+Totals: 25 raw candidates, 15 confirmed, 3 source errors.
+
+**Repeat failure modes, no new ones.** `eleuther` HTTP 404 again (eighth run in a row — the feed
+URL has very likely moved/retired, still worth the owner's manual check of `blog.eleuther.ai`).
+`latent-space` (`https://www.latent.space/feed`) failed with the same proxy-tunnel 403 as every
+recent run — standing allowlist gap, not site-side. `reddit` HTTP 404 this time (a new shape vs.
+yesterday's 429 — likely the same r/LocalLLaMA+LLMDevs multi-subreddit `.rss` endpoint being flaky
+rather than a policy change; one-fetch/day, no retry per policy, will re-check tomorrow).
+
+**Within-run duplicates (2).** `Show HN: Flat fee inference limited by speed, not tokens`
+(wideband.dev) surfaced via both `hn-show-inference` and `hn-show-rag`; `Show HN: Symphony –
+sandboxed coding agents you manage like tickets` surfaced via both `hn-show-rag` and
+`hn-show-agents` — each counted once below.
+
+**Dedup (1 cross-run).** `Show HN: Flat fee inference limited by speed, not tokens`
+(`https://wideband.dev/app?promo=HACKERNEWS`) is an exact canonical-URL repeat of the item already
+written to `radar/community.md` under this week's `## 2026-W49` heading (dated 2026-11-29, from
+yesterday's radar run — engagement grew 18pts/9c → 29pts/39c overnight but it's the same story).
+Dropped, not re-added.
+
+**technical-newsletters (0/1 confirmed).** `semianalysis` — `Cybersecurity Monday: The COVID
+Moment Is Here` — dropped at the pass-1 technical bar: a hardware-market/industry-analysis piece
+on encryption-cracking risk and CVE/breach trends, not a hands-on engineering technique a builder
+would act on (`interests.md`'s explicit LOW/drop bucket for SemiAnalysis finance-and-markets
+posts).
+
+**youtube (2/4 confirmed).** Kept: `Scaling Enterprise AI: Platform Challenges Beyond MCP —
+Utkarsh Shrivastava, Netflix` (HIGH fit, "MCP and the agent-tool ecosystem") and `Proactive Agent
+Engineering — Sydney Runkle, LangChain` (HIGH fit, "AI agents in practice: agent harnesses") — both
+AI Engineer-channel talks, title/channel only (YouTube blocked WebFetch with its standing
+bot-check redirect, confirmed again this run on the LangChain video). Dropped: `Your Brain Is Not
+RAM: Your Personality Is In the Wetware — Viren Jain, Google Research` (Latent Space channel,
+neuroscience/philosophy framing, no clear match to any `interests.md` bucket) and `The creativity
+bottleneck is real` (ML Street Talk YouTube Short — generic motivational-clip title, clickbait
+shape, no technical content to evaluate).
+
+**community (6/13 confirmed).** Kept: `Show HN: Symphony – sandboxed coding agents you manage like
+tickets` (HIGH fit, "AI agents in practice: coding agents"), `DoorDash reduced LLM search costs by
+98% without losing accuracy` (HIGH fit by title/engagement, "serving cost/perf"), `I built an LLM
+where Gemini 4 wrote the initial weights as code` (HIGH fit by title/engagement, "Reproducible
+techniques WITH CODE" if code is actually shared), and three HF trending models —
+`XingChen-AGI/Xing4.1-Preview-NVFP4` (HIGH fit, quantization), `ibm-granite/granite-docling-v2-2b`
+(MEDIUM-HIGH fit, runnable local release), `baidu/Unlimited-SVG` (LOW-MEDIUM fit, novel capability
+outside the named buckets, kept for budget headroom). Dropped: `An Introduction to Probabilistic
+Programming (2021)` (lobsters, score 3 — a years-old arXiv paper resurfacing, not new technique or
+release, evergreen tutorial material rather than news), `higurashi-ai/Haru-4B` (HF trending models,
+99 score but 1,281 likes — an audio-to-audio companion/voice model, consumer-appreciation shape
+rather than builder-technical), and both HF trending Spaces (`ibm-granite/granite-docling-v2-playground`
+— a demo of the already-kept granite-docling-v2-2b model, redundant; `wank3r/H3EROS` — opaque
+name, no description/SDK info surfaced, insufficient signal to confirm AI relevance).
+
+**VERIFY SUBSTANCE.** Attempted on the 4 highest-scored candidates: `lmsys.org/blog/2026-11-30
+-project-iris` via WebFetch (full detail — SGLang's new activation-monitor + per-token
+content-classification safety layers for Reflection's Iris release, concrete architecture and real
+overhead numbers), `github.blog/.../more-agents-fewer-blind-spots...` via WebFetch (full detail —
+Copilot code review's multi-agent voting/aggregation tiers, ReviewBench + 1.4M-PR production
+numbers), `allenai.org/blog/olmicro` via WebFetch (full detail — five open hybrid base LMs with
+1,707 checkpoints, training code, and self-reported benchmarks), `allenai.org/blog/beyond-the-model`
+via WebFetch (partial — page excerpt truncated before describing the three tools beyond Olmicro;
+kept at HIGH fit on topic but out of highlight consideration pending fuller verification). Transport
+blocked (hosts outside this session's network allowlist, no retry attempted):
+`careersatdoordash.com` (also: a curl retry via Bash was denied by the session's own command
+policy, logged as a transport error per workflow policy, not pursued further), `weights-as-code
+.pages.dev`, and the HN discussion thread for the Gemini-4-weights story
+(`news.ycombinator.com` — also outside the allowlist). All three stay regular radar items, out of
+highlight consideration.
+
+**3 top picks marked highlight today** (⭐ in the radar files; Linear's `highlight` label skipped,
+connector unavailable — see below): `Safety monitoring in SGLang` (`oss-ml-systems.md`,
+2026-12-01), `More agents, fewer blind spots: Inside GitHub Copilot code review`
+(`bigtech-eng.md`, 2026-12-01), `Introducing Olmicro` (`research-institutes.md`, 2026-12-01) — all
+three independently verified with concrete architecture/numbers and HIGH owner-fit per
+`interests.md`. Silent categories today (0 raw candidates): lab-engineering, inference-infra,
+mistral-watch.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **100 days**). No
+review-queue cards created; today's 15 items (3 marked ⭐ as would-be top picks) are fully covered
+in `radar/oss-ml-systems.md`, `radar/bigtech-eng.md`, `radar/research-institutes.md`,
+`radar/practitioner-blogs.md`, `radar/youtube.md`, and `radar/community.md`, and should be
+backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the Linear blockage is a
+standing, repeatedly-flagged condition (now 100 days, logged in every run since 2026-08-24 and
+carried in the weekly digest), and otherwise this was a healthy, fully-sourced day with 3
+substantively verified highlights and no new failure mode beyond the standing
+Linear/eleuther/latent-space/personal-domain-allowlist blockages already flagged repeatedly in
+prior runs.
+
+Commit: `news: radar run 2026-12-01 (+15 items, 3 highlights, Linear unavailable)`.
