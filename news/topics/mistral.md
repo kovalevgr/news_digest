@@ -4,10 +4,14 @@ aliases:
   - Mistral
 sources:
   - https://mistral.ai/rss.xml
-updated: 2026-11-06
+updated: 2026-12-01
 ---
 
 MOC page for **Mistral AI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W49
+
+- **2026-11-30** — [Introducing Mistral Multimodal Embed](https://mistral.ai/news/mistral-multimodal-embed/) — Mistral releases Mistral Multimodal Embed ("Clipstral"), a 1.2B-parameter open-weight model (Apache 2.0) embedding images, video and multilingual text into one shared space, leading open models up to 4B params on image/video retrieval.
 
 ## 2026-W45
 

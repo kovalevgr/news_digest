@@ -5,10 +5,18 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-11-27
+updated: 2026-12-01
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W49
+
+- **2026-11-30** — [State of Open Source on Hugging Face: Fall 2026](https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026) — Hugging Face publishes its Fall 2026 ecosystem report: the Hub passed 3M public models, open models now trail the proprietary frontier by 2-5 months, and Chinese labs dominate the most-liked model rankings.
+- **2026-11-30** — [Introducing Olmicro: Small, efficient hybrid models built in the open](https://huggingface.co/blog/allenai/olmicro) — Allen Institute for AI releases Olmicro, five fully open hybrid base language models (275M-2.7B params) with full training data, code, and 1,707 intermediate checkpoints. Same story also radar-tracked under research-institutes (different URL).
+- **2026-11-30** — [Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models) — IBM's Docling team releases Granite Docling V2 (2B and 500M compact VLMs, plus Flash variants) for single-step document-to-structured-data conversion. The 2B model's trending card was already radar-tracked under community (different URL — model card vs. this announcement).
+- **2026-11-30** — [AutoFA: Towards Targeted AI Improvement](https://huggingface.co/blog/nvidia/autofa) — NVIDIA open-sources AutoFA, a toolkit combining a fixed failure taxonomy with a coding-agent discovery loop to explain why models fail on evals, producing far more precise failure-mode detectors than a one-pass baseline.
+- **2026-11-30** — [Edge AI in wonderland](https://huggingface.co/blog/Arm/edge-ai-in-wonderland) — Arm publishes an overview of on-device AI use cases (voice-cloning TTS, offline live translation, e-book narration) built on Arm-optimized models, running on phones and Raspberry Pi with no internet connection required.
 
 ## 2026-W47
 

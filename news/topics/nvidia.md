@@ -4,10 +4,14 @@ aliases:
   - Nvidia
 sources:
   - https://developer.nvidia.com/blog/feed
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 MOC page for **NVIDIA** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W49
+
+- **2026-11-30** — [Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents](https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/) — NVIDIA publishes a tutorial post-training Nemotron 3.5 Super VL into a browser-based computer-use agent via NeMo Gym + NeMo RL (GRPO), raising task success from 50% to 85% on a held-out benchmark.
 
 ## 2026-W47
 

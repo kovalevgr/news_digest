@@ -5,10 +5,14 @@ aliases:
   - Copilot
 sources:
   - https://www.microsoft.com/en-us/research/feed/
-updated: 2026-11-17
+updated: 2026-12-01
 ---
 
 MOC page for **Microsoft** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W49
+
+- **2026-11-30** — [Forgotten, or just hidden? Stress testing how AI models unlearn](https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/) — Microsoft Research and UMass Amherst's paper "Can LLMs Truly Forget?" finds standard unlearning benchmarks overstate how well "forgotten" information is actually protected from adversarial extraction.
 
 ## 2026-W47
 

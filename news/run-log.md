@@ -9698,3 +9698,77 @@ Linear/eleuther/latent-space/personal-domain-allowlist blockages already flagged
 prior runs.
 
 Commit: `news: radar run 2026-12-01 (+15 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-01 06:0x UTC — daily — ok (+9 items, 5 companies fresh, Linear unavailable)
+
+**Branch note.** Session started with HEAD detached at `01ede18` (tip of this morning's radar
+run); `git fetch origin main` confirmed `origin/main` was already at `01ede18` (same recurring
+stale-container-snapshot pattern as every daily/radar run since 2026-11-19) — fast-forwarded the
+local `main` ref to match and checked it out (no divergence/missing work).
+
+`fetch_feeds.py` ran clean (exit 0). Window since `2026-11-30T04:01 UTC` (last successful daily
+run: 2026-11-30 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebSearch "OpenAI announcement news December 2026" — no tier-2/3 configured) | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news listing) | - |
+| google-deepmind | rss | 0 | yes (WebSearch "Google DeepMind announcement news December 2026" — no tier-2/3 configured) | - |
+| google-research | rss | 1 | no | - |
+| microsoft | rss | 1 | no | - |
+| nvidia | rss | 1 | no | - |
+| xai | jina | 0 | yes (anonymous Jina — worked, returned the page cleanly) | - |
+| mistral | rss | 1 | no | - |
+| huggingface | rss | 5 | no | - |
+| cursor | rss | 0 | yes (WebSearch "Cursor Anysphere announcement news December 2026" — no tier-2/3 configured) | - |
+| perplexity | jina | 0 | yes (WebSearch directly, `JINA_API_KEY` still unset — skipped straight past the Jina tier per the established failure mode) | - |
+
+Totals: 9 items, 5 companies fresh (google-research, microsoft, nvidia, mistral, huggingface) —
+6 gap-scrapes attempted (openai, anthropic, google-deepmind, xai, cursor, perplexity); all six
+came up empty, nothing added beyond the 9 TIER-1 items.
+
+**google-deepmind — transient TRAP false-positive, self-resolved.** TIER-1 fetch flagged
+`deepmind.google/blog/rss.xml` as `TRAP/not-a-feed` this run (the guard found no `<rss`/`<feed`
+tag in the first 512 bytes of the fetched body). A manual `curl` of the same URL immediately
+after returned a clean, well-formed RSS 2.0 document (`content-type: application/xml`, `<rss
+version="2.0">` as the first real tag) — most likely a one-off bot-check/interstitial response to
+that specific request rather than a real feed break (the URL is NOT one of the known HTML-TRAP
+URLs in `companies.md`/`sources.json`, and a second fetch_feeds.py run afterward got a clean
+HTTP 304 against the now-cached ETag, consistent with the underlying feed being unchanged and
+fine). No config change made — flagging only in case it recurs. Ran the one allowed WebSearch
+fallback regardless (per the zero-fresh gap-scrape rule); it surfaced nothing in-window newer than
+the already-captured items.
+
+**xAI — site now redirects to spacexsi.com; no new item in-window.** `x.ai/news` (anonymous Jina)
+resolved to `https://spacexsi.com/news` ("SpaceX Super Intelligence") — xAI's news page is now
+branded under SpaceX, consistent with the already-logged "xAI joins SpaceX" 2026-02-02 item. The
+newest listed post is still "Introducing Grok 4.7" (2026-09-21, already old/out-of-window);
+nothing published since. Worth a owner note in case `sources.json`'s xAI URL/label needs a
+rename later, but the feed itself still resolves and works, so no change made here.
+
+**Anthropic / cursor / openai / google-deepmind / perplexity — gap-scrape came up empty.** Each
+fallback (WebFetch/WebSearch) confirmed nothing new in-window: Anthropic's own page explicitly
+showed a "December 1, 2026" section header with zero items listed under it; the rest found only
+older/already-captured stories.
+
+**9 TIER-1 items confirmed, 0 duplicates, 0 dropped.** All nine passed the real-announcement
+check (no ads/hiring/roundups) and were written to `topics/google-research.md`,
+`topics/microsoft.md`, `topics/nvidia.md`, `topics/mistral.md` (one item each), and
+`topics/huggingface.md` (five items), plus nine new `artifacts/2026-11-30-*.md` files. Two
+Hugging Face items are the same underlying story as existing radar entries under a different
+URL — cross-linked in the topics line rather than treated as a duplicate, following the existing
+house convention (`Introducing Olmicro`: HF blog cross-post of `allenai.org/blog/olmicro`,
+already in `radar/research-institutes.md`; `Granite Docling V2`: the full IBM announcement vs.
+the bare HF-trending model-card signal already in `radar/community.md`).
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **101 days**). No
+News-digest cards created; today's 9 items are fully covered in the five `topics/*.md` files and
+the nine new artifacts, to be backfilled to Linear once reconnected.
+
+No push notification sent for this run: a healthy, fully-sourced day (9 items across 5 companies,
+0 invented/unconfirmed claims) with no new failure mode beyond the standing Linear blockage
+(already flagged repeatedly) and a self-resolved transient TRAP false-positive that needed no
+owner action.
+
+Commit: `news: daily run 2026-12-01 (+9 items, 5 companies fresh, Linear unavailable)`.
