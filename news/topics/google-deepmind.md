@@ -5,10 +5,15 @@ aliases:
   - Gemini
 sources:
   - https://deepmind.google/blog/rss.xml
-updated: 2026-11-26
+updated: 2026-12-02
 ---
 
 MOC page for **Google DeepMind** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W49
+
+- **2026-12-01** — [CellGemma: Predicting cell responses to help accelerate cancer research](https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/) — Google DeepMind releases CellGemma, an open Gemma-4-E4B-based model predicting cellular responses to drugs/cytokines/CRISPR perturbations; used with academic partners to find drugs sensitizing resistant tumors to CAR T therapy, verified in the lab.
+- **2026-12-01** — [Accurate scientific data curation and citation verification with Google Antigravity](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) — Google DeepMind ships a Scientific Literature plugin for Antigravity: Dataset Curator (source-linked data extraction), Citation Checker (bibliography + claim verification), and Paper Finder (open-access retrieval).
 
 ## 2026-W47
 

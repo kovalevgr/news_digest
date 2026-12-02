@@ -5,13 +5,15 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-01** — [Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments](https://huggingface.co/blog/allenai/dr-tulu2) — Ai2 cross-posts DR Tulu 2 (open 4B deep-research agent, RL-trained in simulated search environments, best open DR agent on 9/10 benchmarks) to the HF blog. Same release already radar-tracked under research-institutes via the allenai.org canonical post (different URL, ⭐ highlight 2026-12-01).
+- **2026-12-01** — [Harness Engineering Through Configuration: What VAKRA Taught CUGA](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra) — IBM Research raises its open CUGA agent's VAKRA scores substantially (e.g. Tool Selection 12%→67.9%, Multihop 19%→52.8%) via harness-only changes (native function calling, configurable tool shortlister, controlled final-answer pipeline) — no model change.
 - **2026-11-30** — [State of Open Source on Hugging Face: Fall 2026](https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026) — Hugging Face publishes its Fall 2026 ecosystem report: the Hub passed 3M public models, open models now trail the proprietary frontier by 2-5 months, and Chinese labs dominate the most-liked model rankings.
 - **2026-11-30** — [Introducing Olmicro: Small, efficient hybrid models built in the open](https://huggingface.co/blog/allenai/olmicro) — Allen Institute for AI releases Olmicro, five fully open hybrid base language models (275M-2.7B params) with full training data, code, and 1,707 intermediate checkpoints. Same story also radar-tracked under research-institutes (different URL).
 - **2026-11-30** — [Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion](https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models) — IBM's Docling team releases Granite Docling V2 (2B and 500M compact VLMs, plus Flash variants) for single-step document-to-structured-data conversion. The 2B model's trending card was already radar-tracked under community (different URL — model card vs. this announcement).

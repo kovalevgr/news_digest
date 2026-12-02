@@ -9819,3 +9819,37 @@ Totals: 35 raw candidates (before within-run dedup), 14 confirmed, 3 source erro
 No push notification sent via the owner-facing channel for this run: the Linear blockage is a standing, repeatedly-flagged condition (now 101 days, logged in every run since 2026-08-24 and carried in the weekly digest), and otherwise this was a healthy, fully-sourced day — 3 substantively verified highlights including a major new frontier open-weights model (Amazon Ergo, 1.1T/55B-active) with day-0 SGLang serving numbers — and no new failure mode beyond the standing Linear/eleuther/latent-space/github-ai allowlist blockages and the usual stale-container-snapshot branch note.
 
 Commit: `news: radar run 2026-12-02 (+14 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-02 06:0x UTC — daily — ok (+9 items, 4 companies fresh, Linear unavailable)
+
+**Branch note.** Session started on `main`, detached at `cefe589` (tip of this morning's radar run); `git fetch origin main` confirmed `origin/main` was already at `cefe589` (same recurring stale-container-snapshot pattern as every daily/radar run since 2026-11-19) — fast-forwarded local `main` to match and checked it out. No divergence/missing work.
+
+`fetch_feeds.py` ran clean (exit 0, no source_errors). Window since `2026-12-01T06:08 UTC` (last successful daily run: 2026-12-01 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebSearch "OpenAI announcement news December 2026" — no tier-2/3 configured) | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news — page header read "December 2, 2026" with zero posts listed under it) | - |
+| google-deepmind | rss | 2 | no | - |
+| google-research | rss | 0 | yes (WebSearch "Google Research announcement blog December 2026" — no tier-2/3 configured) | - |
+| microsoft | rss | 0 | yes (WebSearch "Microsoft Research blog announcement December 2026" — no tier-2/3 configured) | - |
+| nvidia | rss | 4 | no | - |
+| xai | jina | 0 | yes (anonymous Jina — curl 401 AuthenticationRequiredError, "blocked from performing anonymous queries due to bad IP reputation"; one attempt, no retry per policy) | 1 (transport) |
+| mistral | rss | 1 | no | - |
+| huggingface | rss | 2 | no | - |
+| cursor | rss | 0 | yes (WebSearch "Cursor Anysphere announcement news December 2026" — no tier-2/3 configured) | - |
+| perplexity | jina | 0 | yes (WebSearch directly, `JINA_API_KEY` still unset — skipped straight past the Jina tier per the established failure mode) | - |
+
+Totals: 9 items, 4 companies fresh (google-deepmind, nvidia, mistral, huggingface) — 7 gap-scrapes attempted (openai, anthropic, google-research, microsoft, xai, cursor, perplexity); all seven came up empty in-window, nothing added beyond the 9 TIER-1 items.
+
+**xAI — anonymous Jina now hard-blocked (new failure mode for this source).** Yesterday's run (2026-12-01) noted "anonymous Jina — worked, returned the page cleanly" for `x.ai/news`. Today the same call returned HTTP 401 `AuthenticationRequiredError` ("blocked from performing anonymous queries due to bad IP reputation") instead of content. This is Jina's shared-anonymous-pool reputation, not an x.ai-side change — consistent with the long-flagged note that Perplexity's Jina tier needs `JINA_API_KEY`; xAI may now need the same. No second attempt made (one-fallback policy). Logged here in case it recurs — if anonymous Jina keeps failing for xAI, the key dependency should be added to `sources.json`'s note for that source once `JINA_API_KEY` is set.
+
+**Hugging Face — one item cross-linked to today's radar run, not treated as duplicate.** `Introducing DR Tulu 2` (`huggingface.co/blog/allenai/dr-tulu2`) is the same Ai2 release already captured by this morning's radar run under `radar/research-institutes.md` via the canonical `allenai.org/blog/dr-tulu2` post (⭐ highlight, 2026-12-01) — different URL, same story. Following the established house convention (see 2026-12-01 daily entry), written to `topics/huggingface.md` as a normal item with an explicit cross-link note rather than skipped or marked `[duplicate]` (that marker is reserved for same-company/this-file duplicates).
+
+**9 TIER-1 items confirmed, 0 duplicates dropped, 0 ads/hiring/roundups.** All nine passed the real-announcement check and were written to `topics/google-deepmind.md` (2), `topics/nvidia.md` (4), `topics/mistral.md` (1), and `topics/huggingface.md` (2), plus nine new `artifacts/2026-12-01-*.md` files. One NVIDIA post (`Reduce Decision-Model Latency for Agent Security with NVIDIA Groq 3 LPX`) contains an internal inconsistency in its own benchmark chart (text claims ~30x on the Clef model, the chart shows ~2.9x, and the chart's own model-name caption disagrees with itself: "Clef 9B" vs. "Clef-Flash") — flagged verbatim in the artifact's card rather than silently resolved, per the never-invent rule. One Google DeepMind item (`CellGemma`) required a Jina-reader fallback mid-confirmation: the TIER-1 RSS entry carried no summary and WebFetch on the canonical URL redirected to `blog.google`, a host outside this session's network allowlist (`ENOTFOUND`) — `r.jina.ai` on the original `deepmind.google` URL resolved the redirect server-side and returned full content; no config change needed, this is a one-off transport routing issue, not a feed problem.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing sign-in was refused again (same state as every run since 2026-08-24 — now **102 days**). No News-digest cards created; today's 9 items are fully covered in the four `topics/*.md` files and the nine new artifacts, to be backfilled to Linear once reconnected.
+
+No push notification sent for this run: a healthy, fully-sourced day (9 items across 4 companies, 0 invented/unconfirmed claims, one flagged source-side benchmark inconsistency reported rather than resolved) with no new failure mode beyond the standing Linear blockage and a newly-observed (not yet standing) anonymous-Jina 401 for xAI.
+
+Commit: `news: daily run 2026-12-02 (+9 items, 4 companies fresh, Linear unavailable)`.

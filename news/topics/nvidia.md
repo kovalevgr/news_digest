@@ -4,13 +4,17 @@ aliases:
   - Nvidia
 sources:
   - https://developer.nvidia.com/blog/feed
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 MOC page for **NVIDIA** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-01** — [Reduce Decision-Model Latency for Agent Security with NVIDIA Groq 3 LPX](https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/) — NVIDIA proposes small "decision models" guarding AI agents (checking prompts/tool-calls/responses) on the Groq 3 LPX deterministic rack; reports ~11-26x latency cuts vs. GPUs on Gemma 4 31B and ModernBERT (Clef numbers in the post are internally inconsistent).
+- **2026-12-01** — [NVIDIA Space Computing Platform Expands Computing in Orbit and Accelerates Geospatial Agents](https://developer.nvidia.com/blog/nvidia-space-computing-platform-expands-computing-in-orbit-and-accelerates-geospatial-agents/) — NVIDIA introduces Kyber Galaxy (space-qualified Vera Rubin NVL72-class orbital compute, no firm ship date) and GeoNeMo (open geospatial-AI-agent toolkit, available now); early tests show up to 17x/32x GPU speedups for cuGeo/cuRF.
+- **2026-12-01** — [NVIDIA Aerial Sense: Unlocking High-Fidelity Sensing in Cellular Networks](https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/) — NVIDIA announces Aerial Sense, turning AI-RAN cellular infrastructure into a sensing platform via four entry points (UE/DU/multimodal/RU sensing); DU sensing available now, UE early access (GA early 2027), RU tools planned 2027.
+- **2026-12-01** — [Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture](https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/) — NVIDIA publishes a Reference Architecture for enterprise data pipelines on Vera RTX PRO/Vera CPU systems, routing storage+compute traffic over the scale-out network (ConnectX SuperNICs/Spectrum-X) instead of a scale-in DPU.
 - **2026-11-30** — [Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents](https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/) — NVIDIA publishes a tutorial post-training Nemotron 3.5 Super VL into a browser-based computer-use agent via NeMo Gym + NeMo RL (GRPO), raising task success from 50% to 85% on a held-out benchmark.
 
 ## 2026-W47

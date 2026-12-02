@@ -4,13 +4,14 @@ aliases:
   - Mistral
 sources:
   - https://mistral.ai/rss.xml
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 MOC page for **Mistral AI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-01** — [Voxtral Transcribe 3: Under the hood.](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) — Mistral publishes a technical deep dive on Voxtral Transcribe 3 (offline Small/Mini) and Voxtral Transcribe Realtime 3 (streaming), reporting SOTA multilingual WER (4.0% FLEURS, 53 languages) and low-latency realtime turn detection.
 - **2026-11-30** — [Introducing Mistral Multimodal Embed](https://mistral.ai/news/mistral-multimodal-embed/) — Mistral releases Mistral Multimodal Embed ("Clipstral"), a 1.2B-parameter open-weight model (Apache 2.0) embedding images, video and multilingual text into one shared space, leading open models up to 4B params on image/video retrieval.
 
 ## 2026-W45
