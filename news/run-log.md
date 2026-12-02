@@ -9772,3 +9772,50 @@ No push notification sent for this run: a healthy, fully-sourced day (9 items ac
 owner action.
 
 Commit: `news: daily run 2026-12-01 (+9 items, 5 companies fresh, Linear unavailable)`.
+
+## 2026-12-02 05:0x UTC — radar — ok (+14 items, 3 highlights, Linear unavailable)
+
+**Branch note.** Session started with HEAD detached at `0318a40` (tip of yesterday's daily run); `git fetch origin main` showed `origin/main` already at the same tip (same recurring stale-container-snapshot pattern as every daily/radar run since 2026-11-19) — fast-forwarded local `main` to match and checked it out. No divergent work, nothing lost.
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-01T03:04 UTC` (last successful radar run: 2026-12-01 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | 0 |
+| inference-infra | 0 | 0 | 0 |
+| oss-ml-systems | 3 | 3 | 1 (eleuther HTTP 404) |
+| bigtech-eng | 0 | 0 | 1 (github-ai proxy-tunnel 403) |
+| research-institutes | 2 | 2 | 0 |
+| technical-newsletters | 0 | 0 | 0 |
+| practitioner-blogs | 0 | 0 | 1 (latent-space proxy-tunnel 403) |
+| youtube | 3 | 2 | 0 |
+| community | 27 | 7 | 1 (reddit HTTP 404) |
+| mistral-watch | 0 | 0 | 0 |
+
+Totals: 35 raw candidates (before within-run dedup), 14 confirmed, 3 source errors.
+
+**Repeat failure modes, no new ones.** `eleuther` HTTP 404 again (ninth run in a row). `github-ai` (`github.blog/ai-and-ml/feed/`) and `latent-space` (`https://www.latent.space/feed`) both failed with the same proxy-tunnel 403 as recent runs — standing allowlist gaps, not site-side; `github-ai` is a new addition to the standing-gap list (first failure logged for it), `latent-space` repeats. `reddit` HTTP 404 again (second run in this shape, after yesterday's 404 and the day before's 429) — one-fetch/day, no retry, per policy.
+
+**Within-run duplicates (collapsed before the table above).** Four HN "Show" queries overlap heavily this run: `Show HN: Type anything, knit a real sweater` (artspark.ai) hit `hn-show-quantization`, `hn-show-rag` and `hn-show-mcp`; `Show HN: GoModel` hit `hn-show-ai50`, `hn-show-rag` and `hn-show-mcp`; `Show HN: A GUI for polishing the text your coding agent writes` (draftmux) hit `hn-show-rag` and `hn-show-agents`; `Show HN: Symphony` hit `hn-show-rag` and `hn-show-agents`. Each counted once in the table.
+
+**Cross-run dedup (3).** `Show HN: Symphony – sandboxed coding agents you manage like tickets` (42pts/13c → 44pts/21c overnight), `DoorDash reduced LLM search costs by 98% without losing accuracy` (194pts/169c → 263pts/210c) and `I built an LLM where Gemini 4 wrote the initial weights as code` (496pts/165c → 528pts/183c) are exact canonical-URL repeats of items already in `radar/community.md` under this week's `## 2026-W49` heading (dated 2026-11-30, from yesterday's run) — same engagement-growth pattern as recent days. Dropped, not re-added. Additionally, `baidu/Unlimited-SVG` resurfaced via `hf-trending-spaces` (trending 60, a demo Space) — same release as the `baidu/Unlimited-SVG` *model* already kept in this file 2026-11-30 (trending 102) — dropped as a redundant demo of an already-covered item (same pattern as yesterday's granite-docling-v2-playground drop). And `mistralai/Mistral-Multimodal-Embed-1B` (HF trending, score 201) is the same story already written to `topics/mistral.md` by the 2026-12-01 company-core run (`Introducing Mistral Multimodal Embed`) — not re-added to radar per workflow step 4 (company-covered items stay out of radar).
+
+**oss-ml-systems (3/3 confirmed).** `lmsys-sglang`: SGLang+Miles day-0 support for Amazon's new open-weights model Ergo — kept, verified, today's #1 highlight (see below). `pytorch-blog` x2 (TorchTLX, TLX.ops) — both kept at MEDIUM fit ("GPU/kernel engineering"), unverified (budget spent on the 5 highlight candidates).
+
+**bigtech-eng (0/0, 1 transport error).** `github-ai` failed outright (proxy-tunnel 403, standing allowlist gap) — nothing to triage.
+
+**research-institutes (2/2 confirmed).** `bair`: FrontierCS 2 (benchmark-by-subtraction on 48 CS R&D tasks) — kept, verified, #2 highlight. `ai2`: DR Tulu 2 (4B open deep-research agent, RL-only training in simulated search envs) — kept, verified, #3 highlight.
+
+**youtube (2/3 confirmed).** Kept: `The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran` (MEDIUM-HIGH fit, "agent memory, context engineering") and `How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero` (MEDIUM-HIGH fit, frontier-lab narrative) — both YouTube-blocked-WebFetch, title/channel only, as always. Dropped: `Building World-Class GTM into an Agent — Mihail Eric, Monaco` — business/go-to-market framing, no clean match to any `interests.md` bucket; cut for the day's ≤15 budget rather than for a hard disqualification.
+
+**community (7/27 raw, 20 dropped across dedup + triage).** Pass-1 drops (not AI/ML-relevant or consumer-app shape, 3): `Show HN: Type anything, knit a real sweater` (artspark.ai, consumer AI-art commerce), `Show HN: Age of Empires II HD decompiled to C++` (shellbear.me, a game-decompilation project with no AI content — a false-positive match on one of the "Show HN" queries), `Show HN: Comentr` (comentr.com, forum/community software, no AI content). NSFW/no-substance drops (2): `rdata92/qwen-image-21-uncensored` and `kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow` (both HF trending Spaces, no description, consumer-appreciation/uncensored-image shape). Out-of-bucket drops (2): `google/cellgemma-e4b` (HF trending, a cell-biology/genomics model — no match to any `interests.md` bucket), `GROW: ... Orchard Decision Reasoning` (HF daily papers, 5 upvotes — domain-specific agricultural VideoQA benchmark, no bucket match). Opaque-listing drop (1): `poseljacob/Inkling-2-Mini-tweet-v5` (HF trending, 172 score — no description/pipeline_tag, insufficient signal, same pattern as prior "opaque name" drops). Budget cut (1, genuinely AI-relevant but weakest of the day): `FizzBuzz at the Frontier: Humans Need Not Apply` (lobsters, score 3 — very low engagement, thin signal from title/tags alone). Cross-run/within-run dedup: see above (4 items). Kept (7, detailed below): GoModel, draftmux GUI, Sage-Interaction, LegoReview, Amazon-FMR/Ergo, Looped-Qwen3.8-27B, harness-leaderboard.
+
+**VERIFY SUBSTANCE.** Attempted on the 5 highest-scored candidates, all via WebFetch, all successful reads: `lmsys.org/blog/2026-12-01-amazon-ergo` (full detail — architecture, 4-GPU-generation throughput numbers, HiCache/DSpark gains, Miles RL results), `bair.berkeley.edu/blog/2026/12/02/fcs2` (full detail — task-construction method, 20-model pass-count table, FCI scores, cost/budget tradeoffs), `allenai.org/blog/dr-tulu2` (full detail — DR-Anything simulated-search training recipe, 10-benchmark results, cost comparison), `huggingface.co/Amazon-FMR/Ergo` (full detail — model card architecture, license, benchmark table, caveats), `huggingface.co/spaces/harness-hub/harness-leaderboard` (attempted, came back empty — the Space page shows only title/owner/status chrome, no leaderboard content/methodology readable from the fetched page; stays a regular item, out of highlight consideration).
+
+**3 top picks marked highlight today** (⭐ in the radar files; Linear's `highlight` label skipped, connector unavailable — see below): `SGLang and Miles Add Day-0 Support for Amazon Ergo` (`oss-ml-systems.md`, 2026-12-01), `Delete the Paper, Beat the Authors: Introducing FrontierCS 2` (`research-institutes.md`, 2026-12-02), `Introducing DR Tulu 2` (`research-institutes.md`, 2026-12-01) — all three independently verified with concrete numbers/tables and HIGH owner-fit per `interests.md`. The Amazon-FMR/Ergo model card itself (`community.md`) was also fully verified and is HIGH fit, but was left as a regular (cross-linked) item rather than a 4th highlight, since it's the same underlying release as the oss-ml-systems highlight — the budget caps top picks at 3, and the two files' entries already cross-reference each other. Silent categories today (0 raw candidates): lab-engineering, inference-infra, technical-newsletters, mistral-watch.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing sign-in was refused again (same state as every run since 2026-08-24 — now **101 days**). No review-queue cards created; today's 14 items (3 marked ⭐ as would-be top picks) are fully covered in `radar/oss-ml-systems.md`, `radar/research-institutes.md`, `radar/youtube.md`, and `radar/community.md`, and should be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the Linear blockage is a standing, repeatedly-flagged condition (now 101 days, logged in every run since 2026-08-24 and carried in the weekly digest), and otherwise this was a healthy, fully-sourced day — 3 substantively verified highlights including a major new frontier open-weights model (Amazon Ergo, 1.1T/55B-active) with day-0 SGLang serving numbers — and no new failure mode beyond the standing Linear/eleuther/latent-space/github-ai allowlist blockages and the usual stale-container-snapshot branch note.
+
+Commit: `news: radar run 2026-12-02 (+14 items, 3 highlights, Linear unavailable)`.
