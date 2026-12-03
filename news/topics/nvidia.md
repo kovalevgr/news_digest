@@ -4,13 +4,16 @@ aliases:
   - Nvidia
 sources:
   - https://developer.nvidia.com/blog/feed
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 MOC page for **NVIDIA** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-02** — [Boost Protein Expression and Predict Variant Effects with CodonFM 5B](https://developer.nvidia.com/blog/boost-protein-expression-and-predict-variant-effects-with-codonfm-5b/) — NVIDIA releases CodonFM-5B/CDWT, open codon-level RNA foundation models; guided designs raised expression ~4x (GFP) and ~2x (luciferase) over wild-type in A549 cells.
+- **2026-12-02** — [Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain](https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/) — NVIDIA introduces Nemotron for Science (open Nemotron 3.5 Super VL + Litmus-Bench V2.0) and an RL post-training workflow with automated verifiers; Nemotron 3.5 Super VL leads 7 of 11 science benchmarks.
+- **2026-12-02** — [Run Low-Latency Quantum Workloads on NVIDIA Groq 3 LPX](https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx/) — NVIDIA demonstrates quantum error-correction decoding on Groq 3 LPX, reporting microsecond-scale latencies 10x+ faster than CPU-based PyMatching and 14x faster per-iteration than FPGA.
 - **2026-12-01** — [Reduce Decision-Model Latency for Agent Security with NVIDIA Groq 3 LPX](https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/) — NVIDIA proposes small "decision models" guarding AI agents (checking prompts/tool-calls/responses) on the Groq 3 LPX deterministic rack; reports ~11-26x latency cuts vs. GPUs on Gemma 4 31B and ModernBERT (Clef numbers in the post are internally inconsistent).
 - **2026-12-01** — [NVIDIA Space Computing Platform Expands Computing in Orbit and Accelerates Geospatial Agents](https://developer.nvidia.com/blog/nvidia-space-computing-platform-expands-computing-in-orbit-and-accelerates-geospatial-agents/) — NVIDIA introduces Kyber Galaxy (space-qualified Vera Rubin NVL72-class orbital compute, no firm ship date) and GeoNeMo (open geospatial-AI-agent toolkit, available now); early tests show up to 17x/32x GPU speedups for cuGeo/cuRF.
 - **2026-12-01** — [NVIDIA Aerial Sense: Unlocking High-Fidelity Sensing in Cellular Networks](https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/) — NVIDIA announces Aerial Sense, turning AI-RAN cellular infrastructure into a sensing platform via four entry points (UE/DU/multimodal/RU sensing); DU sensing available now, UE early access (GA early 2027), RU tools planned 2027.

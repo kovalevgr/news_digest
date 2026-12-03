@@ -4,10 +4,14 @@ aliases:
   - Claude
 sources:
   - https://www.anthropic.com/news
-updated: 2026-11-21
+updated: 2026-12-03
 ---
 
 MOC page for **Anthropic** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W49
+
+- **2026-12-02** — [Joint statement on transition to post-quantum cryptography](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) — Anthropic joins Amazon, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle in backing CISA guidance to accelerate migration to NIST post-quantum cryptography standards. Found via gap-scrape (WebFetch — anthropic.com/news listing).
 
 ## 2026-W47
 

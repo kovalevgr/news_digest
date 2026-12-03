@@ -4,10 +4,14 @@ aliases:
   - Open AI
 sources:
   - https://openai.com/news/rss.xml
-updated: 2026-11-24
+updated: 2026-12-03
 ---
 
 MOC page for **OpenAI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W49
+
+- **2026-12-02** — [The demand for frontier intelligence](https://openai.com/index/the-demand-for-frontier-intelligence) — OpenAI Economic Research finds business users' weekly frontier-reasoning-model requests grew 3.5x (vs. 1.4x overall) between April and November 2026, with technical departments leading usage growth.
 
 ## 2026-W47
 

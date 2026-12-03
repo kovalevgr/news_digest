@@ -9898,3 +9898,39 @@ Totals: 28 raw candidates (before within-run dedup), 10 confirmed, 4 source erro
 No push notification sent via the owner-facing channel for this run: the Linear blockage is a standing, repeatedly-flagged condition (now 102 days, logged in every run since 2026-08-24 and carried in the weekly digest), and otherwise this was a healthy, lighter day — 2 substantively verified highlights (an SGLang MoE-paging technique with hard numbers down to an 8GB laptop GPU, and Ai2's MolmoWeb 2 open visual-web-agent family) and no new failure mode beyond the standing Linear/eleuther/latent-space/github-ai/reddit allowlist blockages and the usual stale-container-snapshot branch note (this run's version of which also included a one-time stale-checkout fetch re-run, cleanly recovered, nothing lost).
 
 Commit: `news: radar run 2026-12-03 (+10 items, 2 highlights, Linear unavailable)`.
+
+## 2026-12-03 06:0x UTC — daily — ok (+10 items, 5 companies fresh, Linear unavailable)
+
+**Branch note.** Session started with HEAD detached at `d34dd07` (tip of this morning's radar run); local `main` was stale at `3cb4eb4` (5 commits behind). `git fetch origin main` confirmed `origin/main` was already at `d34dd07` (same recurring stale-container-snapshot pattern as every daily/radar run since 2026-11-19) — fast-forwarded local `main` to match and checked it out before running anything. No divergence/missing work.
+
+`fetch_feeds.py` ran clean (exit 0, no source_errors). Window since `2026-12-02T06:0x UTC` (last successful daily run: 2026-12-02 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 1 | no | - |
+| anthropic | fetch | 1 | yes (WebFetch anthropic.com/news listing) | - |
+| google-deepmind | rss | 0 | yes (WebSearch "Google DeepMind announcement news December 2026" — no tier-2/3 configured) | - |
+| google-research | rss | 0 | yes (WebSearch "Google Research blog announcement December 2026" — no tier-2/3 configured) | - |
+| microsoft | rss | 0 | yes (WebSearch "Microsoft Research blog announcement December 2026" — no tier-2/3 configured) | - |
+| nvidia | rss | 3 | no | - |
+| xai | jina | 0 | yes (anonymous Jina — worked, resolved to spacexsi.com/news; latest post still "Introducing Grok 4.7" Sep 21, nothing new in-window) | - |
+| mistral | rss | 2 | no | - |
+| huggingface | rss | 3 | no | - |
+| cursor | rss | 0 | yes (WebSearch "Cursor Anysphere changelog announcement December 2026" — no tier-2/3 configured) | - |
+| perplexity | jina | 0 | yes (WebSearch directly, `JINA_API_KEY` still unset — skipped straight past the Jina tier per the established failure mode) | - |
+
+Totals: 10 items, 5 companies fresh (openai, anthropic, nvidia, mistral, huggingface) — 6 gap-scrapes attempted (anthropic, google-deepmind, google-research, microsoft, xai, cursor, perplexity, i.e. all 7 zero-fresh companies); only anthropic's came up non-empty.
+
+**xAI — anonymous Jina working again.** Yesterday's run hit a hard 401 ("bad IP reputation") on anonymous Jina for `x.ai/news`; today's single attempt succeeded cleanly again (same shared-anonymous-pool pattern as before 2026-12-02) — no config change needed, treating yesterday's 401 as transient rather than a new standing failure mode, pending further recurrence.
+
+**Anthropic — real item via gap-scrape.** `anthropic.com/news` showed a December 2, 2026 item ("Joint statement on transition to post-quantum cryptography," Anthropic + Amazon/Apple/Cloudflare/Google/Microsoft/OpenAI/Oracle backing CISA's NIST-PQC migration guidance) under a December 3 header with no new post listed. Confirmed as a real cross-industry policy announcement (not an ad/hiring/roundup) and written to `topics/anthropic.md`.
+
+**Hugging Face — one item cross-linked to this morning's radar run, not treated as duplicate.** `Introducing MolmoWeb 2` (`huggingface.co/blog/allenai/molmoweb2`) is the same Ai2 release already captured by this morning's radar run under `radar/research-institutes.md` via the canonical `allenai.org/blog/molmoweb2` post (⭐ highlight, 2026-12-03). Following the established house convention (see 2026-12-01/02 daily entries), written to `topics/huggingface.md` as a normal item with an explicit cross-link note rather than skipped or marked `[duplicate]`.
+
+**10 TIER-1 + gap-scrape items confirmed, 0 duplicates dropped, 0 ads/hiring/roundups.** All ten passed the real-announcement check and were written to `topics/openai.md` (1), `topics/anthropic.md` (1), `topics/nvidia.md` (3), `topics/mistral.md` (2), and `topics/huggingface.md` (3), plus ten new `artifacts/2026-12-0{2,3}-*.md` files. One NVIDIA post (`Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain`) contains an internal inconsistency in its own reported numbers (body text cites +7%/+22% accuracy gains at a 32,768-token budget, its own summary cites +12%/+17% at 16,384 tokens) — flagged verbatim in the artifact's card rather than silently resolved, per the never-invent rule.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing sign-in was refused again (same state as every run since 2026-08-24 — now **102 days**). No News-digest cards created; today's 10 items are fully covered in the five `topics/*.md` files and the ten new artifacts, to be backfilled to Linear once reconnected.
+
+No push notification sent for this run: a healthy, fully-sourced day (10 items across 5 companies, 0 invented/unconfirmed claims, one flagged source-side benchmark inconsistency reported rather than resolved) with no new failure mode beyond the standing Linear blockage; yesterday's anonymous-Jina 401 for xAI did not recur.
+
+Commit: `news: daily run 2026-12-03 (+10 items, 5 companies fresh, Linear unavailable)`.

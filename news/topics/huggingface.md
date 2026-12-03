@@ -5,13 +5,16 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-03** — [VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs](https://huggingface.co/blog/qvac/visionpsy2-blog) — Tether AI Research releases VisionPsy2 (850M/490M on-device VLMs, Apache 2.0), topping sub-4B VLM benchmarks the authors evaluated (850M averages 69.30 across 26 benchmarks).
+- **2026-12-02** — [Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning](https://huggingface.co/blog/allenai/molmoweb2) — Ai2 cross-posts MolmoWeb 2 (open visual web-agent family, 4B/mid/27B, SFT+RL-on-live-websites) to the HF blog. Same release already radar-tracked under research-institutes via the allenai.org canonical post (different URL, ⭐ highlight 2026-12-03 radar run).
+- **2026-12-02** — [EVA-Bench Goes Multilingual: What English Scores Don't Tell You](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual) — ServiceNow AI extends its 213-scenario voice-agent benchmark to nine languages; accuracy averages 17 points below English across six tested systems, no system clears 12% pass on all nine languages.
 - **2026-12-01** — [Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments](https://huggingface.co/blog/allenai/dr-tulu2) — Ai2 cross-posts DR Tulu 2 (open 4B deep-research agent, RL-trained in simulated search environments, best open DR agent on 9/10 benchmarks) to the HF blog. Same release already radar-tracked under research-institutes via the allenai.org canonical post (different URL, ⭐ highlight 2026-12-01).
 - **2026-12-01** — [Harness Engineering Through Configuration: What VAKRA Taught CUGA](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra) — IBM Research raises its open CUGA agent's VAKRA scores substantially (e.g. Tool Selection 12%→67.9%, Multihop 19%→52.8%) via harness-only changes (native function calling, configurable tool shortlister, controlled final-answer pipeline) — no model change.
 - **2026-11-30** — [State of Open Source on Hugging Face: Fall 2026](https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026) — Hugging Face publishes its Fall 2026 ecosystem report: the Hub passed 3M public models, open models now trail the proprietary frontier by 2-5 months, and Chinese labs dominate the most-liked model rankings.
