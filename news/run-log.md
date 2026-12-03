@@ -9853,3 +9853,48 @@ Totals: 9 items, 4 companies fresh (google-deepmind, nvidia, mistral, huggingfac
 No push notification sent for this run: a healthy, fully-sourced day (9 items across 4 companies, 0 invented/unconfirmed claims, one flagged source-side benchmark inconsistency reported rather than resolved) with no new failure mode beyond the standing Linear blockage and a newly-observed (not yet standing) anonymous-Jina 401 for xAI.
 
 Commit: `news: daily run 2026-12-02 (+9 items, 4 companies fresh, Linear unavailable)`.
+
+## 2026-12-03 05:0x UTC — radar — ok (+10 items, 2 highlights, Linear unavailable)
+
+**Branch note.** Session started with HEAD detached at `5c3dda3` (tip of yesterday's daily run); local `main` was stale at `3cb4eb4` (4 commits behind). A first `fetch_radar.py` run was accidentally executed against that stale checkout before the fast-forward — stashed and discarded that premature cursor-state diff, fast-forwarded local `main` to `origin/main` (`5c3dda3`), then re-ran `fetch_radar.py` clean against the correct state. No work lost; same recurring stale-container-snapshot pattern as every daily/radar run since 2026-11-19.
+
+`fetch_radar.py` ran clean (exit 0) on the re-run. Window since `2026-12-02T03:04 UTC` (last successful radar run: 2026-12-02 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | 0 |
+| inference-infra | 0 | 0 | 0 |
+| oss-ml-systems | 2 | 1 | 1 (eleuther HTTP 404) |
+| bigtech-eng | 0 | 0 | 1 (github-ai proxy-tunnel 403) |
+| research-institutes | 1 | 1 | 0 |
+| technical-newsletters | 0 | 0 | 0 |
+| practitioner-blogs | 1 | 0 | 1 (latent-space proxy-tunnel 403) |
+| youtube | 4 | 4 | 0 |
+| community | 20 | 4 | 1 (reddit HTTP 404) |
+| mistral-watch | 0 | 0 | 0 |
+
+Totals: 28 raw candidates (before within-run dedup), 10 confirmed, 4 source errors.
+
+**Repeat failure modes, no new ones.** `eleuther` HTTP 404 again (tenth run in a row). `github-ai` and `latent-space` both failed with the same standing proxy-tunnel 403 as every recent run (allowlist gaps, not site-side). `reddit` HTTP 404 again (third run in this shape) — one-fetch/day, no retry, per policy.
+
+**oss-ml-systems (1/2 confirmed).** Kept: `lmsys-sglang`'s "Paged Experts" (see highlights below). Dropped: `pytorch-blog`'s "TorchCodec 1.0: The Media Layer of PyTorch" — a real release (video-decoding library for PyTorch) but no match to any `interests.md` bucket (not an inference engine, not GPU/kernel engineering, not training/agents) — out-of-bucket drop, not a weak-content drop.
+
+**bigtech-eng (0/0, 1 transport error).** `github-ai` failed outright (proxy-tunnel 403) — nothing to triage.
+
+**research-institutes (1/1 confirmed).** `ai2`'s MolmoWeb 2 — kept, verified, second highlight of the day (see below).
+
+**practitioner-blogs (0/1 confirmed, 1 transport error).** Dropped: `interconnects`'s "Podcast #21" (Amazon Ergo, US-China gap, geopolitics, 2027 RSI predictions) — a geopolitics/predictions discussion, not technical content; fails the pass-1 technical bar (no engineering/technique/benchmark/release substance). `latent-space` failed transport (proxy-tunnel 403, standing gap).
+
+**youtube (4/4 confirmed).** All four `yt-ai-engineer`/`yt-latent-space` items kept at MEDIUM-HIGH fit on title/channel-curation basis (agent harnesses, agentic automation, agent-memory/context framing, scientific-reasoning-in-LLMs) — all four hit the standing YouTube WebFetch bot-check block, title/channel only, out of highlight consideration as always.
+
+**community (4/20 raw, 16 dropped).** Cross-run dedup (2): `Show HN: GoModel – an open-source AI gateway` and `Show HN: A GUI for polishing the text your coding agent writes` (draftmux) are exact canonical-URL repeats of items already in `radar/community.md` under this week's heading (added 2026-12-01) — dropped, not re-added. Pass-1/out-of-bucket drops (6): `Show HN: Type anything, knit a real sweater` (consumer AI-art commerce, repeat false-positive match across 3 queries), `Show HN: Open-source guitar practice studio` (audio/NAM tool, no LLM/agent content), `Show HN: Pump Up` (marketing-automation SaaS pitch, consumer-app shape), `Show HN: Pryzmera – GPU PDF viewer` (no AI content, false-positive query match), `lobsters`' "Amber Eye" (a Slay the Spire game-AI engine — classic search/RL for a card game, no bucket match), `hf-trending-models`' `strata-engine/Inkling-2-Mini-Strata` (no description, same "opaque name, no signal" pattern as prior `Inkling-2-Mini` drops). Company-covered duplicate (1): `hf-trending-spaces`' `google/cellgemma` Space — same CellGemma release already covered via `topics/google-deepmind.md` (company-core run, 2026-11-30/12-01) — not re-added per workflow step 4. Low-substance drop (1): `hf-trending-spaces`' `traderharikrishna/Wan_2.2_I2V_14B_Custom_Lora` (individual demo Space, no description). Kept at LOW/LOW-MEDIUM fit for budget headroom (4, detailed below): `Beers` (pixel-space VLM generation, 33 upvotes, code), `DiffusionPOND` (few-step diffusion RL, 15 upvotes, code), `DriveBlox` (driving-video generation, 12 upvotes, code — explicit `interests.md` LOW-bucket match for "Robotics/3D/video generation"), `facebook/sam-3d-body-dinov3` (HF trending, 199/2207 likes, no description in the API response but a recognizable Meta SAM/DINOv3 lineage).
+
+**VERIFY SUBSTANCE.** 2 highlight candidates identified and both verified via WebFetch (no YouTube candidates attempted — standing transport block): `lmsys.org/blog/2026-12-02-paged-experts` (full detail — LRU expert-paging mechanism, CUDA-graph-integrated decide/copy kernels, 7 hardware/model configs down to an 8GB laptop GPU, bit-identical correctness checks) and `allenai.org/blog/molmoweb2` (full detail — three-size visual web agent family, two-stage SFT + RL-on-live-websites recipe, benchmark table vs. GLM-5.3-Flash and Claude Opus 4.6, full code/data/weights release).
+
+**2 top picks marked highlight today** (⭐ in the radar files; Linear's `highlight` label skipped, connector unavailable — see below): `Paged Experts: Serving MoE Models Larger Than Your GPU in SGLang` (`oss-ml-systems.md`, 2026-12-02) and `Introducing MolmoWeb 2` (`research-institutes.md`, 2026-12-02) — both independently verified with concrete numbers/tables and HIGH owner-fit per `interests.md`. Stopped at 2 rather than padding to 3 — no other candidate cleared both HIGH fit and a verifiable transport this run. Silent categories today (0 raw candidates): lab-engineering, inference-infra, technical-newsletters, mistral-watch.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing sign-in was refused again (same state as every run since 2026-08-24 — now **102 days**). No review-queue cards created; today's 10 items (2 marked ⭐ as would-be top picks) are fully covered in `radar/oss-ml-systems.md`, `radar/research-institutes.md`, `radar/youtube.md`, and `radar/community.md`, and should be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the Linear blockage is a standing, repeatedly-flagged condition (now 102 days, logged in every run since 2026-08-24 and carried in the weekly digest), and otherwise this was a healthy, lighter day — 2 substantively verified highlights (an SGLang MoE-paging technique with hard numbers down to an 8GB laptop GPU, and Ai2's MolmoWeb 2 open visual-web-agent family) and no new failure mode beyond the standing Linear/eleuther/latent-space/github-ai/reddit allowlist blockages and the usual stale-container-snapshot branch note (this run's version of which also included a one-time stale-checkout fetch re-run, cleanly recovered, nothing lost).
+
+Commit: `news: radar run 2026-12-03 (+10 items, 2 highlights, Linear unavailable)`.
