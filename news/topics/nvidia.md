@@ -4,13 +4,16 @@ aliases:
   - Nvidia
 sources:
   - https://developer.nvidia.com/blog/feed
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 MOC page for **NVIDIA** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-03** — [Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo](https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/) — NVIDIA releases Alpamayo 2 Edge for robotics (2B-param VLA navigation model, real-time on Jetson Thor) plus SFT/MoE fine-tuning recipes; leads navigation benchmarks despite smallest size, cuts mining-scenario minADE 67% after post-training.
+- **2026-12-03** — [How to Validate an AI Factory Software Stack Ahead of Hardware Delivery](https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/) — NVIDIA open-sources Mokka, a Kubernetes GPU/SuperNIC/fabric simulator for CPU nodes, and shows it running inside DSX Air to validate AI-factory software stacks before hardware delivery; scales a simulated fleet from 36 to 2304 nodes.
+- **2026-12-03** — [Combine Tile Code and SIMT Library Calls in One Kernel with NVIDIA CUDA Tile](https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/) — NVIDIA previews Tile/SIMT interop in CUDA 13.5, letting cuTile kernels call MathDx Tile/NVSHMEM/Warp library functions directly; demos show 3D FFT matching cuFFTMp on 64 GPUs and 1.5-2.8x TF32 speedups.
 - **2026-12-02** — [Boost Protein Expression and Predict Variant Effects with CodonFM 5B](https://developer.nvidia.com/blog/boost-protein-expression-and-predict-variant-effects-with-codonfm-5b/) — NVIDIA releases CodonFM-5B/CDWT, open codon-level RNA foundation models; guided designs raised expression ~4x (GFP) and ~2x (luciferase) over wild-type in A549 cells.
 - **2026-12-02** — [Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain](https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/) — NVIDIA introduces Nemotron for Science (open Nemotron 3.5 Super VL + Litmus-Bench V2.0) and an RL post-training workflow with automated verifiers; Nemotron 3.5 Super VL leads 7 of 11 science benchmarks.
 - **2026-12-02** — [Run Low-Latency Quantum Workloads on NVIDIA Groq 3 LPX](https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx/) — NVIDIA demonstrates quantum error-correction decoding on Groq 3 LPX, reporting microsecond-scale latencies 10x+ faster than CPU-based PyMatching and 14x faster per-iteration than FPGA.

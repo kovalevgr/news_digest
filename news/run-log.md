@@ -10088,3 +10088,75 @@ beyond the standing Linear/eleuther/latent-space/github-ai allowlist blockages, 
 fast-forwarded, nothing lost).
 
 Commit: `news: radar run 2026-12-04 (+13 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-04 06:0x UTC — daily — ok (+7 items, 4 companies fresh, Linear unavailable)
+
+**Branch note.** Session started with HEAD detached at `ff61379` (tip of this morning's radar
+run); local `main` was stale at `3cb4eb4` (7 commits behind). `git fetch origin main` confirmed
+`origin/main` was already at `ff61379` (same recurring stale-container-snapshot pattern as every
+daily/radar run since 2026-11-19) — fast-forwarded local `main` to match and checked it out
+before running anything. No divergence/missing work.
+
+`fetch_feeds.py` ran clean (exit 0, no source_errors). Window since last successful daily run:
+2026-12-03 06:0x UTC.
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebSearch "OpenAI announcement news December 2026" — no tier-2/3 configured) | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news listing — only in-window item found, "post-quantum cryptography" Dec 2, already captured 2026-12-02) | - |
+| google-deepmind | rss | 0 | yes (WebSearch "Google DeepMind blog announcement December 2026" — no tier-2/3 configured) | - |
+| google-research | rss | 1 | no | - |
+| microsoft | rss | 0 | yes (WebSearch "Microsoft Research blog announcement December 2026" — no tier-2/3 configured) | - |
+| nvidia | rss | 3 | no | - |
+| xai | jina | 0 | yes (anonymous Jina — worked, resolved to spacexsi.com/news; latest post still "Introducing Grok 4.7" Sep 21, nothing new in-window, same standing rebrand note as prior runs) | - |
+| mistral | rss | 1 | no | - |
+| huggingface | rss | 2 | no | - |
+| cursor | rss | 0 | yes (WebSearch "Cursor changelog update December 2026" — no tier-2/3 configured) | - |
+| perplexity | jina | 0 | yes (WebSearch directly, `JINA_API_KEY` still unset — skipped straight past the Jina tier per the established failure mode) | - |
+
+Totals: 7 items, 4 companies fresh (google-research, nvidia, mistral, huggingface) — 7
+gap-scrapes attempted (openai, anthropic, google-deepmind, microsoft, xai, cursor, perplexity,
+i.e. all 7 zero-TIER-1-fresh companies); none produced a new in-window item.
+
+**Anthropic — gap-scrape surfaced only an already-captured item.** `anthropic.com/news` still
+shows "Joint statement on transition to post-quantum cryptography" (Dec 2) as its newest post;
+this was already written to `topics/anthropic.md` and `artifacts/2026-12-02-anthropic-post-quantum-cryptography.md`
+in the 2026-12-02 run. No new Anthropic post found — confirmed via direct URL check against the
+existing topics entry, not re-added.
+
+**Hugging Face — one item cross-linked to radar, following house convention.** `Molmo 3`
+(`huggingface.co/blog/allenai/molmo3`) is Ai2's cross-post of the same release this morning's
+radar run already captured in depth under `radar/research-institutes.md` via the canonical
+`allenai.org/blog/molmo3` post (2026-12-03, LOW fit). Following the established convention (see
+2026-12-01/02/03 daily entries for MolmoWeb 2 / DR Tulu 2), written to `topics/huggingface.md`
+as a normal item with an explicit cross-link note rather than skipped or marked `[duplicate]`.
+The other Hugging Face item (`Welcome Qwen 4`) is the Qwen team's own announcement post,
+cross-posted with HF's day-0 collaboration credit — distinct from, and not a duplicate of, this
+morning's radar entries for the same underlying model (vLLM's serving-engineering post and the
+HF-trending-models listing), so written as its own item with a cross-reference note rather than
+treated as a dupe.
+
+**NVIDIA — all 3 kept as genuine posts, none dropped as pure tutorial.** `Combine Tile Code and
+SIMT Library Calls` announces a new CUDA 13.5 preview capability (not a how-to on an existing
+feature); `How to Validate an AI Factory Software Stack Ahead of Hardware Delivery` introduces
+two new tools (Mokka, DSX Air integration); `Enable Reasoning-Based Robotic Navigation with
+NVIDIA Alpamayo` ships a new model (Alpamayo 2 Edge for robotics) plus two new fine-tuning
+recipes. All three carry concrete technical substance (benchmarks, numbers, new artifacts), in
+line with the bar set by prior kept NVIDIA developer-blog posts.
+
+**7 TIER-1 items confirmed, 0 duplicates dropped, 0 ads/hiring/roundups.** All seven passed the
+real-announcement check and were written to `topics/google-research.md` (1), `topics/nvidia.md`
+(3), `topics/mistral.md` (1), and `topics/huggingface.md` (2), plus seven new
+`artifacts/2026-12-0{3,4}-*.md` files.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **103 days**). No
+News-digest cards created; today's 7 items are fully covered in the four `topics/*.md` files and
+the seven new artifacts, to be backfilled to Linear once reconnected.
+
+No push notification sent for this run: a healthy, fully-sourced day (7 items across 4
+companies, 0 invented/unconfirmed claims) with no new failure mode beyond the standing Linear
+blockage and the absent `JINA_API_KEY` (both long-flagged, owner-action-needed conditions
+already surfaced in prior runs and the weekly digest).
+
+Commit: `news: daily run 2026-12-04 (+7 items, 4 companies fresh, Linear unavailable)`.

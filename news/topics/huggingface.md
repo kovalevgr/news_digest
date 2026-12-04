@@ -5,13 +5,15 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-04** — [Welcome Qwen 4: Cutting-edge intelligence on-device](https://huggingface.co/blog/qwen4) — Alibaba's Qwen Team, with HF day-0 support, releases Qwen4-35B-A3B (~35B/3.8B-active multimodal MoE, 1M context, Apache-2.0); comparable to the larger Qwen 3.8 Flash Next per the post. See [[radar/oss-ml-systems]]/[[radar/community]] for vLLM's day-0 serving numbers on the same model.
+- **2026-12-03** — [Molmo 3: Bringing 3D understanding and grounding to an open vision-language model](https://huggingface.co/blog/allenai/molmo3) — Ai2 cross-posts Molmo 3 (open 4B/8B VLMs adding 3D understanding/grounding) to the HF blog. Same release already radar-tracked under research-institutes via the allenai.org canonical post (different URL, LOW fit, 2026-12-03 radar entry).
 - **2026-12-03** — [VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs](https://huggingface.co/blog/qvac/visionpsy2-blog) — Tether AI Research releases VisionPsy2 (850M/490M on-device VLMs, Apache 2.0), topping sub-4B VLM benchmarks the authors evaluated (850M averages 69.30 across 26 benchmarks).
 - **2026-12-02** — [Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning](https://huggingface.co/blog/allenai/molmoweb2) — Ai2 cross-posts MolmoWeb 2 (open visual web-agent family, 4B/mid/27B, SFT+RL-on-live-websites) to the HF blog. Same release already radar-tracked under research-institutes via the allenai.org canonical post (different URL, ⭐ highlight 2026-12-03 radar run).
 - **2026-12-02** — [EVA-Bench Goes Multilingual: What English Scores Don't Tell You](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual) — ServiceNow AI extends its 213-scenario voice-agent benchmark to nine languages; accuracy averages 17 points below English across six tested systems, no system clears 12% pass on all nine languages.

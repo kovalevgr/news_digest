@@ -5,25 +5,25 @@
     "last_run": "2026-08-08T16:27:06.940454+00:00"
   },
   "https://cursor.com/changelog/rss.xml": {
-    "last_run": "2026-12-03T06:02:31.730615+00:00"
+    "last_run": "2026-12-04T06:01:26.535597+00:00"
   },
   "https://deepmind.google/blog/rss.xml": {
-    "etag": "\"oEwUug\"",
+    "etag": "\"JEz1EA\"",
     "last_modified": "Wed, 28 Oct 2026 17:00:58 GMT",
-    "last_run": "2026-12-03T06:02:31.730615+00:00"
+    "last_run": "2026-12-04T06:01:26.535597+00:00"
   },
   "https://developer.nvidia.com/blog/feed": {
-    "etag": "\"162c7fef16d644d8c0f74673cea33e34\"",
-    "last_modified": "Wed, 02 Dec 2026 23:13:20 GMT",
-    "last_run": "2026-12-03T06:02:31.730615+00:00"
+    "etag": "\"73d29f8682be9e12bfc3c5807f3846c8\"",
+    "last_modified": "Thu, 03 Dec 2026 22:22:58 GMT",
+    "last_run": "2026-12-04T06:01:26.535597+00:00"
   },
   "https://huggingface.co/blog/feed.xml": {
-    "etag": "W/\"42d76-E+MxesfA62iejp7yK7KYwBX2x/4\"",
-    "last_run": "2026-12-03T06:02:31.730615+00:00"
+    "etag": "W/\"42f89-LOT7deQLBflPrrCrdhDlTgxyY5o\"",
+    "last_run": "2026-12-04T06:01:26.535597+00:00"
   },
   "https://mistral.ai/rss.xml": {
-    "etag": "W/\"a0c695c2dc21ea89e5bf9404c915cd0b-ssl\"",
-    "last_run": "2026-12-03T06:02:31.730615+00:00"
+    "etag": "W/\"59b4f5b7ca24338456920d8d503400d8-ssl\"",
+    "last_run": "2026-12-04T06:01:26.535597+00:00"
   },
   "https://news.microsoft.com/source/feed/": {
     "etag": "W/\"76d6f012764bed16bc53f3ae441962f1\"",
@@ -31,15 +31,15 @@
     "last_run": "2026-08-08T16:27:06.940454+00:00"
   },
   "https://openai.com/news/rss.xml": {
-    "last_run": "2026-12-03T06:02:31.730615+00:00"
+    "last_run": "2026-12-04T06:01:26.535597+00:00"
   },
   "https://research.google/blog/rss/": {
-    "last_modified": "Mon, 30 Nov 2026 19:25:53 GMT",
-    "last_run": "2026-12-03T06:02:31.730615+00:00"
+    "last_modified": "Thu, 03 Dec 2026 17:11:00 GMT",
+    "last_run": "2026-12-04T06:01:26.535597+00:00"
   },
   "https://www.microsoft.com/en-us/research/feed/": {
-    "etag": "\"02c8f1c6fa56e2bcce56ce04625e186b\"",
-    "last_modified": "Thu, 03 Dec 2026 00:10:11 GMT",
-    "last_run": "2026-12-03T06:02:31.730615+00:00"
+    "etag": "\"fac10dfbe7dc2ea52062b785bc6d2117\"",
+    "last_modified": "Thu, 03 Dec 2026 22:46:25 GMT",
+    "last_run": "2026-12-04T06:01:26.535597+00:00"
   }
 }

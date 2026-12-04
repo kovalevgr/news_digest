@@ -4,13 +4,14 @@ aliases:
   - Mistral
 sources:
   - https://mistral.ai/rss.xml
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 MOC page for **Mistral AI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-03** — [Introducing Mistral Crash Dynamics.](https://mistral.ai/news/mistral-crash-dynamics/) — Mistral launches Crash Dynamics ("Crashtral"), its first physics foundation model, predicting full vehicle-crash deformation trajectories in seconds (trained on ~40K crash simulations, 29M-1.5B params); early preview with Stellantis/TCS, open weights planned January 2027.
 - **2026-12-02** — [Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding](https://mistral.ai/news/keyrings-textorca-watermark/) — Mistral introduces Keyrings (distortion-free LLM watermarking) and TextOrca (its closed-form-p-value detector); detects 91-95% of watermarked 256-token responses at a 0.1% false-positive target, compatible with speculative decoding.
 - **2026-12-02** — [Content authenticity and detection tools for generative AI transparency](https://mistral.ai/news/content-authenticity/) — Mistral ships output watermarking + C2PA metadata/signatures across its products and inference layer, with public detection via API and mistral.ai/verify; on by default in Vibe, opt-in for API/Studio.
 - **2026-12-01** — [Voxtral Transcribe 3: Under the hood.](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) — Mistral publishes a technical deep dive on Voxtral Transcribe 3 (offline Small/Mini) and Voxtral Transcribe Realtime 3 (streaming), reporting SOTA multilingual WER (4.0% FLEURS, 53 languages) and low-latency realtime turn detection.

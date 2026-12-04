@@ -4,13 +4,14 @@ aliases:
   - Google AI
 sources:
   - https://research.google/blog/rss/
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 MOC page for **Google Research** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-03** — [Introducing MedGemma 2: Our most capable open model for health AI developers](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/) — Google Research releases MedGemma 2 (Gemma 4-based, 26B MoE + E4B edge sizes) adding native medical tool calling (SQL/FHIR queries, clinical Python) and grounded citations; MedAgentBench/AgentEHR/MedCalc-Bench gains of 6-56% over Gemma 4 depending on size/benchmark.
 - **2026-11-30** — [Bringing climate risk into focus with GenFocal](https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/) — Google Research introduces GenFocal, a probabilistic ML framework (published in Nature Machine Intelligence) that downscales coarse global climate simulations into sharp, 2-hourly regional weather projections with uncertainty quantification.
 
 ## 2026-W47
