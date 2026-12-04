@@ -9966,3 +9966,125 @@ No push notification sent: the Linear blockage is a standing, repeatedly-flagged
 the weekly digest), and this run surfaced nothing else new.
 
 Commit: `news: deep dive 2026-12-03 (0 cards, blocked — Linear unavailable)`.
+
+## 2026-12-04 05:0x UTC — radar — ok (+13 items, 3 highlights, Linear unavailable)
+
+**Branch note.** Session started with HEAD detached at `efd9be8` (tip of yesterday's deep-dive
+run); local `main` was stale at `3cb4eb4` (6 commits behind). `git fetch origin main` confirmed
+`origin/main` was already at `efd9be8` — fast-forwarded local `main` to match and checked it out
+before running anything (same recurring stale-container-snapshot pattern as every daily/radar
+run since 2026-11-19). No divergence/missing work.
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-03T03:03 UTC` (last successful radar
+run: 2026-12-03 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | 0 |
+| inference-infra | 0 | 0 | 0 |
+| oss-ml-systems | 2 | 2 | 1 (eleuther HTTP 404) |
+| bigtech-eng | 0 | 0 | 1 (github-ai proxy-tunnel 403) |
+| research-institutes | 1 | 1 | 0 |
+| technical-newsletters | 1 | 1 | 0 |
+| practitioner-blogs | 0 | 0 | 1 (latent-space proxy-tunnel 403) |
+| youtube | 4 | 4 | 0 |
+| community | 23 | 5 (6 items) | 1 (reddit HTTP 404) |
+| mistral-watch | 0 | 0 | 0 |
+
+Totals: 31 raw candidates (before within-run dedup), 13 confirmed, 3 source errors.
+
+**Repeat failure modes, no new ones.** `eleuther` HTTP 404 again (eleventh run in a row).
+`github-ai` and `latent-space` both failed with the same standing proxy-tunnel 403 as every
+recent run (allowlist gaps, not site-side). `reddit` switched from the usual HTTP 429 to a flat
+HTTP 404 this run — same one-fetch/day, no-retry handling either way; noting the status-code
+change in case it signals something more than a rate limit next time.
+
+**oss-ml-systems (2/2 confirmed).** Kept both raw candidates: `vllm-blog`'s Qwen4-35B-A3B day-0
+support post (top pick, see highlights below) and `pytorch-blog`'s ExecuTorch Hackathon recap
+(MEDIUM fit, no benchmark/technique detail in the fetched excerpt — a community/ecosystem story,
+not a highlight candidate by shape).
+
+**research-institutes (1/1 confirmed).** `ai2`'s Molmo 3 — verified via WebFetch, strong
+weights+code+data+eval release, but scored LOW fit per `interests.md`'s explicit "Robotics /
+3D / video generation" bucket (the release's actual angle: 3D grounding, depth, embodied
+reasoning, VLA robot-policy backbone) — out of highlight consideration despite the release
+quality.
+
+**technical-newsletters (1/1 confirmed).** `semianalysis`'s "The Everything Store Now Sells
+Annapurna Silicon" — an AWS re:Invent wrap on Amazon's own silicon lineup (Trainium3SR,
+Trainium4, Graviton5, Ergo). LOW fit — hardware-market/business-analysis, this newsletter's own
+recurring angle per `interests.md`; kept as a technically-flavored item that cleared pass 1, not
+independently verified beyond the title (outside the verification cap).
+
+**practitioner-blogs (0/0, 1 transport error).** `latent-space` failed outright (proxy-tunnel
+403, standing gap) — nothing to triage.
+
+**youtube (4/4 confirmed).** Three `yt-ai-engineer` conference talks (coding-agent review
+automation, building an agent harness from scratch, product design at 10x inference speed) kept
+at HIGH/MEDIUM fit on title/speaker basis, plus one `yt-latent-space` upload ("Why Bots are Hot")
+with no description in the feed entry, kept at LOW fit on channel-curation strength alone. All
+four hit the standing YouTube WebFetch bot-check block — title/channel only, out of highlight
+consideration as always.
+
+**community (6/23 raw, 17 dropped).** Cross-query dedup (3, not counted again below): `Show HN:
+ArkType 3.0`, `Show HN: Fuck it – how I surrendered my privacy to agents`, and `Show HN: Pump Up`
+each surfaced via both `hn-show-rag` and `hn-show-agents` — same canonical URL, counted once.
+Pass-1/out-of-bucket drops (7, all from the remaining unique HN set): `ArkType 3.0` (a TypeScript
+schema-validator release; mentions "agentic dev" only in passing, no AI/LLM content itself —
+false-positive query match), `Fuck it – how I surrendered my privacy to agents` (a personal
+narrative essay, no technique/benchmark/release substance), `misa77` (a general-purpose
+zstd-alternative decompressor, no AI content — false-positive), a self-hosted Docker registry
+(no AI content — false-positive), `Open-source guitar practice studio` (audio/NAM tool, no
+LLM/agent content — repeat drop, same item/reason as 2026-12-01), `Pump Up` (agentic-workflow
+marketing-automation SaaS pitch, consumer-app shape), `Pryzmera` GPU PDF viewer (no AI content,
+false-positive — repeat drop, same item/reason as 2026-12-02). Low-value/budget drop (1):
+`lobsters`' "The Riemann Hypothesis for humans" (a pure-math arXiv paper, no code, no bucket
+match — not even the LOW "academic papers without code" bucket really fits, since it isn't AI
+research). HF-trending budget drops (6): `hf-trending-models`' `openbmb/MiniCPM5-15B-A2.5B`
+(a legitimate small local MoE release, dropped for redundancy — Qwen4-35B-A3B was already the
+day's flagship local-MoE story) and `LumineResearch/Lumine2` (opaque entrant, no description,
+same "no signal" pattern as prior `Inkling-2-Mini`-style drops); all 4 `hf-trending-spaces`
+entries (`hugging-apps/inkling-2-mini-3d-coder` — continues the opaque-name pattern;
+`kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow` — no technical fit, adult-content shape;
+`kulkas2pintu/QWEN_EDIT_IMAGE` and `HikariDawn/CodecOPSD-H3-Ref2VA` — individual demo Spaces, no
+description). Kept (6, detailed below): `lobsters`' Ephyra (transport-blocked), `hf-daily-papers`'
+Dream-Folding-Bench and TensorLean (both ⭐, see highlights), `hf-daily-papers`' WBench-Long (LOW
+fit, kept for budget headroom), and `hf-trending-models`' Qwen4-35B-A3B base model + unsloth GGUF
+quant (written as one combined line, cross-linked to the oss-ml-systems entry — same release,
+not a separate story).
+
+**VERIFY SUBSTANCE.** 5 highlight candidates identified (the HIGH-fit ceiling for today): `vllm.ai`'s
+Qwen4-35B-A3B post and `allenai.org/blog/molmo3` verified in full via WebFetch. `huggingface.co/papers/2612.05675`
+(Dream-Folding-Bench) and `huggingface.co/papers/2612.05654` (TensorLean) verified in full via
+WebFetch against the HF paper page (arxiv.org itself is outside this session's network allowlist —
+the HF mirror page carried the full abstract plus, for TensorLean, body detail). `www.datadoghq.com`
+(Ephyra) failed verification — WebFetch DNS failure, one curl retry also tunnel-403'd — stays a
+regular item, out of highlight consideration per the one-fallback-then-keep-unverified rule.
+
+**3 top picks marked highlight today** (⭐ in the radar files; Linear's `highlight` label
+skipped, connector unavailable — see below): `Qwen4-35B-A3B on vLLM: Day-0 Support`
+(`oss-ml-systems.md`, 2026-12-04— concrete numbers across four accelerator families),
+`Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?` (`community.md`,
+2026-12-02 — a rigorous, non-saturated agent-eval benchmark with per-model numbers), and
+`TensorLean: Formal Verification of Production GPU Kernels` (`community.md`, 2026-12-02 — 66
+real previously-unknown bugs found in production FlashAttention/DeepGEMM/Liger kernels). Molmo 3
+was a strong candidate by release quality but scored LOW fit on `interests.md`'s own
+Robotics/3D bucket, so it was left out of the top 3 despite clearing verification. Silent
+categories today (0 raw candidates): lab-engineering, inference-infra, bigtech-eng, mistral-watch.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **102 days**). No
+review-queue cards created; today's 13 items (3 marked ⭐ as would-be top picks) are fully
+covered in `radar/oss-ml-systems.md`, `radar/research-institutes.md`, `radar/technical-newsletters.md`,
+`radar/youtube.md`, and `radar/community.md`, and should be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the Linear blockage is a
+standing, repeatedly-flagged condition (now 102 days, logged in every run since 2026-08-24 and
+carried in the weekly digest), and otherwise this was a healthy day — 3 substantively verified
+highlights (a four-accelerator-family vLLM day-0 release, a rigorous agent coding-eval benchmark,
+and a GPU-kernel formal-verification framework that found 66 real bugs) and no new failure mode
+beyond the standing Linear/eleuther/latent-space/github-ai allowlist blockages, reddit's cosmetic
+429→404 status-code change, and the usual stale-container-snapshot branch note (cleanly
+fast-forwarded, nothing lost).
+
+Commit: `news: radar run 2026-12-04 (+13 items, 3 highlights, Linear unavailable)`.

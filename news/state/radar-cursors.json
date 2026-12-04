@@ -1,23 +1,23 @@
 {
   "ai2": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "answerai": {
     "http": {
       "etag": "W/\"6afbdcb7-9151b\"",
       "last_modified": "Tue, 17 Nov 2026 04:48:55 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "anthropic-engineering": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00",
+    "last_run": "2026-12-04T05:03:00.565149+00:00",
     "seen": [
       "https://www.anthropic.com/engineering/how-we-contain-claude",
       "https://www.anthropic.com/engineering/april-23-postmortem",
@@ -48,55 +48,55 @@
   },
   "apple-ml": {
     "http": {
-      "etag": "W/\"6b108be1-2653\"",
-      "last_modified": "Wed, 02 Dec 2026 21:21:37 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "W/\"6b1205a6-2646\"",
+      "last_modified": "Fri, 04 Dec 2026 00:13:26 GMT",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "bair": {
     "http": {
       "etag": "\"58b85-6619f741cc200\"",
       "last_modified": "Wed, 02 Dec 2026 04:55:36 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "baseten": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00",
+    "last_run": "2026-12-04T05:03:00.565149+00:00",
     "seen": []
   },
   "cameron-wolfe": {
     "http": {
-      "etag": "W/\"534e00-3kO7cNdNB9iAY9U14TxH6s3hfRI\"",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "W/\"534e00-S4uGbQKaWXrQBxVsg3jD4B9jXjo\"",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "cloudflare-ai": {
     "http": {
       "last_modified": "Tue, 27 Oct 2026 19:27:28 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "eleuther": {
     "http": {
       "etag": "\"11ba9c1a8195af2a42f9483ac4e3a66a-ssl\"",
       "last_run": "2026-09-23T05:01:35.784180+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "eugeneyan": {
     "http": {
       "etag": "\"4728840bb8daef116b06e8b61b7f3e6c\"",
       "last_modified": "Sun, 18 Oct 2026 16:51:39 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "github-ai": {
     "http": {
@@ -104,15 +104,15 @@
       "last_modified": "Mon, 30 Nov 2026 23:06:03 GMT",
       "last_run": "2026-12-01T05:03:41.625965+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "github-trending": {
     "http": {
-      "etag": "\"6b109d1b-eee7c\"",
-      "last_modified": "Wed, 02 Dec 2026 22:35:07 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "\"6b121e07-ef5e5\"",
+      "last_modified": "Fri, 04 Dec 2026 01:57:27 GMT",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00",
+    "last_run": "2026-12-04T05:03:00.565149+00:00",
     "seen": [
       "https://github.com/PrimeIntellect-ai/prime-agent",
       "https://github.com/addyosmani/agent-skills",
@@ -464,160 +464,160 @@
     "http": {
       "etag": "\"dd10fbefdef233dc147c0dbfa42b916e\"",
       "last_modified": "Sun, 29 Nov 2026 04:18:43 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "hf-daily-papers": {
     "http": {
-      "etag": "W/\"454a9-eOCk7Hq/0yVb13ucQFv90CXeqZ4\"",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "W/\"4963b-8vuNUsA83NMtGPhK6mDeU5K3aVM\"",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "hf-trending-models": {
     "http": {
-      "etag": "W/\"28aa-UVlsWGs6dS/MtKIiydg5XfUrY2Y\"",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "W/\"294a-zpBCj4fJe9YfnD77m4LUG3havUQ\"",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00",
+    "last_run": "2026-12-04T05:03:00.565149+00:00",
     "snapshot": [
       "https://huggingface.co/Amazon-FMR/Ergo",
       "https://huggingface.co/baidu/Unlimited-SVG",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
       "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
-      "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "https://huggingface.co/SulphurAI/Sulphur-3",
+      "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
       "https://huggingface.co/Lightricks/LTX-2.5",
-      "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
       "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
       "https://huggingface.co/google/cellgemma-e4b",
-      "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+      "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "https://huggingface.co/SulphurAI/Sulphur-3",
+      "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
       "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
-      "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
-      "https://huggingface.co/Qwen/Qwen3.8-27B",
       "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
-      "https://huggingface.co/facebook/sam-3d-body-dinov3",
-      "https://huggingface.co/sand-ai/MAGI-2-preview",
-      "https://huggingface.co/llamaindex/OCRia-nano-1",
-      "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata"
+      "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "https://huggingface.co/LumineResearch/Lumine2",
+      "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+      "https://huggingface.co/facebook/sam-3d-body-dinov3"
     ]
   },
   "hf-trending-spaces": {
     "http": {
-      "etag": "W/\"123e-u6hrX+XMTJSAcg3t0k1/DvC9wl8\"",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "W/\"125b-a7sOJ3v0sDVo5Czq5mrywTwomGM\"",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00",
+    "last_run": "2026-12-04T05:03:00.565149+00:00",
     "snapshot": [
       "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
       "https://huggingface.co/spaces/dlouapre/looped-transformers",
-      "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
       "https://huggingface.co/spaces/baidu/Unlimited-SVG",
-      "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
       "https://huggingface.co/spaces/google/cellgemma",
+      "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+      "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
       "https://huggingface.co/spaces/waitinghere/Krea2T-Revamped",
-      "https://huggingface.co/spaces/Lakonik/pi-H3",
       "https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground",
-      "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
       "https://huggingface.co/spaces/rdata92/LTX-2.3-10Eros",
+      "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+      "https://huggingface.co/spaces/Lakonik/pi-H3",
+      "https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored",
+      "https://huggingface.co/spaces/traderharikrishna/Wan_2.2_I2V_14B_Custom_Lora",
       "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
       "https://huggingface.co/spaces/HuggingFaceSwarms/PyBot",
-      "https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored",
-      "https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms",
-      "https://huggingface.co/spaces/johnnysnowblind/wan2-2-fp8da-aoti-preview-2c-finishing",
-      "https://huggingface.co/spaces/traderharikrishna/Wan_2.2_I2V_14B_Custom_Lora",
       "https://huggingface.co/spaces/huggingface/moe-blogpost",
-      "https://huggingface.co/spaces/xyzanonimous5/Qwen-Image-2.1-Studio",
-      "https://huggingface.co/spaces/mrfakename/voice-isolator"
+      "https://huggingface.co/spaces/hugging-apps/inkling-2-mini-3d-coder",
+      "https://huggingface.co/spaces/kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow",
+      "https://huggingface.co/spaces/kulkas2pintu/QWEN_EDIT_IMAGE",
+      "https://huggingface.co/spaces/HikariDawn/CodecOPSD-H3-Ref2VA"
     ]
   },
   "hn-show-agents": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "hn-show-ai50": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "hn-show-inference": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "hn-show-mcp": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "hn-show-quantization": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "hn-show-rag": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "hn-trend-llm": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "huyenchip": {
     "http": {
       "etag": "W/\"6a6bdc00-532d2\"",
       "last_modified": "Thu, 30 Jul 2026 23:19:28 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "interconnects": {
     "http": {
-      "etag": "W/\"83504-WpFrqFNZjjd7TIhOqzOWzGgl1d0\"",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "W/\"83504-rG4bTZs17QxS2rH2reapr1WPAgw\"",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "jxnl": {
     "http": {
-      "etag": "\"a129da1f76be2afacb64f3faf1fbf27f\"",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "\"bd806850f1e3b83b3030a7b681770f55\"",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "latent-space": {
     "http": {
       "etag": "W/\"fc10a-4EEbJ/Dh0Te0aREYvFD9s/lUan0\"",
       "last_run": "2026-10-23T05:03:59.696465+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "lilianweng": {
     "http": {
       "etag": "\"6a55d3e3-13718\"",
       "last_modified": "Tue, 14 Jul 2026 06:14:59 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "lmsys-sglang": {
     "http": {
-      "etag": "\"3091e93bcdee0d09eb23c9a897a7852b\"",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "\"926f3b399185a2f48acdeb25c9170844\"",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00",
+    "last_run": "2026-12-04T05:03:00.565149+00:00",
     "seen": [
       "https://lmsys.org/blog/2026-08-07-hpc-ops-sglang",
       "https://lmsys.org/blog/2026-08-04-specforge-v0-3",
@@ -772,31 +772,31 @@
   },
   "lobsters": {
     "http": {
-      "etag": "\"dnau2rosod3b-927\"",
-      "last_modified": "Thu, 03 Dec 2026 05:04:03 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "\"dnbon0bmfb9c-90m\"",
+      "last_modified": "Fri, 04 Dec 2026 05:01:03 GMT",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "mistral-docs-changelog": {
     "http": {
-      "etag": "\"ebvq4k6jy9isce\"",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "\"pgqcgvd99zj9yh\"",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00",
+    "last_run": "2026-12-04T05:03:00.565149+00:00",
     "seen": [
       "https://docs.mistral.ai/getting-started/changelog"
     ]
   },
   "mistral-hf-org": {
     "http": {
-      "etag": "W/\"1470-2g3PfaElKCB1+0b1qhp4lMj5WKs\"",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "W/\"1470-dGzEpNDZPANTHCH+YNqLEEndeHA\"",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "mistral-releases": {
-    "last_run": "2026-12-03T05:04:19.790041+00:00",
+    "last_run": "2026-12-04T05:03:00.565149+00:00",
     "seen": [
       "v1.0.4",
       "v1.1.0",
@@ -809,82 +809,82 @@
   },
   "modal": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "netflix": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "pytorch-blog": {
     "http": {
-      "etag": "\"d0d8a8f5fa2a36718597f72c9ef65ca4\"",
-      "last_modified": "Wed, 02 Dec 2026 19:17:45 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "\"fe9266f077883abe9db9bbfe9f35f3e6\"",
+      "last_modified": "Thu, 03 Dec 2026 19:00:02 GMT",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "raschka": {
     "http": {
-      "etag": "W/\"2c2689-sFi3aT++xhnVMvtVs860YQk0qbM\"",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "W/\"2c2689-4wQliZK2RqWTvzELG80hM+NbmOQ\"",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "reddit": {
     "http": {
       "last_run": "2026-11-17T05:03:17.116957+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "semianalysis": {
     "http": {
-      "etag": "W/\"2fef46-CukjKczFlGckCaA//JLrXpIu1ko\"",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "etag": "W/\"3079e4-NWPZ1zW3i/mUd1hcSV4Fvi70T6g\"",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "simonwillison": {
     "http": {
       "last_modified": "Sun, 29 Nov 2026 23:58:09 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "smolai": {
     "http": {
       "etag": "\"da3f525b374d80976008633926bc9f37\"",
       "last_modified": "Thu, 03 Sep 2026 04:15:22 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "together": {
     "http": {
-      "last_modified": "Wed, 02 Dec 2026 19:10:02 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_modified": "Thu, 03 Dec 2026 19:30:42 GMT",
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "vickiboykis": {
     "http": {
       "etag": "\"6af48165-57c2\"",
       "last_modified": "Wed, 11 Nov 2026 14:53:25 GMT",
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "vllm-blog": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "vllm-releases": {
-    "last_run": "2026-12-03T05:04:19.790041+00:00",
+    "last_run": "2026-12-04T05:03:00.565149+00:00",
     "seen": [
       "ci/build/22474",
       "proto-v0.1.0",
@@ -1118,44 +1118,44 @@
   },
   "yt-ai-engineer": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "yt-gpu-mode": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "yt-karpathy": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "yt-latent-space": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "yt-mlst": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "yt-sentdex": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   },
   "yt-umar-jamil": {
     "http": {
-      "last_run": "2026-12-03T05:04:19.790041+00:00"
+      "last_run": "2026-12-04T05:03:00.565149+00:00"
     },
-    "last_run": "2026-12-03T05:04:19.790041+00:00"
+    "last_run": "2026-12-04T05:03:00.565149+00:00"
   }
 }
