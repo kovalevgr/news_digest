@@ -4,13 +4,15 @@ aliases:
   - Nvidia
 sources:
   - https://developer.nvidia.com/blog/feed
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 MOC page for **NVIDIA** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-04** — [How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models](https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models) — NVIDIA ships performance-tuned NIM microservices via an automated agentic runtime-tuning workflow (KV cache precision, batching, CUDA graphs, speculative decoding), delivering up to 2x output-token throughput per GPU on Blackwell/Hopper (1.39x geomean across 58 model-GPU combos).
+- **2026-12-04** — [Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization](https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization) — NVIDIA introduces Tensor Flop Utilization (TFU), a telemetry-only fleet-scale proxy for MFU (within 1pp, 0.98 correlation vs. app-reported MFU on 174 jobs); fleet LLM training averages 17.2% TFU, best-tuned runs reach 30-40%.
 - **2026-12-03** — [Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo](https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/) — NVIDIA releases Alpamayo 2 Edge for robotics (2B-param VLA navigation model, real-time on Jetson Thor) plus SFT/MoE fine-tuning recipes; leads navigation benchmarks despite smallest size, cuts mining-scenario minADE 67% after post-training.
 - **2026-12-03** — [How to Validate an AI Factory Software Stack Ahead of Hardware Delivery](https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/) — NVIDIA open-sources Mokka, a Kubernetes GPU/SuperNIC/fabric simulator for CPU nodes, and shows it running inside DSX Air to validate AI-factory software stacks before hardware delivery; scales a simulated fleet from 36 to 2304 nodes.
 - **2026-12-03** — [Combine Tile Code and SIMT Library Calls in One Kernel with NVIDIA CUDA Tile](https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/) — NVIDIA previews Tile/SIMT interop in CUDA 13.5, letting cuTile kernels call MathDx Tile/NVSHMEM/Warp library functions directly; demos show 3D FFT matching cuFFTMp on 64 GPUs and 1.5-2.8x TF32 speedups.

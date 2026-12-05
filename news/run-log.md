@@ -10266,3 +10266,64 @@ deeply-optimized C64 game directly relevant to the owner's own tooling) and no n
 beyond the standing Linear/eleuther/latent-space/github-ai/reddit allowlist blockages.
 
 Commit: `news: radar run 2026-12-05 (+10 items, 2 highlights, Linear unavailable)`.
+
+## 2026-12-05 06:0x UTC — daily — ok (+4 items, 3 companies fresh, Linear unavailable)
+
+**Branch note.** Session started with local `main` at `5dd8e50` (yesterday's daily-run commit,
+one commit behind). `git fetch origin main` confirmed `origin/main` was at `7f86136` (this
+morning's radar-run commit) — fast-forwarded local `main` to match via `git reset --hard
+origin/main` and checked it out before running anything, same recurring stale-container-snapshot
+pattern as every daily/radar run since 2026-11-19. No divergence/missing work.
+
+`fetch_feeds.py` ran clean (exit 0; one transient source_error on google-deepmind, see note
+below). Window since last successful daily run: 2026-12-04 06:0x UTC.
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebSearch "OpenAI announcement news December 2026" — no December 2026 coverage found, no tier-2/3 configured) | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news — newest still "Joint statement on transition to post-quantum cryptography" Dec 2, already captured 2026-12-02) | - |
+| google-deepmind | rss | 0 | yes (transient TRAP/not-a-feed on the script's own conditional GET; re-fetched directly — valid RSS, newest item still Dec 1, nothing in-window; WebSearch cross-check also found no December 2026 posts) | 1 (self-resolved, see note) |
+| google-research | rss | 1 | no | - |
+| microsoft | rss | 0 | yes (WebSearch "Microsoft Research blog announcement December 2026" — no December 2026 coverage found, no tier-2/3 configured) | - |
+| nvidia | rss | 2 | no | - |
+| xai | jina | 0 | yes (anonymous Jina — worked, resolved to spacexsi.com/news; latest post still "Introducing Grok 4.7" Sep 21, nothing new in-window, same standing rebrand note as prior runs) | - |
+| mistral | rss | 0 | no (confirmed HTTP 304 not-modified — skipped gap-scrape per established 304 precedent) | - |
+| huggingface | rss | 1 | no | - |
+| cursor | rss | 0 | yes (WebSearch "Cursor changelog update December 2026" — no December 2026 entries found, latest third-party-tracked release Nov 6) | - |
+| perplexity | jina | 0 | yes (WebSearch directly, `JINA_API_KEY` still unset — skipped straight past the Jina tier per the established failure mode; no December 2026 coverage found) | - |
+
+Totals: 4 items, 3 companies fresh (google-research, nvidia, huggingface) — 7 gap-scrapes
+attempted (openai, anthropic, google-deepmind, microsoft, xai, cursor, perplexity, i.e. all 7
+zero-TIER-1-fresh companies; mistral excluded, 304-confirmed); none produced a new in-window
+item.
+
+**google-deepmind — transient TRAP/not-a-feed, confirmed a non-issue.** `fetch_feeds.py`'s own
+run flagged `deepmind.google/blog/rss.xml` as `TRAP/not-a-feed` (body didn't pass the `<rss`/
+`<feed` guard). Re-fetching the exact same URL immediately after with the same User-Agent
+(both raw `urllib` and `curl`) returned a clean, well-formed RSS 2.0 document (same ETag
+`"uoHelA"` the script's own conditional GET had just cached), with items parsed back to
+2026-10-xx and nothing newer than **2026-12-01 17:01 UTC** (`CellGemma`) — before this run's
+window start (2026-12-04T04:01 UTC) regardless. Read as a one-off transport/proxy hiccup on
+that single request, not a new content-type trap matching the TRAP-URL warnings in
+`companies.md`/`sources.json` (those are permanent HTML-for-feed swaps; this URL serves a
+genuine feed on every other check) — no config change made. Net effect on today's run: zero,
+since the feed confirms no fresh Google DeepMind item existed in-window anyway.
+
+**4 TIER-1 items confirmed, 0 duplicates dropped, 0 ads/hiring/roundups.** All four passed the
+real-announcement check (Google Research's commitment-tuning post, NVIDIA's NIM-tuning and
+Tensor-Flop-Utilization posts, Hugging Face's Multiverse-Computing Ash robot model) and were
+written to `topics/google-research.md` (1), `topics/nvidia.md` (2), and `topics/huggingface.md`
+(1), plus four new `artifacts/2026-12-04-*.md` files. No cross-company same-URL overlaps today.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **104 days**). No
+News-digest cards created; today's 4 items are fully covered in the three `topics/*.md` files
+and the four new artifacts, to be backfilled to Linear once reconnected.
+
+No push notification sent for this run: a healthy, fully-sourced day (4 items across 3
+companies, 0 invented/unconfirmed claims) with no new failure mode beyond the standing Linear
+blockage and the absent `JINA_API_KEY` (both long-flagged, owner-action-needed conditions
+already surfaced in prior runs and the weekly digest) and the self-resolved google-deepmind
+transient noted above.
+
+Commit: `news: daily run 2026-12-05 (+4 items, 3 companies fresh, Linear unavailable)`.
