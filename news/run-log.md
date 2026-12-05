@@ -10160,3 +10160,109 @@ blockage and the absent `JINA_API_KEY` (both long-flagged, owner-action-needed c
 already surfaced in prior runs and the weekly digest).
 
 Commit: `news: daily run 2026-12-04 (+7 items, 4 companies fresh, Linear unavailable)`.
+
+## 2026-12-05 05:0x UTC — radar — ok (+10 items, 2 highlights, Linear unavailable)
+
+**Branch note.** None this run — session started clean at `5dd8e50` (yesterday's daily-run
+commit), already matching `origin/main`; no stale-snapshot fetch/fast-forward was needed (the
+first clean start since the stale-container-snapshot pattern began 2026-11-19).
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-04T03:02:53 UTC` (last successful
+radar run: 2026-12-04 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | 0 |
+| inference-infra | 0 | 0 | 0 |
+| oss-ml-systems | 1 | 1 | 1 (eleuther HTTP 404) |
+| bigtech-eng | 0 | 0 | 1 (github-ai proxy-tunnel 403) |
+| research-institutes | 0 | 0 | 0 |
+| technical-newsletters | 1 | 1 | 0 |
+| practitioner-blogs | 0 | 0 | 1 (latent-space proxy-tunnel 403) |
+| youtube | 6 | 5 | 0 |
+| community | 21 | 2 (3 items) | 1 (reddit HTTP 404) |
+| mistral-watch | 0 | 0 | 0 |
+
+Totals: 29 raw candidates (before within-run dedup), 10 confirmed, 3 source errors.
+
+**Repeat failure modes, no new ones.** `eleuther` HTTP 404 again (twelfth run in a row).
+`github-ai` and `latent-space` both failed with the same standing proxy-tunnel 403 as every
+recent run (allowlist gaps, not site-side). `reddit` HTTP 404 again (fourth run in this shape).
+
+**youtube (6 raw, 5 confirmed, 1 dropped as a same-story duplicate).** `yt-ai-engineer`'s
+"UPDATED: The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran"
+(`watch?v=jluFLznjXSo`) is a re-upload of the same talk already in this file's 2026-12-01 entry
+(`watch?v=sMkeP2FQWbc`, same speaker/title minus "UPDATED:") — a different video ID, so it
+cleared the canonical-URL dedup pass but was caught on pass-2 judgement ("same story?") and
+skipped rather than written as a new item, the same handling as this file's standing "GPU MODE
+videos appear twice" rule. The other 5 (two `yt-ai-engineer` conference talks, one `yt-gpu-mode`
+lecture, two `yt-latent-space` uploads) all hit the standing YouTube WebFetch bot-check block —
+title/channel only, out of highlight consideration as always.
+
+**oss-ml-systems (1/1 confirmed).** `lmsys-sglang`'s SGLang v1.0.0 announcement — verified via
+WebFetch in full (see highlights below).
+
+**technical-newsletters (1/1 confirmed).** `semianalysis`'s "No Red Flags: Jensen Is Back, But
+Things Have Changed" — a Jensen Huang/Washington-policy/GPU-export-control wrap. LOW fit per
+`interests.md`'s hardware-market/business-analysis bucket (same recurring SemiAnalysis angle as
+the "Everything Store" entry already in this week's file) — kept on the feed summary, not
+independently verified beyond it.
+
+**community (3 items/2 stories confirmed, 21 raw, 18 dropped).** Cross-query dedup (5, not
+counted again below): "Free PDF road maps" (hn-show-inference/rag/mcp, 2 extra), "Weavon"
+(hn-show-rag/mcp, 1 extra), "ArkType 3.0" (hn-show-rag/agents, 1 extra), "Fuck it – how I
+surrendered my privacy to agents" (hn-show-rag/agents, 1 extra) — same canonical URL each time,
+counted once. Pass-1/false-positive drops (6, all from the remaining unique HN set): `BoltOS` (a
+from-scratch x64 hobby OS, no AI content), "Free PDF road maps" (an offline-maps tool, no AI
+content), "Dex by SuperDurable" (a generic durable-execution engine, no AI/LLM content),
+"Weavon" (a Pandoc-replacement in Rust, no AI content), "ArkType 3.0" (TypeScript validator that
+mentions "agentic dev" only in passing — repeat false-positive, same item/reason as
+2026-12-03/04), "misa77" (a zstd-alternative decompressor, no AI content — repeat
+false-positive). Consumer-app-shape drop (1): `offlaneai.com`'s "AI tools that run in browser
+via WebGPU with no uploads" — fifty in-browser media tools (background removal, subtitles,
+speech-to-text, video compression); reads as a Show-HN consumer-app launch per the standing
+pass-1 rule, not an engineering writeup, despite the WebGPU/on-device framing. Narrative-essay
+drop (1): "Fuck it – how I surrendered my privacy to agents" (personal essay, no
+technique/benchmark/release substance — repeat, same item/reason as 2026-12-04). HF-trending
+budget/redundancy drops (9 listed as raw, counted once each): `Qwen/Qwen4-35B-A3B-FP8`,
+`AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF`, `orcarouter/Qwen4-35B-A3B-abliterated-GGUF` — three
+more listings of the same Qwen4-35B-A3B release this file already gave flagship coverage to on
+2026-12-03/04 (base model, unsloth GGUF, and vLLM's day-0 serving post); `alesha-pro/Looped-
+Qwen3.8-Flash-Next` — opaque entrant, no description, same "no signal" pattern as prior
+`Inkling-2-Mini`-style drops; `hf-trending-spaces`' `Ridinthatjawn/wan2-2-fp8da-aoti-preview-2c-
+finishing` — individual demo Space, no description. Kept (2 stories/3 items, detailed below):
+`hn-trend-llm`'s Lest (⭐, see highlights) and `hf-trending-models`' two MedGemma 2 sizes
+(combined one line, LOW-MEDIUM fit, kept for budget headroom).
+
+**VERIFY SUBSTANCE.** 2 highlight candidates identified. `lmsys.org`'s SGLang v1.0.0 post
+verified in full via WebFetch (release scope, API-compatibility policy, feature list — see the
+oss-ml-systems entry). `github.com/needlestack/lest-c64` verified via `git clone --depth 1` and
+reading README.md + docs/SPACE.md — WebFetch is gateway-blocked for github.com, the same
+transport rule as every prior GitHub verification this file has done; confirmed the repo's own
+credits line attributes the code to Claude in Claude Code, not just the HN submission title's
+claim.
+
+**2 top picks marked highlight today** (⭐ in the radar files; Linear's `highlight` label
+skipped, connector unavailable — see below): `SGLang v1.0.0: the First Stable Release`
+(`oss-ml-systems.md`, 2026-12-05 — the engine's first stability/compatibility-policy commitment
+after 150+ releases) and `Lest: a 3D first-person game for the Commodore 64, built with Claude
+Code` (`community.md`, 2026-12-04 — a verified, months-long, deeply-optimized 6502 project built
+with the owner's own daily tool, not a toy demo). Silent categories today (0 raw candidates):
+lab-engineering, inference-infra, research-institutes — plus bigtech-eng and practitioner-blogs
+silent net of their standing source errors, and mistral-watch silent as usual; a quieter day
+than this week's prior runs (6 of 10 categories empty or error-only).
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **103 days**). No
+review-queue cards created; today's 10 items (2 marked ⭐ as would-be top picks) are fully
+covered in `radar/oss-ml-systems.md`, `radar/technical-newsletters.md`, `radar/youtube.md`, and
+`radar/community.md`, and should be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the Linear blockage is a
+standing, repeatedly-flagged condition (now 103 days, logged in every run since 2026-08-24 and
+carried in the weekly digest), and otherwise this was a healthy, lighter day — 2 substantively
+verified highlights (a major inference engine's first stable release, and a Claude-Code-built,
+deeply-optimized C64 game directly relevant to the owner's own tooling) and no new failure mode
+beyond the standing Linear/eleuther/latent-space/github-ai/reddit allowlist blockages.
+
+Commit: `news: radar run 2026-12-05 (+10 items, 2 highlights, Linear unavailable)`.
