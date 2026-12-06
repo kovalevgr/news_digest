@@ -10327,3 +10327,104 @@ already surfaced in prior runs and the weekly digest) and the self-resolved goog
 transient noted above.
 
 Commit: `news: daily run 2026-12-05 (+4 items, 3 companies fresh, Linear unavailable)`.
+
+## 2026-12-06 05:0x UTC — radar — ok (+11 items, 3 highlights, Linear unavailable)
+
+**Branch note.** Session started with local `main` detached at `037d4ba` (yesterday's daily-run
+commit), already matching `origin/main` — `git fetch origin main` confirmed no divergence.
+Checked out a tracking `main` branch at the same commit before running anything; same recurring
+stale-container-snapshot pattern as every daily/radar run since 2026-11-19, no missing work.
+
+`fetch_radar.py` ran clean (exit 0; 4 standing source errors, see below). Window since
+`2026-12-05T03:02:43 UTC` (last successful radar run: 2026-12-05 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | 0 |
+| inference-infra | 0 | 0 | 0 |
+| oss-ml-systems | 0 | 0 | 1 (eleuther HTTP 404) |
+| bigtech-eng | 0 | 0 | 1 (github-ai proxy-tunnel 403) |
+| research-institutes | 1 | 1 | 0 |
+| technical-newsletters | 0 | 0 | 0 |
+| practitioner-blogs | 0 | 0 | 1 (latent-space proxy-tunnel 403) |
+| youtube | 8 | 5 | 0 |
+| community | 15 | 5 | 1 (reddit HTTP 404) |
+| mistral-watch | 0 | 0 | 0 |
+
+Totals: 24 raw candidates (before within-run dedup), 11 confirmed, 4 source errors.
+
+**Repeat failure modes, no new ones.** `eleuther` HTTP 404 again, `github-ai`/`latent-space`
+both failed with the same standing proxy-tunnel 403 (allowlist gaps, not site-side), `reddit`
+HTTP 404 again — all four match every recent run's shape exactly, no new breakage.
+
+**research-institutes (1/1 confirmed).** `bair`'s "Fantastic ML Discoveries and Where to Find
+Them" — verified in full (see highlights below).
+
+**youtube (8 raw, 5 confirmed, 3 dropped).** `yt-ai-engineer` (4/4 kept: two AI Engineer Sydney
+2026 keynote-day livestreams plus two named conference talks — "Agent Shapes," "Judgement Is the
+Last Job") and `yt-gpu-mode`'s "PTX in Lean" (1/1 kept — directly continues the GPU MODE "Lecture
+125: Formalizing PTX in Lean" already tracked 2026-12-04 and this week's TensorLean paper). All
+five hit the standing YouTube WebFetch bot-check block — title/channel only, out of highlight
+consideration (confirmed again this run on the GPU MODE video). Dropped: `yt-mlst`'s three
+`#shorts` entries ("You Better Hope Ken Stanley Is Right," "Why Firing Linguists Made AI
+Smarter," "We're Paying AI Labs to Own Our Math") — short-form clip format, too thin to carry a
+technique/benchmark/release on their own even by channel-curation strength; a new drop shape for
+this file (first time `#shorts` have shown up from this source).
+
+**community (5/15 confirmed, 10 dropped).** Cross-query dedup (2, not counted again below):
+"Tacit" and "Weavon" each matched both `hn-show-mcp` and `hn-show-rag`'s loose Algolia keyword
+queries, same canonical URL each time, counted once. Same-story duplicate drop (1): `hn-trend-llm`'s
+"C64 3D first person game written in assembly by an LLM" is the identical `needlestack/lest-c64`
+URL already written to this file on 2026-12-04 (and highlighted that day) — skipped, not
+re-added. False-positive drops (4, all non-AI despite surviving the `MCP`/`RAG` keyword filters):
+`Pushq` (a BullMQ-alternative task queue), `Ibex` (a C++ execution engine for Polars), `GitVolt`
+(a Rust/GPUI git client — "heavy use of AI to build" per the text, but the product itself isn't
+AI), `Dex by SuperDurable` (a generic durable-execution engine — repeat false-positive, same
+item/reason as 2026-12-05). Consumer-app-shape drop (1): `offlaneai.com`'s "AI tools that run in
+browser via WebGPU with no uploads" — fifty in-browser media tools (background removal,
+subtitles, speech-to-text), same standing pass-1 rule as prior consumer-app drops. Product-launch
+drop (1): "Tacit, silent speech headphones that work without calibration" — a hardware product
+launch; the ML lip/jaw-signal decoding is real but the post is a company-launch narrative with no
+released technique, benchmark or code to assess. Kept (5 items, all HF trending, detailed below):
+3 trending models (`strata-engine/Qwen4-35B-A3B-Strata`, `black-forest-labs/flung-8b`,
+`sliderforthewin/Looped-Qwen4-35B-A3B`) and 2 trending Spaces (`akhaliq/Unlimited-SVG-ZeroGPU`,
+`AST-1320/Qwen-2511-Plus-Flux.2-klein`, both LOW fit, kept for budget headroom).
+
+**Highlights (3 — today's verification cap used on bair + the two strongest HF models; GPU
+MODE's "PTX in Lean" hit the standing YouTube block as usual).**
+
+- ⭐ **[Fantastic ML Discoveries and Where to Find Them](https://bair.berkeley.edu/blog/2026/12/05/fantasticml/)**
+  (research-institutes) — BAIR's FantasticML: 48 expert-verified ML-research tasks (median 10
+  competing reference methods each) testing whether agents can out-discover the human SOTA
+  method, not just hit a number — 7 frontier coding agents beat the human reference on nearly
+  every task but mostly by recombining known techniques, staying under half the attainable limit
+  on most tasks; anti-reward-hacking design (component-scoped edits, hidden-data re-verification,
+  closed exploits) and a scoring rule validated against 812 real SOTA series. Paper, site and code
+  all released. HIGH fit — "Evals in practice" + "Reproducible techniques WITH CODE" — today's
+  top pick.
+- ⭐ **[strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata)**
+  (community) — a mixed-precision GPU/RAM/disk offloading runtime for Qwen4-35B-A3B with three
+  consumer-hardware packs (12/24/32GB GPU) and self-measured fidelity numbers (97.6%/96.8%/89.3%
+  same-next-word vs. BF16). HIGH fit — direct hit on "Local/self-hosted models: quantization,
+  serving cost/perf, runs on my hardware" — today's second top pick.
+- ⭐ **[black-forest-labs/flung-8b](https://huggingface.co/black-forest-labs/flung-8b)** (community)
+  — Black Forest Labs' first language model: a flow-matching ("language flow transformer") text
+  model that drafts 128-token blocks in parallel instead of decoding one token at a time, with a
+  paper and a real benchmark table (GSM8K 87.9, HumanEval 70.7). HIGH fit — a major lab's novel
+  architecture pivot with reproducible numbers — today's third top pick.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **104 days**). No
+review-queue cards created; today's 11 items (3 marked ⭐ as top picks) are fully covered in
+`radar/research-institutes.md`, `radar/community.md`, and `radar/youtube.md`, and should be
+backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the Linear blockage is a
+standing, repeatedly-flagged condition (104 days, logged in every run since 2026-08-24 and
+carried in the weekly digest), and otherwise this was a healthy day — 3 substantively verified
+highlights (a rigorous new agent-research-discovery benchmark, a consumer-hardware MoE-offloading
+runtime with real fidelity numbers, and a major lab's first language model built on flow matching)
+and no new failure mode beyond the standing Linear/eleuther/latent-space/github-ai/reddit
+allowlist blockages and a new (first-seen) thin-content drop shape (YouTube `#shorts`).
+
+Commit: `news: radar run 2026-12-06 (+11 items, 3 highlights, Linear unavailable)`.
