@@ -4,7 +4,7 @@ aliases:
   - Open AI
 sources:
   - https://openai.com/news/rss.xml
-updated: 2026-12-03
+updated: 2026-12-06
 ---
 
 MOC page for **OpenAI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
@@ -12,6 +12,7 @@ MOC page for **OpenAI** — AI-news items collected daily by the news routine (s
 ## 2026-W49
 
 - **2026-12-02** — [The demand for frontier intelligence](https://openai.com/index/the-demand-for-frontier-intelligence) — OpenAI Economic Research finds business users' weekly frontier-reasoning-model requests grew 3.5x (vs. 1.4x overall) between April and November 2026, with technical departments leading usage growth.
+- **2026-12-02** — [Bringing dots to more people in ChatGPT](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) — OpenAI expands its "dots" proactive-assistant feature worldwide to Plus/Pro/Business plans (on by default for Enterprise), adding secure logins, ChatGPT Wallet purchases, phone/iMessage access, and a new mobile layout. Backfilled: missed by TIER-1 RSS on its original day, confirmed today via primary source.
 
 ## 2026-W47
 

@@ -10428,3 +10428,69 @@ and no new failure mode beyond the standing Linear/eleuther/latent-space/github-
 allowlist blockages and a new (first-seen) thin-content drop shape (YouTube `#shorts`).
 
 Commit: `news: radar run 2026-12-06 (+11 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-06 06:0x UTC — daily — ok (+2 items, 2 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0; 4 standing 304-not-modified responses, see below). Window since
+`2026-12-05T04:01:47 UTC` (last successful daily run: 2026-12-05 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebSearch "OpenAI announcement news December 2026" — inconclusive; direct WebFetch of the openai.com/news listing then surfaced 1 in-window Product item TIER-1 had missed on its original day) | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news — 1 new item, a second joint statement distinct from the already-captured Dec 2 post-quantum one) | - |
+| google-deepmind | rss | 0 | yes (WebFetch deepmind.google/blog/ + WebSearch cross-check — newest full-dated items still Dec 1 CellGemma/Antigravity-citation-verification, both already captured; three "December 2026"-only-dated listing entries resolve to those same posts plus the out-of-window Gemini 4 Live item) | - |
+| google-research | rss | 0 | yes (WebSearch + WebFetch research.google/blog/2026/12 — newest items still MedGemma 2 (Dec 3) and commitment tuning (Dec 4), both already captured) | - |
+| microsoft | rss | 0 | no (confirmed HTTP 304 not-modified — skipped gap-scrape per established 304 precedent) | - |
+| nvidia | rss | 0 | no (confirmed HTTP 304 not-modified — skipped gap-scrape per established 304 precedent) | - |
+| xai | jina | 0 | yes (anonymous Jina — worked, resolved to spacexsi.com/news; latest post still "Introducing Grok 4.7" Sep 21, nothing new in-window, same standing rebrand note as prior runs) | - |
+| mistral | rss | 0 | no (confirmed HTTP 304 not-modified — skipped gap-scrape per established 304 precedent) | - |
+| huggingface | rss | 0 | no (confirmed HTTP 304 not-modified — skipped gap-scrape per established 304 precedent) | - |
+| cursor | rss | 0 | yes (WebSearch "Cursor changelog update December 2026" — no December 2026 entries found, latest third-party-tracked release Nov 6) | - |
+| perplexity | jina | 0 | yes (WebSearch directly, `JINA_API_KEY` still unset — skipped straight past the Jina tier per the established failure mode; no December 2026 coverage found) | - |
+
+Totals: 2 items, 2 companies fresh (anthropic, openai) — 9 gap-scrapes attempted (all companies
+except the four 304-confirmed ones); 2 produced a new in-window item.
+
+**anthropic — new joint statement, filed single-owner per established precedent.** Gap-scrape of
+anthropic.com/news surfaced "Joint statement from Anthropic and OpenAI on recent advances in
+cryptography" (Dec 5, 2026): both companies say researchers separately found weaknesses in some
+internet cryptography while testing unreleased models — not an immediate threat, but both are
+accelerating their own move to post-quantum cryptography (first half of 2027). This is a distinct
+story from the Dec 2 eight-company post-quantum joint statement already in `topics/anthropic.md`
+(and explicitly says so, citing unrelated lattice-cryptography papers). OpenAI publishes the same
+story at its own URL under category "Security" — correctly excluded from OpenAI's TIER-1 RSS by
+the Product/Engineering/Research/Publication/Release keep-filter (2026-08-08 audit). Per the
+workflow's cross-company dedup rule and this repo's own precedent for the Dec 2 joint statement
+(filed under Anthropic only, no duplicate entry or marker in `topics/openai.md`), this item is
+filed under Anthropic alone — no `[duplicate]` entry added to OpenAI.
+
+**openai — one backfilled Product item.** "Bringing dots to more people in ChatGPT" (Dec 2, 2026,
+category Product — inside the keep-list) was missed by TIER-1 on its original day (cursor/ETag
+gap, not a category-filter drop) and surfaced today via direct WebFetch of the openai.com/news
+listing (the WebSearch gap-scrape itself found nothing conclusive). Confirmed as a real expansion
+of the September "dots" launch to more plans/regions (worldwide on Plus/Pro/Business, on by
+default for Enterprise) plus new capabilities (secure logins, ChatGPT Wallet purchases,
+phone/iMessage access) — written with a "Backfilled" note, same convention as the 2026-11-24
+Astra/Shirudo backfills.
+
+**google-deepmind & google-research — both zero-TIER-1, confirmed clean.** Direct listing checks
+found no post newer than what is already in `topics/` for either company.
+
+**2 items confirmed via gap-scrape, 0 duplicates dropped beyond the cross-company case above, 0
+ads/hiring/roundups.** Written to `topics/anthropic.md` (1) and `topics/openai.md` (1), plus two
+new artifacts: `artifacts/2026-12-05-anthropic-joint-statement-cryptography.md` and
+`artifacts/2026-12-02-openai-dots-more-people.md`.
+
+**Linear: UNAVAILABLE again this run** — reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24 — now **104 days**). No
+News-digest cards created; today's 2 items are fully covered in the two `topics/*.md` files and
+the two new artifacts, to be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run's news content: both items are
+substantively sourced and neither needs the owner's immediate action today (the cryptography
+statement is notable but explicitly non-urgent per both companies' own text, and the dots rollout
+is a routine product expansion) — the standing Linear blockage (104 days) and absent
+`JINA_API_KEY` are both long-flagged, owner-action-needed conditions already surfaced in prior
+runs and the weekly digest, not new today.
+
+Commit: `news: daily run 2026-12-06 (+2 items, 2 companies fresh, Linear unavailable)`.
