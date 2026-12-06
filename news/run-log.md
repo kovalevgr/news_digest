@@ -10494,3 +10494,67 @@ is a routine product expansion) — the standing Linear blockage (104 days) and 
 runs and the weekly digest, not new today.
 
 Commit: `news: daily run 2026-12-06 (+2 items, 2 companies fresh, Linear unavailable)`.
+
+## 2026-12-06 07:1x UTC — weekly digest 2026-W49 — ok (Linear unavailable)
+
+Wrote `news/weeks/2026-W49/summary.md` (new, not a regeneration — the directory did not exist).
+Scope: ISO week 2026-W49 = 30 Nov – 6 Dec. **41 items / 8 of 11 companies fresh.**
+
+| company | items | ⭐ (High per Linear priority rubric) |
+| --- | --- | --- |
+| huggingface | 13 | 5 |
+| nvidia | 13 | 5 |
+| mistral | 5 | 3 |
+| google-research | 3 | 2 |
+| anthropic | 2 | 1 |
+| google-deepmind | 2 | 1 |
+| openai | 2 | 1 |
+| microsoft | 1 | 1 |
+| xai / cursor / perplexity | 0 | — reported silent, not padded |
+
+Verification done before committing: all 41 item URLs in the digest were diffed against the
+`## 2026-W49` URLs in `news/topics/*.md` — exact set match, zero in one and not the other, zero
+invented links. Per-item text comes from the `## card` blocks of the 41 `news/artifacts/` files;
+⭐ items additionally carry their `**Деталі:**` bullets trimmed to 3–4.
+
+**Week-heading drift: resolved.** Unlike W47/W48, this week's daily runs opened `## 2026-W49`
+in `topics/*.md` and wrote under it; every one of the 41 items is dated inside 30 Nov – 5 Dec.
+No file restructuring needed and no change to the `WRITE STATE` heading logic — the open question
+carried by the W48 digest is closed.
+
+**Radar week summary** (step 3): 77 items across 7 of 10 categories, 16 highlights. community 31,
+youtube 25, oss-ml-systems 8, research-institutes 7, bigtech-eng 3, technical-newsletters 2,
+practitioner-blogs 1; inference-infra / lab-engineering / mistral-watch at 0. 68 of 77 dated
+in-week, 9 older (oldest 2026-09-19, pulled in via HF trending). One `## 2026-W49` heading per
+file — last week's duplicate-heading defect in `radar/community.md` did not recur. Top-3 chosen:
+TensorLean (formal verification of 143 production GPU kernels, 66 previously-unknown bugs),
+Amazon Ergo (1.1T/55B-active open weights + SGLang day-0), Paged Experts in SGLang (MoE larger
+than VRAM on a 16GB desktop / 8GB laptop). Deep dives this week: **0** — `radar/deep/` still holds
+only `TEMPLATE.md`; the Mon+Thu deep-dive runs (30 Nov, 3 Dec) are both logged `blocked (Linear
+unavailable)`, so the hot-label queue the routine consumes does not exist. `hot`-approved vs
+expired: unmeasurable for the same reason.
+
+**Linear: UNAVAILABLE — day 105, exactly 15 weeks.** Reconnecting to the Linear MCP server with
+its existing sign-in was refused again this run (a new owner sign-in is required and a
+non-interactive scheduled session cannot complete OAuth; separately `plugin:design:linear` failed
+to connect with `ERR_PROXY_TUNNEL`, proxy 403). Therefore workflow steps 4 (DIGEST CARD) and 5
+(Close the board week) were **not performed**: no `📰 Тижневий дайджест 2026-W49` issue in project
+"News digest", no Todo cards moved to Done, no Radar review-queue cleanup. Standing since
+2026-08-24. Owner action needed: reconnect the Linear connector (claude.ai Settings → Connectors)
+or authorize it via `/mcp` in an interactive session. All content is in the repo — only board
+delivery is lost.
+
+**Collection losses this week — two standing, one new note.**
+- `perplexity.ai` — anonymous Jina still returns `403 AbuseAlleviationError`, `JINA_API_KEY` still
+  unset; zero Perplexity items landed this week.
+- `cursor.com/changelog` — latest entry visible to both the feed and WebSearch is dated 6 Nov, so
+  Cursor is genuinely quiet rather than the fetch being broken.
+- **[[xai]] — new note.** The Jina gap-scrape worked this week but resolves to `spacexsi.com/news`,
+  whose newest post is "Introducing Grok 4.7" (21 Sep). xAI has been quiet for over two months —
+  silent, not unreachable. Worth the owner's eye: the source URL in `sources.json` may need
+  re-pointing at the rebranded domain.
+
+Owner push notification sent for this run (weekly digest delivered + the 105-day Linear blockage,
+which is the one owner-action item).
+
+Commit: `news: weekly digest 2026-W49`.
