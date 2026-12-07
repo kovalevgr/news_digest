@@ -4,10 +4,14 @@ aliases:
   - Anysphere
 sources:
   - https://cursor.com/changelog/rss.xml
-updated: 2026-11-12
+updated: 2026-12-07
 ---
 
 MOC page for **Cursor** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W50
+
+- **2026-12-07** — [Multiplayer Agents Everywhere you Work](https://cursor.com/changelog/multiplayer-slack) — Cursor makes Cloud Agents multiplayer by default across Slack, Microsoft Teams, Linear, GitHub, and Jira; agents run as team-owned service accounts with per-user auth, attribution, and billing so any teammate can steer a running agent.
 
 ## 2026-W45
 

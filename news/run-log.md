@@ -10661,3 +10661,55 @@ eleuther/latent-space/github-ai allowlist blockages and the recurring blog/gist 
 during verification.
 
 Commit: `news: radar run 2026-12-07 (+14 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-07 06:0x UTC — daily — ok (+1 item, 1 company fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0; 3 standing 304-not-modified responses — nvidia, mistral,
+huggingface — skipped gap-scrape per established 304 precedent). Window since
+`2026-12-06T04:01:31 UTC` (last successful daily run: 2026-12-06 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (curl openai.com/news listing — all December items already captured or excluded by the category_keep filter: "How we measure alignment" (Safety and Alignment), the OpenAI/Salesforce and OpenAI/AWS partnership posts (Company), both cryptography joint statements (Security, owned by Anthropic per standing cross-company precedent) — none in {Product, Engineering, Research, Publication, Release}) | - |
+| anthropic | fetch | 0 | yes (curl anthropic.com/news — newest `publishedOn` still Dec 5 joint-statement-cryptography, already captured; the one Dec 6 timestamp found in the page's embedded JSON is `_updatedAt` metadata on the already-captured Nov 20 IPO-close post, not a new item) | - |
+| google-deepmind | rss | 0 | yes (curl returned a client-rendered shell with no listing data; WebSearch cross-check surfaced CellGemma and the Antigravity citation-verification post, both already captured Dec 1) | - |
+| google-research | rss | 0 | yes (curl returned a client-rendered shell with no listing data; WebSearch cross-check surfaced MedGemma 2 (Dec 3) and commitment tuning (Dec 4), both already captured) | - |
+| microsoft | rss | 0 | yes (curl microsoft.com/en-us/research/blog listing — all linked posts already in topics/microsoft.md; confirmed HTTP 200, not 304, so gap-scrape was run rather than skipped) | - |
+| nvidia | rss | 0 | no (confirmed HTTP 304 not-modified — skipped gap-scrape per established 304 precedent) | - |
+| xai | jina | 0 | yes (anonymous Jina — worked, resolved to spacexsi.com/news; latest post still "Introducing Grok 4.7" Sep 21, same standing rebrand note as prior runs) | - |
+| mistral | rss | 0 | no (confirmed HTTP 304 not-modified — skipped gap-scrape per established 304 precedent) | - |
+| huggingface | rss | 0 | no (confirmed HTTP 304 not-modified — skipped gap-scrape per established 304 precedent) | - |
+| cursor | rss | 1 | no (TIER-1 fresh) | - |
+| perplexity | jina | 0 | yes (`JINA_API_KEY` still unset, WebSearch directly per established failure mode — no December 2026 coverage found, closest Nov 25) | - |
+
+Totals: 1 item, 1 company fresh (cursor) — 8 gap-scrapes attempted (all companies except the three
+304-confirmed ones), 0 produced a new in-window item.
+
+**cursor — only fresh item of the day, TIER-1 RSS.** "Multiplayer Agents Everywhere you Work" (Dec
+7, 2026): Cursor makes Cloud Agents multiplayer by default across Slack, Microsoft Teams, Linear,
+GitHub, and Jira — any teammate can join and steer a running agent via `@Build`. Fetched the full
+changelog page via WebFetch for the technical details written into the artifact: agents run under
+a team-owned service account (not the creator's personal secrets/files), auth/approval prompts and
+PR/commit attribution follow whoever is currently steering, billing follows the same person, and
+access is restricted to teammates with their own repo access. Requires "Team Followups" enabled in
+Cloud Agents settings. The page also banners that Cursor is now called Grok Build, noted as context
+only — the post itself doesn't elaborate on the rebrand. Written to `topics/cursor.md` under a new
+`## 2026-W50` heading (today is the first day of the new ISO week) and
+`artifacts/2026-12-07-cursor-multiplayer-agents.md`.
+
+**openai, anthropic, google-deepmind, google-research, microsoft, xai, perplexity — all
+confirmed clean via gap-scrape, 0 new items, 0 duplicates dropped, 0 ads/hiring/roundups.** Detail
+in the per-company column above; no item failed confirmation after being found — every gap-scrape
+either surfaced nothing new or surfaced only already-captured/already-filtered content.
+
+**Linear: UNAVAILABLE again this run — day 107.** Reconnecting to the Linear MCP server with its
+existing sign-in was refused again (same state as every run since 2026-08-24); no second-path
+attempt made this run (the standing `plugin:design:linear` ERR_PROXY_TUNNEL failure is unchanged
+from every prior log). No News-digest card created for today's 1 item — fully covered in
+`topics/cursor.md` and the new artifact, to be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the single new item (a
+Cursor collaboration feature) needs no immediate owner action, and the Linear blockage is the same
+long-flagged standing condition already surfaced in every recent run and the weekly digest.
+
+Commit: `news: daily run 2026-12-07 (+1 item, 1 company fresh, Linear unavailable)`.
