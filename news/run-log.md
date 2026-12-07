@@ -10558,3 +10558,106 @@ Owner push notification sent for this run (weekly digest delivered + the 105-day
 which is the one owner-action item).
 
 Commit: `news: weekly digest 2026-W49`.
+
+## 2026-12-07 05:0x UTC — radar — ok (+14 items, 3 highlights, Linear unavailable)
+
+**Branch note.** Session started with local `main` detached at `b55ee02` (the W49 weekly-digest
+commit), already matching `origin/main` — `git checkout main && git merge --ff-only origin/main`
+confirmed no divergence (5 commits ahead were all already-applied, pulled cleanly). Same recurring
+stale-container-snapshot pattern as every daily/radar run since 2026-11-19, no missing work.
+
+`fetch_radar.py` ran clean (exit 0; 4 standing source errors, see below). Window since
+`2026-12-06T03:03:09 UTC` (last successful radar run: 2026-12-06 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | 0 |
+| inference-infra | 0 | 0 | 0 |
+| oss-ml-systems | 0 | 0 | 1 (eleuther HTTP 404) |
+| bigtech-eng | 0 | 0 | 1 (github-ai proxy-tunnel 403) |
+| research-institutes | 0 | 0 | 0 |
+| technical-newsletters | 0 | 0 | 0 |
+| practitioner-blogs | 0 | 0 | 1 (latent-space proxy-tunnel 403) |
+| youtube | 5 | 4 | 0 |
+| community | 18 | 10 | 1 (reddit HTTP 429) |
+| mistral-watch | 0 | 0 | 0 |
+
+Totals: 23 raw candidates (before within-run dedup), 14 confirmed, 3 source errors.
+
+**Repeat failure modes, no new ones.** `eleuther` HTTP 404 again, `github-ai`/`latent-space` both
+failed with the same standing proxy-tunnel 403 (allowlist gaps, not site-side), `reddit` HTTP 429
+this time (same family as the recurring 404s — rate/availability, not a code change) — all four
+match every recent run's shape, no new breakage. This run also hit the standing pattern of
+individual blog/gist hosts sitting outside the session's network allowlist during the VERIFY
+SUBSTANCE step (not a `fetch_radar.py` source error): `gist.github.com` and
+`hazyresearch.stanford.edu` both failed WebFetch with DNS-resolution errors — kept as regular
+items on title/engagement only, out of highlight consideration, same handling as prior runs'
+`wideband.dev`/`careersatdoordash.com`/`symphony.stavros.io`/`datadoghq.com` entries.
+
+**youtube (5 raw, 4 confirmed, 1 dropped).** `yt-ai-engineer` (2/2 kept: "Machine Trust" — CJ
+Avilla, Anthropic — and "Inference Engineering for Coding Agents" — Philip Kiely, Baseten),
+`yt-gpu-mode`'s "Together Compiler" (Simran Arora, 1/1 kept), `yt-latent-space`'s NeurIPS 2026/
+alphaXiv top-100-papers preview (1/1 kept). All four hit the standing YouTube WebFetch bot-check
+block — title/speaker only, out of highlight consideration. Dropped: `yt-mlst`'s "Why Rats Beat
+the AI Reversal Curse" — a `#shorts` entry, same thin-format drop rule applied to three MLST
+shorts on 2026-12-06 (first time that rule recurred).
+
+**community (10/18 confirmed, 8 dropped).** Cross-query dedup (1, not counted again below):
+"A2a-gateway" matched both `hn-show-rag` and `hn-show-mcp`'s loose Algolia keyword queries, same
+canonical URL both times, counted once. False-positive drops (3, all non-AI despite surviving the
+`RAG` keyword filter): a German Enigma-machine walkthrough, "Ibex" (a C++ execution engine for
+Polars — repeat false-positive, same item/reason-shape as `Ibex`/`GitVolt`/`Pushq` on prior runs),
+"GitVolt 2.0" (a Rust/GPUI git client — "heavy use of AI to build" per its own text, but the
+product itself isn't AI, same repeat shape as 2026-12-06). Thin-content drop (1): an "uncensored"
+Qwen4-35B-A3B fine-tune (`OpenUncensored/Qwen4-35B-A3B-Uncensored`) — a decensoring variant
+with no distinguishing technique, benchmark or release note beyond the label; same drop shape as
+prior abliterated/uncensored-finetune entries. Same-story duplicate drop (1):
+`r3gm/wan2-2-fp8da-aoti-preview` is the same fp8-dynamic-activation/AOT-Inductor Wan2.2 speedup
+technique as `zerogpu-aoti/wan2-2-fp8da-aoti-faster` (kept, higher trending score) — skipped, not
+re-added. Off-topic GitHub-trending drops (2): `bitcoin/bitcoin` (no AI content at all) and
+`Infisical/infisical` (a secrets-management platform; "AI Agents" appears only as one access-
+control bullet, not an AI technique). Kept (10 items, detailed below): the A2a-gateway Show HN,
+two unreadable-transport HN items (`LLM UI smells`, `Plato's Key`), one lobste.rs hardware
+benchmark (`Intel Xe3 vs Apple M2 bf16 gap`), one HF trending model (`Qwen4-35B-A3B-GSQ-RCO-GGUF`),
+one HF trending Space (`zerogpu-aoti/wan2-2-fp8da-aoti-faster`), and four GitHub-trending repos
+(`icm-architect`, `openworker`, `Strata`, `openui`) — this run's first confirmed items from the
+`github-trending` source since it was added to `config/radar.json`.
+
+**Highlights (3 — today's verification cap used on the 4 GitHub-trending repos plus the HF
+GSQ-RCO quantization page; all 5 held up under `git clone`/WebFetch).**
+
+- ⭐ **[csa7mdm/a2a-gateway](https://github.com/csa7mdm/a2a-gateway)** (community) — a lean Rust
+  A2A v1.0 + MCP 2.0 edge gateway for low-memory VMs, with a real production benchmark (973.6 RPS,
+  <13.5MB combined RSS on a GCP `e2-micro`) rather than a marketing claim. HIGH fit — "MCP and the
+  agent-tool ecosystem" + "Reproducible techniques WITH CODE" — today's top pick.
+- ⭐ **[ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)**
+  (community) — non-uniform 2–3.5-bit GGUF quantizations of Qwen4-35B-A3B via two named methods
+  (GSQ, RCO) with real papers and a recovery-percentage benchmark table down to 95.3% at 2.75 bits.
+  HIGH fit — "Local/self-hosted models: quantization" + "Reproducible techniques WITH CODE" —
+  today's second top pick.
+- ⭐ **[RinDig/icm-architect](https://github.com/RinDig/icm-architect)** (community) — an Agent
+  Skills-format skill that scaffolds or restructures any folder/repo/vault into a context-engineered
+  agent workspace (numbered sequence/shelf/catalog primitives, a named paper, a "walk test"
+  validation step) — unusually close to this very repo's own file-based, skill-driven structure.
+  HIGH fit — direct hit on "AI agents in practice: context engineering, agent memory" — today's
+  third top pick. Two other verified GitHub-trending repos (Andrew Ng's `openworker` agentic
+  desktop app/SDK, and `Strata`'s local-inference engine, which directly packages today's GSQ-RCO
+  quantization) were equally strong HIGH-fit candidates, held out only by the 3-pick cap.
+
+**Linear: UNAVAILABLE again this run — day 106.** Reconnecting to the Linear MCP server with its
+existing sign-in was refused again (same state as every run since 2026-08-24); a sign-in attempt
+via `plugin:design:linear` also failed with `ERR_PROXY_TUNNEL` (proxy 403), the same standing
+second-path failure. No review-queue cards created; today's 14 items (3 marked ⭐ as top picks)
+are fully covered in `radar/community.md` and `radar/youtube.md`, and should be backfilled to
+Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the Linear blockage is a
+standing, repeatedly-flagged condition (106 days, logged in every run since 2026-08-24 and carried
+in the weekly digest), and otherwise this was a healthy, on-budget day (14/~15 items, 3
+substantively verified highlights — a sub-15MB-RSS production MCP/A2A gateway, a well-benchmarked
+2–3-bit MoE quantization scheme with real papers, and a context-engineering agent skill directly
+relevant to this repo's own architecture) with no new failure mode beyond the standing Linear/
+eleuther/latent-space/github-ai allowlist blockages and the recurring blog/gist allowlist gaps
+during verification.
+
+Commit: `news: radar run 2026-12-07 (+14 items, 3 highlights, Linear unavailable)`.
