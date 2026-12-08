@@ -10745,3 +10745,119 @@ No push notification sent: the Linear blockage is a standing, repeatedly-flagged
 the weekly digest), and this run surfaced nothing else new.
 
 Commit: `news: deep dive 2026-12-07 (0 cards, blocked — Linear unavailable)`.
+
+## 2026-12-08 05:0x UTC — radar — ok (+15 items, 2 highlights, Linear unavailable)
+
+**Branch note.** Session started with HEAD detached at `5f9e000` (yesterday's deep-dive commit);
+local `main` was stale at `faaf381`. `git fetch origin main` showed `origin/main` already at
+`5f9e000` — fast-forwarded the local `main` ref to match and checked it out (same recurring
+stale-container-snapshot pattern as every daily/radar/deep-dive run since 2026-11-19). No
+divergence, no missing work.
+
+`fetch_radar.py` ran clean (exit 0; 4 source errors, see below). Window since
+`2026-12-07T03:02:46 UTC` (last successful radar run: 2026-12-07 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | 0 |
+| inference-infra | 0 | 0 | 0 |
+| oss-ml-systems | 1 | 1 | 1 (eleuther HTTP 404) |
+| bigtech-eng | 1 | 1 | 1 (github-ai proxy-tunnel 403) |
+| research-institutes | 1 | 1 | 0 |
+| technical-newsletters | 0 | 0 | 0 |
+| practitioner-blogs | 2 | 2 | 1 (latent-space proxy-tunnel 403) |
+| youtube | 8 | 3 | 0 |
+| community | 27 | 7 | 1 (reddit HTTP 404) |
+| mistral-watch | 0 | 0 | 0 |
+
+Totals: 40 raw candidates (before within-run dedup), 15 confirmed, 4 source errors.
+
+**Repeat failure modes, one shape change.** `eleuther` HTTP 404 again and `github-ai`/
+`latent-space` both failed with the same standing proxy-tunnel 403 (allowlist gaps, not
+site-side) — all match every recent run. `reddit` returned HTTP 404 this run rather than the
+usual 429 — same "source unavailable" family as every prior run (no fallback attempted either
+way, per the no-gap-scrape-ladder rule for radar sources), noted as a shape change in case the
+feed URL itself starts needing attention on a future run. VERIFY SUBSTANCE also hit two
+individual hosts outside the session's network allowlist: `gist.github.com`/
+`gist.githubusercontent.com` (WebFetch DNS failure, one curl retry also tunnel-403'd) and the
+Netflix TechBlog post itself WebFetch-403'd with the one Jina retry hitting Medium's own
+bot-check wall instead of the article — both kept as regular items on title/listing only, same
+handling as prior runs' blog/gist allowlist gaps.
+
+**youtube (8 raw, 3 confirmed, 5 dropped).** Kept: `yt-ai-engineer`'s "I deleted 90% of my
+harness" (Philipp Schmid, Google DeepMind) and "Agent Migrations with ast-grep" (Justin
+Poehnelt) — both direct hits on the agents-in-practice HIGH bucket; `yt-mlst`'s main episode
+"If No Mathematician Reads the AI's Proof, Does It Still Count?" (Jeremy Avigad). All three hit
+the standing YouTube WebFetch bot-check block — title/speaker only, out of highlight
+consideration. Dropped: `yt-mlst`'s three same-day `#shorts` from the same Avigad interview
+("Thoughts Are Soft, Fuzzy Legos," "Turing Saw Both Roads to AI," "Symbolic vs Neural AI") —
+same-episode-clip dedup, the thin-format-shorts drop rule applied on 2026-12-06/07 recurring a
+third time. `yt-ai-engineer`'s "AI Engineer Sydney 2026 Keynote Livestream | Day 1" dropped as
+a generic conference-livestream announcement, no single technique/benchmark. `yt-latent-space`'s
+"How to Build a Factory for One Patient" (Fred Parietti, Multiply Labs) dropped as off-topic —
+personalized-manufacturing/biotech, no LLM/agent/inference content.
+
+**community (7/27 confirmed, 20 dropped).** Cross-query dedup (1, not counted again below):
+"A2a-gateway" matched both `hn-show-rag` and `hn-show-mcp` again, same canonical URL counted
+once — and this time it's a same-story duplicate of **yesterday's** already-covered entry
+(`[[radar/community]]`, 2026-12-06), not a new item; skipped entirely, not re-added. Non-AI
+false-positive drops (8, all survived the loose `RAG`/`MCP` keyword filters on title text
+alone): a dead-Microsoft-URL-on-a-shirt story, a bank-bonus-arbitrage site, a JIT-compiled SQLite
+alternative (`musql`), a city web-radio app (`WhatUpSF`, cross-posted `hn-show-rag`/
+`hn-show-mcp`), an HDR video player (`Plays`, also cross-posted), a German Enigma-machine
+walkthrough, and a retirement-savings map (`wheretoretire.app`) — none has any AI/ML content.
+Thin-info/off-bucket HF trending drops (2): `LumineResearch/Lumine2` and
+`kandinskylab/Kandinsky-ImageSR-2.0` — listing-only entries with no readable card content this
+run, the latter also image-super-res (outside the named LLM/agent/inference buckets). Off-bucket
+HF Spaces drops (4): `nvidia/simready-central` (Omniverse sim-ready assets — "Robotics/3D," a
+named LOW bucket, no technique angle), `selfit-camera/Omni-Image-Editor` and
+`aet256/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental` (consumer image-editing product demos, not
+engineering content), `FrameAI4687/Omni-Video-Factory` (video generation, a named LOW bucket).
+Budget-cut drop (1, lowest marginal value at the ≤15 cap): `openbmb/MiniCPM5-15B-A2.5B-Demo`, a
+generic model-demo Space with no distinguishing content beyond the listing — cut ahead of the
+higher-signal HF Spaces kept below. Pure-academic-no-code drop (1): `ncase.me`'s
+"Understanding is Compression, Problem-Solving is Search, Intuition is Pattern-Matching" PDF
+(lobste.rs score 1) — LOW bucket, no code, lowest-engagement lobsters item today, cut ahead of
+the kept multiplication-algorithm post. Kept (7 items, detailed below): the `hn-trend-llm`
+"LLM UI smells" gist and "LLM honeypot network" post, one lobste.rs item (Vitalik Buterin's
+multiplication-algorithm post), one HF trending model (`CohereLabs/cohere-transcribe-2.0`, tied
+to today's practitioner-blogs top pick), two HF trending Spaces (`huggingface/moe-blogpost`,
+`webml-community/Qwen4-WebGPU`), and one GitHub-trending repo (`jesdga95/basalt`).
+
+**Highlights (2 — today's 5-slot verification cap used on `basalt` [git clone, success],
+`simonwillison`'s transcribe post [WebFetch, success], the `LLM UI smells` gist [blocked], and
+two YouTube videos [both bot-check-blocked]).**
+
+- ⭐ **[jesdga95/basalt](https://github.com/jesdga95/basalt)** (community) — a Blackwell-only
+  local-inference engine/server forked from yesterday's `Strata` entry, with MoE-expert RAM
+  offload, multi-GPU peer mode and per-model speculative drafters across 10 open-weight models.
+  HIGH fit — "Local/self-hosted models: inference engines, runs on my hardware" — today's top
+  pick.
+- ⭐ **[A web app for running live transcription through Cohere Transcribe 2](https://simonwillison.net/2026/Dec/7/transcribe-2/)**
+  (practitioner-blogs) — Simon Willison's same-day, code-released build on Cohere's new
+  Apache-2.0 Transcribe 2 models, with a pause-detection streaming workaround for models that
+  don't natively support live transcription. HIGH fit — "Local/self-hosted models" +
+  "Reproducible techniques WITH CODE" — today's second top pick. (`CohereLabs/cohere-transcribe-2.0`
+  itself also trended on HF today — see `radar/community.md` — cross-referenced rather than
+  double-highlighted.) The `LLM UI smells` gist (1103 HN points, this file's highest recent
+  score) and both agents-in-practice YouTube talks (Philipp Schmid's harness post-mortem,
+  Justin Poehnelt's ast-grep migrations) were equally strong HIGH-fit-by-topic candidates, held
+  out only by failed/blocked verification transports, not by a pick cap.
+
+**Linear: UNAVAILABLE again this run — day 108.** Reconnecting to the Linear MCP server with
+its existing sign-in was refused again (same state as every run since 2026-08-24). No
+second-path attempt made this run (the standing `plugin:design:linear` `ERR_PROXY_TUNNEL`
+failure is unchanged from every prior log). No review-queue cards created; today's 15 items (2
+marked ⭐ as top picks) are fully covered in `radar/community.md`, `radar/youtube.md`,
+`radar/practitioner-blogs.md`, `radar/research-institutes.md`, `radar/bigtech-eng.md` and
+`radar/oss-ml-systems.md`, and should be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the Linear blockage is a
+standing, repeatedly-flagged condition (108 days, logged in every run since 2026-08-24 and
+carried in the weekly digest), and otherwise this was a healthy, on-budget day (15/~15 items, 2
+substantively verified highlights — a Blackwell-specific local-inference engine fork and a
+same-day practitioner build on a model released that morning) with no new failure mode beyond
+the standing Linear/eleuther/latent-space/github-ai allowlist blockages, the recurring blog/gist
+allowlist gaps during verification, and the reddit 404-vs-429 shape change noted above.
+
+Commit: `news: radar run 2026-12-08 (+15 items, 2 highlights, Linear unavailable)`.
