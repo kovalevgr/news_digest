@@ -10861,3 +10861,61 @@ the standing Linear/eleuther/latent-space/github-ai allowlist blockages, the rec
 allowlist gaps during verification, and the reddit 404-vs-429 shape change noted above.
 
 Commit: `news: radar run 2026-12-08 (+15 items, 2 highlights, Linear unavailable)`.
+
+## 2026-12-08 06:0x UTC — daily — ok (+2 items, 2 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0; google-deepmind rss flagged TRAP/not-a-feed, mistral
+confirmed HTTP 304 not-modified). Window since `2026-12-07T04:01:49 UTC` (last successful daily
+run: 2026-12-07 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebFetch openai.com/news/rss.xml listing — newest in-window-adjacent items (Dec 2-5) are all Company/Security/customer-story categories excluded by the category_keep filter: two cryptography joint statements, the California-government and Salesforce partnership posts, "How we measure alignment" (Safety and Alignment), several business customer stories; nothing in {Product, Engineering, Research, Publication, Release}) | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news — newest titled post still Dec 5 joint-statement-cryptography, already captured; a "December 8, 2026" date label in the page's featured section carries no title/description/link, so no item could be confirmed from it — flagged for next run to re-check, not invented) | - |
+| google-deepmind | rss | 1 | yes (TIER-1 rss TRAP/not-a-feed again on `deepmind.google/blog/rss.xml` — same recurring false positive as 2026-11-10/11/25; WebFetch of the blog listing surfaced "Introducing Gemini 4 Live and Gemini 4 Live Translate", confirmed via Jina full-text read of the blog.google primary source, published 2026-12-02, missed by every run since due to the standing TRAP false positive) | - |
+| google-research | rss | 0 | yes (WebFetch research.google/blog/ listing — newest post still Dec 4 commitment-tuning, already captured; page only showed page 1 of 137) | - |
+| microsoft | rss | 0 | yes (WebFetch microsoft.com/en-us/research/blog/ listing — newest post still Nov 30 unlearning-stress-test, already captured) | - |
+| nvidia | rss | 0 | yes (WebFetch developer.nvidia.com/blog/ listing — newest posts still Dec 4 (NIM tuning, Tensor Flop Utilization), already captured) | - |
+| xai | jina | 0 | yes (anonymous Jina — worked, resolved to spacexsi.com/news; no post after the already-captured Nov 16 accounting-team entry) | - |
+| mistral | rss | 0 | no (confirmed HTTP 304 not-modified — skipped gap-scrape per established 304 precedent) | - |
+| huggingface | rss | 1 | yes (WebFetch huggingface.co/blog listing — "Harness Adapters for All, Now!", Dec 7, confirmed via full WebFetch read) | - |
+| cursor | rss | 0 | yes (WebFetch cursor.com/changelog — newest entry still Dec 7 multiplayer-agents, already captured yesterday) | - |
+| perplexity | jina→websearch | 0 | websearch (anonymous Jina hit the standing AbuseAlleviation 403 — no `JINA_API_KEY` set; WebSearch found no December 2026 hub post) | - |
+
+Totals: 2 items, 2 companies fresh (google-deepmind, huggingface) — 10 gap-scrapes attempted (all
+companies except mistral's confirmed 304), 2 produced a new item, 8 came up clean/empty in-window.
+
+**google-deepmind — "Introducing Gemini 4 Live and Gemini 4 Live Translate" (Dec 2, 2026),
+backfilled.** TIER-1 rss hit the same TRAP/not-a-feed false positive on
+`deepmind.google/blog/rss.xml` seen on 2026-11-10/11/25 (never added to the companies.md TRAP
+list — it self-resolves, treated as a recurring known quirk of this feed rather than a config
+change). WebFetch of the blog listing page surfaced three December posts; two (CellGemma,
+Antigravity citation-verification) were already captured Dec 1. The third had no exact date on
+the listing page itself — confirmed via a Jina full-text read of the primary blog.google source:
+published 2026-12-02T17:00 UTC, by the Gemini Audio Team. Written to `topics/google-deepmind.md`
+under the existing `## 2026-W49` heading and `artifacts/2026-12-02-google-deepmind-gemini-4-live.md`.
+
+**huggingface — "Harness Adapters for All, Now!" (Dec 7, 2026), TIER-1-adjacent via gap-scrape.**
+TIER-1 rss came back with zero fresh candidates despite a same-day post existing; WebFetch of the
+blog listing found it directly. Six Inkling 2 Mini harness adapters (Pi, Hermes Agent, Codex CLI,
+Oh My Pi, OpenCode, DeepSeek Harness) plus a training recipe, following up the Nov 20
+harness-adapters post. Written to `topics/huggingface.md` under the existing `## 2026-W49` heading
+and `artifacts/2026-12-07-huggingface-harness-adapters.md`.
+
+**openai, anthropic, google-research, microsoft, nvidia, xai, cursor, perplexity — all confirmed
+clean via gap-scrape, 0 new items, 0 duplicates dropped, 0 ads/hiring/roundups.** Detail in the
+per-company column above. The one open item: Anthropic's unlabeled "December 8, 2026" banner
+fragment — not confirmed as an announcement (no title/URL rendered), not invented; worth a direct
+check at the start of tomorrow's run.
+
+**Linear: UNAVAILABLE again this run — day 109.** Reconnecting to the Linear MCP server with its
+existing sign-in was refused again (same state as every run since 2026-08-24); the separate
+`plugin:design:linear` server also failed to connect (`ERR_PROXY_TUNNEL`, standing proxy 403). No
+News-digest cards created for today's 2 items — fully covered in `topics/google-deepmind.md`,
+`topics/huggingface.md`, and the two new artifacts, to be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: both new items are routine
+technical posts needing no immediate owner action, and the Linear blockage is the same
+long-flagged standing condition already surfaced in every recent run and the weekly digest.
+
+Commit: `news: daily run 2026-12-08 (+2 items, 2 companies fresh, Linear unavailable)`.

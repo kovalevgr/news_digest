@@ -5,13 +5,14 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-12-05
+updated: 2026-12-08
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-07** — [Harness Adapters for All, Now!](https://huggingface.co/blog/harness-adapters-for-all) — Hugging Face releases six Inkling 2 Mini "harness adapters" (LoRA weights tuning an open model to a specific agent harness: Pi, Hermes Agent, Codex CLI, Oh My Pi, OpenCode, DeepSeek Harness) plus a training recipe, following up its November 20 harness-adapters post; Pi adapter lifts Terminal-Bench 2.1 from 56.2% to 70.8%.
 - **2026-12-04** — [Ash: a leading Physical AI model built for the edge](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model) — Multiverse Computing releases Ash, a CompactifAI-compressed version of Physical Intelligence's open π0.5 vision-language-action model (Ash-Droid generalist, Ash-Libero specialist), ~60% smaller and fitting on edge hardware (e.g. 8GB Jetson Orin Nano Super) where π0.5 does not.
 - **2026-12-04** — [Welcome Qwen 4: Cutting-edge intelligence on-device](https://huggingface.co/blog/qwen4) — Alibaba's Qwen Team, with HF day-0 support, releases Qwen4-35B-A3B (~35B/3.8B-active multimodal MoE, 1M context, Apache-2.0); comparable to the larger Qwen 3.8 Flash Next per the post. See [[radar/oss-ml-systems]]/[[radar/community]] for vLLM's day-0 serving numbers on the same model.
 - **2026-12-03** — [Molmo 3: Bringing 3D understanding and grounding to an open vision-language model](https://huggingface.co/blog/allenai/molmo3) — Ai2 cross-posts Molmo 3 (open 4B/8B VLMs adding 3D understanding/grounding) to the HF blog. Same release already radar-tracked under research-institutes via the allenai.org canonical post (different URL, LOW fit, 2026-12-03 radar entry).
