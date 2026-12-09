@@ -10919,3 +10919,112 @@ technical posts needing no immediate owner action, and the Linear blockage is th
 long-flagged standing condition already surfaced in every recent run and the weekly digest.
 
 Commit: `news: daily run 2026-12-08 (+2 items, 2 companies fresh, Linear unavailable)`.
+
+## 2026-12-09 05:0x UTC — radar — ok (+13 items, 3 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0; 4 standing source errors, see below). Window since
+`2026-12-08T03:02:49 UTC` (last successful radar run: 2026-12-08 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | 0 |
+| inference-infra | 0 | 0 | 0 |
+| oss-ml-systems | 0 | 0 | 1 (eleuther HTTP 404) |
+| bigtech-eng | 1 | 0 | 1 (github-ai proxy-tunnel 403) |
+| research-institutes | 1 | 1 | 0 |
+| technical-newsletters | 0 | 0 | 0 |
+| practitioner-blogs | 1 | 0 | 1 (latent-space proxy-tunnel 403) |
+| youtube | 4 | 3 | 0 |
+| community | 29 | 9 | 1 (reddit HTTP 404) |
+| mistral-watch | 0 | 0 | 0 |
+
+Totals: 36 raw candidates (before within-run dedup), 13 confirmed, 4 source errors.
+
+**Repeat failure modes, no new ones.** `eleuther` HTTP 404 and `github-ai`/`latent-space`
+proxy-tunnel 403 again, all three the same standing allowlist gaps as every recent run. `reddit`
+HTTP 404 this time (prior runs saw 429 on the same source — same family, availability/rate, not a
+code change). VERIFY SUBSTANCE also hit two individual hosts outside the session's network
+allowlist (`blog.klabbet.com`, `web.eecs.umich.edu`) — same standing shape as prior runs' blog/gist
+allowlist gaps (`gist.github.com`, `hazyresearch.stanford.edu`, `wideband.dev`, etc.) — both kept as
+regular items on title/score only, out of highlight consideration.
+
+**bigtech-eng (1 raw, 0 confirmed).** Dropped: Cloudflare's "Making sites using Cloudflare easier
+to find" — an AI-crawler-discovery feature rollout ("now bringing the same benefit to every site
+using Cloudflare") read as product marketing rather than engineering detail, despite surviving the
+Innovation-Week burst cap (1 item, well under the max-3 filter). No new technique or number beyond
+the pilot headline ("hundreds of millions of new pages... 1% of our network").
+
+**practitioner-blogs (1 raw, 0 confirmed).** Dropped: Simon Willison's "dbshare.town publishes
+SQLite databases via AT Protocol and Bluesky" — a genuine build, but about Bluesky's AT Protocol
+and SQLite file-sharing with no AI/LLM content at all; out of this radar's scope (practitioner AI
+signal, not general software engineering).
+
+**youtube (4 raw, 3 confirmed, 1 dropped).** `yt-ai-engineer` (2/3 kept: "Build Your Own Agent
+Harness with eve and Vercel" — Owen Kephart, Vercel — and "The Rise of the Agent Workforce" —
+Ankit Mathur, Databricks; dropped "AI Engineer Sydney 2026 Keynote Livestream | Day 2" — exact
+canonical-URL duplicate of the entry already logged 2026-12-06, the channel's RSS re-emitted the
+same video), `yt-latent-space`'s "The State of Agentic Commerce" (Jan Čurn, Apify CEO, 1/1 kept).
+All three kept hit the standing YouTube WebFetch bot-check block — title/speaker only, out of
+highlight consideration.
+
+**community (9/29 confirmed, 20 dropped).** Cross-query dedup (1 story, not counted again below):
+"Minimail" (a Gmail client for AI agents/MCP) matched `hn-show-rag`, `hn-show-mcp` and
+`hn-show-agents`'s loose Algolia keyword queries, same canonical URL all three times, counted once;
+"Un cri de cœur chiffré" similarly matched both `hn-trend-llm` and `lobsters`, counted once.
+Consumer-app/off-topic HN drops (5): "Frostbyte" (a Linear-alternative PM tool "built mostly by
+Claude/Codex" — the product itself isn't AI, same shape as prior `GitVolt`/`Ibex` drops), "I found
+a dead Microsoft URL on a $3 shirt," "Free Bank Money," "A map of where your savings would last a
+lifetime," and "Reduce agent cost... using typesafe's Jev" (no verifiable content — empty summary,
+typo-laden title, 12 pts — dropped as unconfirmed rather than a real announcement). Off-topic
+GitHub-trending drops (4, none AI-related): `helm/helm`, `prettier/prettier`, `fluxcd/flux2`,
+`elastic/elasticsearch` — today's trending snapshot happened to surface general DevOps/infra tools
+with zero AI content. Same-story/near-duplicate drops (2): `hf-Asdqqq/wan2-2-i2v-v3` and
+`zerogpu-aoti/wan2-2-fp8da-aoti-faster` resurfaced on today's trending snapshot but the latter is
+the exact Space already logged 2026-12-06 (unchanged URL, just a new trending score) and the
+former is the same Wan2.2-demo story; `Lakonik/pi-H3`'s Space listing is the same underlying model
+already logged 2026-11-12 as a trending model — all skipped, not re-added. Low-signal drops (2):
+`HikariDawn/CodecOPSD-H3-Ref2VA` (110 likes, no further detail) and `alesha-pro/moe-blogpost-ru` (a
+Russian-language fork of HF's own MoE blogpost Space, no original content). Kept (9 items, detailed
+below): "Minimail," the "Local LLM development is here?" blog (transport-blocked) and "Un cri de
+cœur chiffré" essay (transport-blocked), three HF daily papers (AmphionLive, RSI-Exam, Speak Early
+Commit Late), one HF trending model pair-member (`cohere-transcribe-2.0-nano`) and one video-gen
+trending model (`GensPI/Vidu-S3`), and one HF trending Space (`hugging-apps/inkling-2-mini-3d-coder`).
+
+**Highlights (3 — today's verification cap used on `AmphionLive` [git clone, success], `RSI-Exam`
+[git clone, success], `minimail` [git clone, success], `SPECTER3` [WebFetch, success], and
+`blog.klabbet.com` [blocked, outside the network allowlist]).**
+
+- ⭐ **[SPECTER3: Embeddings for scientific search and patent retrieval](https://allenai.org/blog/specter3)**
+  (research-institutes) — Ai2's open embedding-model family (270M–4B + a late-interaction variant)
+  for scientific/patent retrieval, with a clean benchmark table (nDCG@10 0.828 vs. SPECTER2's 0.721;
+  Recall@100 up to 83.8% vs. 67.1%) and a well-adopted predecessor (12M+ HF downloads) behind it.
+  HIGH fit — "Reproducible techniques WITH CODE" + embeddings/retrieval — today's top pick.
+- ⭐ **[riseandignite/minimail](https://github.com/riseandignite/minimail)** (community) — a local
+  Gmail client wired straight into Claude Code/Codex/MCP, no API key needed (`claude -p` on the
+  owner's own machine), MIT-licensed and immediately forkable. HIGH fit — direct hit on "AI agents
+  in practice" + "MCP and the agent-tool ecosystem" + "runs on my hardware" — today's second top
+  pick.
+- ⭐ **[AmphionTeam/AmphionLive](https://github.com/AmphionTeam/AmphionLive)** (community) — an
+  open-source full-duplex voice agent (weights 0.6B–9B, 55.8k-hour training set, training code, a
+  same-day arXiv report) that plugs voice directly into Claude Code, Codex CLI and Pi. HIGH fit —
+  "AI agents in practice" + "Reproducible techniques WITH CODE," unusually close to the owner's own
+  coding-agent workflow — today's third top pick. `RSI-Exam` (an agent-self-improvement benchmark,
+  also verified via `git clone`) was an equally strong HIGH-fit candidate, held out only by the
+  3-pick cap.
+
+**Linear: UNAVAILABLE again this run — day 110.** Reconnecting to the Linear MCP server with its
+existing sign-in was refused again (same state as every run since 2026-08-24); the separate
+`plugin:design:linear` server also failed to connect (`ERR_PROXY_TUNNEL`, standing proxy 403). No
+review-queue cards created; today's 13 items (3 marked ⭐ as top picks) are fully covered in
+`radar/community.md`, `radar/research-institutes.md` and `radar/youtube.md`, and should be
+backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the Linear blockage is a
+standing, repeatedly-flagged condition (110 days, logged in every run since 2026-08-24 and carried
+in the weekly digest), and otherwise this was a healthy, on-budget day (13/~15 items, 3
+substantively verified highlights — a strong embeddings release with real adoption history, a
+forkable local agent+MCP tool, and an open-source voice agent that plugs into the owner's own
+coding-agent stack) with no new failure mode beyond the standing Linear/eleuther/latent-space/
+github-ai allowlist blockages and the recurring blog/gist allowlist gaps during verification.
+
+Commit: `news: radar run 2026-12-09 (+13 items, 3 highlights, Linear unavailable)`.
