@@ -4,13 +4,17 @@ aliases:
   - Nvidia
 sources:
   - https://developer.nvidia.com/blog/feed
-updated: 2026-12-05
+updated: 2026-12-09
 ---
 
 MOC page for **NVIDIA** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-08** — [Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell](https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/) — NVIDIA details inference optimizations (with RadixArk/SGLang) for Amazon's new open-weights coding model Ergo (1.1T total/55B active params, MoE, up to 1M-token context): Vera Rubin NVL72 reaches up to 89,500 tok/s/GPU (~6.5M tok/s system-wide) vs. GB300 NVL72's 58,500 tok/s/GPU — up to 10x per-GPU throughput and 6x tokens/dollar at high per-user rates.
+- **2026-12-08** — [Run Global Kilometer-Scale Weather Simulations with 50x More Energy Efficiency](https://developer.nvidia.com/blog/run-global-kilometer-scale-weather-simulations-with-50x-more-energy-efficiency/) — NVIDIA Research + 3 US national labs release STRATA, an autoregressive AI emulator for global storm-resolving atmosphere (4.9km grid, 10-min steps), claiming >50x the energy efficiency of physics-based SCREAM on H100s with 98.4% strong-scaling efficiency from 8-512 GPUs; paper slated for NeurIPS 2026.
+- **2026-12-08** — [Reduce Reference Bias and Improve Splice Junction Detection with NVIDIA Parabricks and DeepSAP](https://developer.nvidia.com/blog/reduce-reference-bias-and-improve-splice-junction-detection-with-nvidia-parabricks-and-deepsap/) — NVIDIA ships Parabricks v4.8 (GPU genomics toolkit, GPU-accelerated Minimap2 seeding, pangenome aligner Giraffe v1.75.1 with CRAM I/O) plus DeepSAP, a new open-source RNA-seq model co-developed with Genentech scoring F1 0.971 on the Baruzzo splice-junction benchmark.
+- **2026-12-08** — [Evaluating GPU Node Health in AI Factories with NVIDIA Health Validation](https://developer.nvidia.com/blog/evaluating-gpu-node-health-in-ai-factories-with-nvidia-health-validation/) — NVIDIA releases Health Validation, a shared catalog of GPU-node health checks plus a reference CLI toolkit supporting NVIDIA DSX OS's health/resilience features; evaluates GPU/CPU state, NVLink status, and Xid/RDMA errors into a NodeVerdict. GB200 validated, GB300 experimental.
 - **2026-12-04** — [How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models](https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models) — NVIDIA ships performance-tuned NIM microservices via an automated agentic runtime-tuning workflow (KV cache precision, batching, CUDA graphs, speculative decoding), delivering up to 2x output-token throughput per GPU on Blackwell/Hopper (1.39x geomean across 58 model-GPU combos).
 - **2026-12-04** — [Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization](https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization) — NVIDIA introduces Tensor Flop Utilization (TFU), a telemetry-only fleet-scale proxy for MFU (within 1pp, 0.98 correlation vs. app-reported MFU on 174 jobs); fleet LLM training averages 17.2% TFU, best-tuned runs reach 30-40%.
 - **2026-12-03** — [Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo](https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/) — NVIDIA releases Alpamayo 2 Edge for robotics (2B-param VLA navigation model, real-time on Jetson Thor) plus SFT/MoE fine-tuning recipes; leads navigation benchmarks despite smallest size, cuts mining-scenario minADE 67% after post-training.

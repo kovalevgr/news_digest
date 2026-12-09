@@ -5,13 +5,14 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-08** — [SPECTER3: Embeddings for scientific search and patent retrieval](https://huggingface.co/blog/allenai/specter3) — Ai2 publishes SPECTER3, a family of four embedding models (270M-4B + a late-interaction variant) for scientific/patent retrieval reading up to 32K tokens, with the SPECTER-Bench eval suite; SPECTER3-base scores nDCG@10 0.828 vs. SPECTER2's 0.721, Recall@100 up to 83.8% vs. 67.1%. Same release already captured in `radar/research-institutes.md` (2026-12-08) via `allenai.org/blog/specter3` — different URL, same story, kept in both per house convention.
 - **2026-12-07** — [Harness Adapters for All, Now!](https://huggingface.co/blog/harness-adapters-for-all) — Hugging Face releases six Inkling 2 Mini "harness adapters" (LoRA weights tuning an open model to a specific agent harness: Pi, Hermes Agent, Codex CLI, Oh My Pi, OpenCode, DeepSeek Harness) plus a training recipe, following up its November 20 harness-adapters post; Pi adapter lifts Terminal-Bench 2.1 from 56.2% to 70.8%.
 - **2026-12-04** — [Ash: a leading Physical AI model built for the edge](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model) — Multiverse Computing releases Ash, a CompactifAI-compressed version of Physical Intelligence's open π0.5 vision-language-action model (Ash-Droid generalist, Ash-Libero specialist), ~60% smaller and fitting on edge hardware (e.g. 8GB Jetson Orin Nano Super) where π0.5 does not.
 - **2026-12-04** — [Welcome Qwen 4: Cutting-edge intelligence on-device](https://huggingface.co/blog/qwen4) — Alibaba's Qwen Team, with HF day-0 support, releases Qwen4-35B-A3B (~35B/3.8B-active multimodal MoE, 1M context, Apache-2.0); comparable to the larger Qwen 3.8 Flash Next per the post. See [[radar/oss-ml-systems]]/[[radar/community]] for vLLM's day-0 serving numbers on the same model.

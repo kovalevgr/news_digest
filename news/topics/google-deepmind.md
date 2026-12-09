@@ -5,13 +5,14 @@ aliases:
   - Gemini
 sources:
   - https://deepmind.google/blog/rss.xml
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 MOC page for **Google DeepMind** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W49
 
+- **2026-12-08** — [Nano Banana 3 brings precise creative control to your images](https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/) — Google DeepMind launches Nano Banana 3, its most precise image model yet: isolates individual objects for targeted edits, splits images into editable layers, supports exact hex-code recoloring, transparent backgrounds, and live-editable SVG text/effects, with improved multi-turn and subject consistency; rolling out via integrations with Adobe, Figma Weave, Comfy, and Unreal Engine.
 - **2026-12-02** — [Introducing Gemini 4 Live and Gemini 4 Live Translate](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/) — Google DeepMind's Gemini Audio Team launches Gemini 4 Live and Gemini 4 Live Translate, cutting real-time voice latency over 3x and adding 2,000+ preset voices, proactive video, and live translation across 70+ languages. Backfilled: missed during the rss TRAP/not-a-feed false positive on this feed, confirmed today via primary source.
 - **2026-12-01** — [CellGemma: Predicting cell responses to help accelerate cancer research](https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/) — Google DeepMind releases CellGemma, an open Gemma-4-E4B-based model predicting cellular responses to drugs/cytokines/CRISPR perturbations; used with academic partners to find drugs sensitizing resistant tumors to CAR T therapy, verified in the lab.
 - **2026-12-01** — [Accurate scientific data curation and citation verification with Google Antigravity](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) — Google DeepMind ships a Scientific Literature plugin for Antigravity: Dataset Curator (source-linked data extraction), Citation Checker (bibliography + claim verification), and Paper Finder (open-access retrieval).
