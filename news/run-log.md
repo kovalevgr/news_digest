@@ -11085,3 +11085,88 @@ technical posts needing no immediate owner action, and the Linear blockage is th
 standing condition already surfaced in every recent run and the weekly digest.
 
 Commit: `news: daily run 2026-12-09 (+7 items, 4 companies fresh, Linear unavailable)`.
+
+## 2026-12-10 05:0x UTC — radar — ok (+15 items, 2 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-09T03:02:46 UTC` (last successful radar
+run: 2026-12-09 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 0 | 0 | eleuther HTTP 404 |
+| bigtech-eng | 1 | 1 | github-ai Tunnel 403 (standing allowlist) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 1 | 1 | - |
+| practitioner-blogs | 0 | 0 | latent-space Tunnel 403 (standing allowlist) |
+| youtube | 6 | 4 | - |
+| community | 30 | 9 | reddit HTTP 404 |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 38 raw candidates, 15 confirmed, 2 highlights.
+
+**New error wrinkles worth flagging.** `eleuther` returned HTTP 404 (previously a clean ~6/yr RSS
+feed — the feed URL may have moved; worth a direct check if it repeats) and `reddit` returned HTTP
+404 instead of its usual 429 (same no-retry handling applies either way, but a 404 instead of a
+rate-limit code on `/r/LocalLLaMA+LLMDevs/top/.rss` could mean Reddit changed its anti-bot response
+or the URL shape — worth watching). `github-ai` and `latent-space` repeat their standing allowlist
+403s (`github.blog`, `www.latent.space` — not in the session's network allowlist, flagged in prior
+runs).
+
+**Pass 1/triage drops (not confirmed).** Two non-AI Show HN posts (a dishwasher-sticker shop, a
+geometry/CAD kernel) — no AI/ML content at all. Two marketing-forward GitHub-trending repos —
+`locally-uncensored` (a local AI studio branded around bypassing content moderation, no genuine new
+technique) and `sellbird` (an automated cold-email/outreach platform — growth-marketing tooling, not
+builder content). One HF trending Space (`X-HighVoltage-X/qwen-image-...-loras`) — low-quality/NSFW-
+adjacent, no technical signal. `kairos-agi/Kairos3.2` — dropped on insufficient verifiable substance
+within budget (generic "AGI"-branded static Space, no model card or description). Two ML Street Talk
+Shorts (Kambhampati: "AI Thinking Is Magic Incantations," "Why AI Traces Trigger False Trust") —
+thin single-point commentary, not reproducible technique/engineering content. `Ideogram-4.6-dev`
+(HF trending model, image-to-image) — LOW fit, cut for budget headroom (already at 15/15 without it).
+
+**Same-story dedup vs this week's radar (2026-W50) — not re-added.** `riseandignite/minimail`
+(already captured 2026-12-08), `blog.klabbet.com`'s "Local LLM development is here?" (already
+captured 2026-12-07), the "Un cri de cœur chiffré" essay (already captured 2026-12-08),
+`black-forest-labs/flung-8b` (already captured 2026-12-04), `webml-community/Qwen4-WebGPU` (already
+captured 2026-12-07) — all re-surfaced today via HN/HF trending windows still covering their original
+dates; confirmed same URL/story against this week's existing entries and skipped per the dedup rule.
+Cross-tag HN duplicates (the same Show HN post hit by 2–4 different query sources: Minimail,
+Trunk Dynamic CI, Entity MCP) were also collapsed to one mention each before the dedup check above.
+
+**15 confirmed items, 2 highlights (today's 5-slot verification cap used on `OpticsLab` [`git
+clone`, success], `hindsightai/hindsight` [`git clone`, success], `Nanbeige4.3-3B` [WebFetch,
+success], `trunk.io/dynamic-ci` [WebFetch, DNS-blocked — not in allowlist], and a YouTube video page
+for the AFK Engineering series [WebFetch, returned only nav chrome — YouTube's usual bot-check]).**
+
+- ⭐ **[OpticsLab: Can LLM Agents Run Laboratory Experiments?](https://huggingface.co/papers/2612.13082)**
+  (community) — an MCP-based interactive physics benchmark (20 optical-physics labs, 200 frozen eval
+  tasks requiring both a correct answer AND fully calibrated uncertainty). Clean leaderboard: Claude
+  Opus 5.5 leads at 55.0% pass rate ahead of Gemini 4 Neon, GPT-6.2 Sol, GPT-6.1 Terra and Qwen4-Max.
+  HIGH fit — "AI agents in practice" + "Evals in practice" + "Reproducible techniques WITH CODE" —
+  today's top pick.
+- ⭐ **[Nanbeige/Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B)** (community) — a
+  compact (~3-4B param, Apache-2.0) agentic model claiming first place among ≤4B open-weight models
+  on 41 benchmarks (Terminal-Bench 2.1 68.57, SWE-bench Pro 67.85, AIME 2026 95.08) and strong
+  long-horizon agentic results across Claude Code/CodeBuddy/DeepSeek harnesses — small enough to
+  self-host. HIGH fit — "Local/self-hosted models" + "AI agents in practice" — today's second top
+  pick. `hindsightai/hindsight` (agent-memory project, verified as the same Sept-tracked
+  `vectorize-io/hindsight` rebranded under its own org/domain with a new paid Cloud tier) was a
+  strong candidate but held out of today's picks as a maturation update rather than fresh discovery.
+
+**Linear: UNAVAILABLE again this run — day 112.** Reconnecting to the Linear MCP server with its
+existing sign-in was refused again (same state as every run since 2026-08-24); the separate
+`plugin:design:linear` server also failed to connect (`ERR_PROXY_TUNNEL`, standing proxy 403). No
+review-queue cards created; today's 15 items (2 marked ⭐ as top picks) are fully covered in
+`radar/community.md`, `radar/bigtech-eng.md`, `radar/technical-newsletters.md` and `radar/youtube.md`,
+and should be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the Linear blockage is a
+standing, repeatedly-flagged condition (112 days, logged in every run since 2026-08-24 and carried
+in the weekly digest), and otherwise this was a healthy, on-budget day (15/~15 items, 2 substantively
+verified highlights — a physics-lab agent benchmark with Claude leading the field, and a small
+Apache-2.0 model with strong agentic benchmarks) with no new failure mode beyond the standing
+Linear/eleuther(new)/latent-space/github-ai allowlist blockages and the recurring blog/gist
+allowlist gaps during verification.
+
+Commit: `news: radar run 2026-12-10 (+15 items, 2 highlights, Linear unavailable)`.
