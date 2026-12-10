@@ -4,10 +4,14 @@ aliases:
   - Nvidia
 sources:
   - https://developer.nvidia.com/blog/feed
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 MOC page for **NVIDIA** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W50
+
+- **2026-12-09** — [Solve NCCL Communication Issues Faster with Runtime Diagnostics](https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/) — NVIDIA ships runtime diagnostics in NCCL 2.32: active checks (incl. a new `ib_write_bw` bandwidth test) run at communicator init, and RAS diagnostics compare config across ranks (PCIe, GPU Xid/NVSwitch SXid, driver versions, NVLink, transport paths) without touching the data path; informational only, never aborts init.
 
 ## 2026-W49
 

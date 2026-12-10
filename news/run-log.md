@@ -11170,3 +11170,67 @@ Linear/eleuther(new)/latent-space/github-ai allowlist blockages and the recurrin
 allowlist gaps during verification.
 
 Commit: `news: radar run 2026-12-10 (+15 items, 2 highlights, Linear unavailable)`.
+
+## 2026-12-10 06:0x UTC — daily — ok (+3 items, 2 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0). Window since `2026-12-09T04:01:40 UTC` (last successful daily
+run: 2026-12-09 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebFetch openai.com/news/rss.xml — 6 items on/after Dec 8: Dec 9 "violence-related harm interventions" (Safety and Alignment), "Mazda/Astra automotive design" (AI Adoption), "water and electricity use" (Global Affairs); Dec 8 "vulnerability response" (Security), "Perplexity/Codex customer story" (Startup), "Millennium access" (Company) — none in `category_keep` {Product, Engineering, Research, Publication, Release}) | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news — newest titled post still Dec 5 cryptography joint statement, already captured; page again shows an unlabeled "December 10, 2026" Announcements banner with no title/URL — same layout-artifact pattern seen Dec 8 and Dec 9, third day running, not confirmed as an item, not invented) | - |
+| google-deepmind | rss | 0 | yes (WebFetch deepmind.google/blog/ listing — Nano Banana 3 (Dec 8) and Gemini 4 Live/Live Translate (Dec 2) both already captured; nothing newer) | - |
+| google-research | rss | 0 | yes (WebFetch research.google/blog/ listing — "Global models, local rivers" flood-forecasting post (Dec 8) already captured; nothing newer) | - |
+| microsoft | rss | 0 | yes (WebFetch microsoft.com/en-us/research/blog/ listing — newest post still Nov 30 unlearning-stress-test, already captured) | - |
+| nvidia | rss | 1 | no | - |
+| xai | jina | 0 | yes (anonymous Jina — worked, resolved to spacexsi.com/news; newest archive entry still Sep 21 Grok 4.7 / Oct 22 partner-network post, already captured) | - |
+| mistral | rss | 0 | no (confirmed HTTP 304 not-modified on recheck — skipped gap-scrape per established 304 precedent) | - |
+| huggingface | rss | 2 | no | - |
+| cursor | rss | 0 | yes (WebFetch cursor.com/changelog — newest entry still Dec 7 multiplayer-agents, already captured) | - |
+| perplexity | jina→websearch | 0 | websearch (anonymous Jina hit the standing AbuseAlleviation 403 — no `JINA_API_KEY` set; WebSearch found no December 2026 hub post, same as yesterday) | - |
+
+Totals: 3 items, 2 companies fresh (nvidia, huggingface) — 8 gap-scrapes attempted (openai,
+anthropic, google-deepmind, google-research, microsoft, xai, cursor, perplexity; mistral skipped on
+confirmed 304) — all eight came up clean/empty in-window, nothing added beyond the 3 TIER-1 items.
+
+**3 TIER-1 items confirmed, 0 duplicates dropped, 0 ads/hiring/roundups.** All three passed the
+real-announcement check (verified via WebFetch content read, not just title) and were written to
+`topics/nvidia.md` (1) and `topics/huggingface.md` (2), plus three new `artifacts/2026-12-10-*.md`
+files. NVIDIA's item is NCCL 2.32 runtime diagnostics (genuine engineering release, not tutorial
+chaff — new `ib_write_bw` bandwidth check + RAS config-drift detection, with two concrete before/after
+examples). Hugging Face's two: IBM Research adds Events/Channels (schedule/webhook/poll triggers +
+chat-app delivery) to its open CUGA agent, and Dharma-AI's hackathon write-up of a local
+privacy-gateway router built on a Lenovo ThinkStation PGX (NVIDIA GB10) — both read in full before
+inclusion; Dharma-AI's is self-reported and partly promotional but gives real architecture/numbers
+(98.5%→68.0%→87.6% routing accuracy, 15% anonymizer leak rate), consistent with house precedent for
+similar partner/community posts on the HF blog.
+
+**Week-heading drift corrected going forward.** `topics/nvidia.md` and `topics/huggingface.md` still
+had `## 2026-W49` open at the top despite their newest entries (Dec 8–9) actually falling in ISO week
+2026-W50 (Dec 7–13) — the same recurring misfiling flagged in prior run-log entries (W41/42, W47/48).
+Per the standing recommendation ("compare the target file's top heading against the current ISO week
+and open a new section when they differ"), today's new items opened a fresh `## 2026-W50` heading
+above the stale `W49` one in both files; the W49 heading and its existing entries were left exactly
+as written (owner data, not restructured).
+
+**openai, anthropic, google-deepmind, google-research, microsoft, xai, cursor, perplexity — all
+confirmed clean via gap-scrape (mistral via confirmed 304), 0 new items, 0 duplicates dropped, 0
+ads/hiring/roundups.** Detail in the per-company column above. OpenAI's six gap-scrape hits were all
+correctly excluded by the standing category filter (Security/Startup/Company/Safety and
+Alignment/AI Adoption/Global Affairs), consistent with the fail-closed design. Anthropic's unlabeled
+banner artifact has now appeared three days running (Dec 8, 9, 10) — still not confirmed as a real
+item (no title/URL ever rendered), not invented; worth a direct check if it persists further.
+Google DeepMind's and Google Research's gap-scrape hits were both already on file from earlier runs
+— confirmed, not re-added.
+
+**Linear: UNAVAILABLE again this run — day 113.** Reconnecting to the Linear MCP server with its
+existing sign-in was refused again (same state as every run since 2026-08-24). No News-digest cards
+created for today's 3 items — fully covered in the two topics files and the three new artifacts
+above, to be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: all three items are routine
+technical posts needing no immediate owner action, and the Linear blockage is the same long-flagged
+standing condition already surfaced in every recent run and the weekly digest.
+
+Commit: `news: daily run 2026-12-10 (+3 items, 2 companies fresh, Linear unavailable)`.

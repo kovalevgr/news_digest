@@ -5,10 +5,15 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W50
+
+- **2026-12-09** — [Agents That Wake Up: How CUGA Listens, Acts and Reports Back](https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up) — IBM Research adds Events and Channels to its open CUGA agent (`pip install cuga`): agents can now start on a schedule/webhook/poll and report into chat apps (Discord, Slack, Telegram); demoed with a GitHub Watcher posting daily repo reports via gpt-oss-120b on watsonx.ai.
+- **2026-12-09** — [What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)](https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx) — Dharma-AI builds a local privacy gateway at a Lenovo/NVIDIA hackathon on a ThinkStation PGX (GB10, 128GB): classifies/anonymizes sensitive requests locally before routing to a local model or Claude; its routing model scored 98.5% on synthetic tests but only 68.0% on real traffic, rising to 87.6% after one night of continuous learning.
 
 ## 2026-W49
 
