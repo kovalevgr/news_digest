@@ -5,10 +5,15 @@ aliases:
   - Gemini
 sources:
   - https://deepmind.google/blog/rss.xml
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 MOC page for **Google DeepMind** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W50
+
+- **2026-12-10** — [AlphaFold Kinome: Mapping the internal wiring of the cell](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/) — Google DeepMind releases AlphaFold Kinome (built on AlphaFold 3), predicting kinase-to-target phosphorylation relationships across six species; 150M+ predictions released free for non-commercial research via the AlphaFold Database.
+- **2026-12-10** — [Accurate, robust transcription for real-world audio](https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/) — Google DeepMind releases Gemini Transcribe 1 and Gemini Transcribe Live 1, improving on Gemini 3.5 Transcribe on accuracy/speed/language coverage; available now via the Gemini API and AI Studio.
 
 ## 2026-W49
 

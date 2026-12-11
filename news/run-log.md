@@ -11364,3 +11364,83 @@ with hard numbers, and a one-command any-GPU deploy feature) with no new failure
 standing Linear/eleuther/latent-space/github-ai allowlist blockages already flagged in prior runs.
 
 Commit: `news: radar run 2026-12-11 (+15 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-11 06:0x UTC — daily — ok (+10 items, 6 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0). Window since `2026-12-10T04:01:22 UTC` (last successful daily
+run: 2026-12-10 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 1 | no | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news — confirmed a real new post, "Updating the alignment and AI R&D risk assessments from our August Risk Report" (Dec 10), not the recurring unlabeled-banner artifact seen Dec 8-10; verified via direct fetch of the post) | - |
+| google-deepmind | rss | 2 | no | - |
+| google-research | rss | 0 | yes (WebFetch research.google/blog/ listing — newest post still the Dec 8 flood-forecasting pilot, already captured; nothing newer) | - |
+| microsoft | rss | 1 | no | - |
+| nvidia | rss | 2 | no | - |
+| xai | jina | 0 | yes (anonymous Jina — worked, resolved to spacexsi.com/news; newest archive entry still Sep 21 Grok 4.7 / Oct 22 partner-network post, already captured) | - |
+| mistral | rss | 0 | no (confirmed HTTP 304 not-modified — skipped gap-scrape per established 304 precedent) | - |
+| huggingface | rss | 3 | no | - |
+| cursor | rss | 0 | yes (WebFetch cursor.com/changelog — newest entry still Dec 7 multiplayer-agents, already captured) | - |
+| perplexity | jina→websearch | 0 | websearch (anonymous Jina hit the standing AbuseAlleviation 403 — no `JINA_API_KEY` set; WebSearch found no December 2026 hub post, same as the last several days) | - |
+
+Totals: 10 items, 6 companies fresh (openai, anthropic, google-deepmind, microsoft, nvidia,
+huggingface) — 7 gap-scrapes attempted (anthropic, google-research, xai, cursor, perplexity;
+mistral skipped on confirmed 304) — anthropic's gap-scrape found one genuine new item, the other
+six came up clean/empty in-window.
+
+**10 TIER-1/gap-scrape items confirmed, 0 duplicates dropped, 0 ads/hiring/roundups rejected.** All
+ten passed the real-announcement check (verified via WebFetch/WebSearch content read, not just
+title) and were written to `topics/openai.md` (1), `topics/anthropic.md` (1),
+`topics/google-deepmind.md` (2), `topics/microsoft.md` (1), `topics/nvidia.md` (2),
+`topics/huggingface.md` (3), plus ten new `artifacts/2026-12-11-*.md` files.
+
+- OpenAI's CryoAnalysisBench/GPT-6.2 Astra cryo-EM item: read in full, concrete per-specimen
+  resolution numbers (0.1 Å of deposited resolution on three standard specimens) and a stated
+  limitation (mainly expert-level on easier complexes only) — not marketing chaff.
+- Anthropic's risk-report update (gap-scrape, WebFetch of the live post): a genuine Risk Report
+  revision — misalignment "very low"→"low", AI R&D "low"→"uncertain" — with concrete mitigations
+  (pretraining delay to January, experimental 14-day capabilities-research wait, stricter
+  compute-cluster security for the most capable models). Policy-safety category, worth flagging to
+  the owner given the AI R&D risk downgrade is driven by an admitted weight-security gap industry-wide.
+- Google DeepMind's two items: AlphaFold Kinome (150M+ kinase-signaling predictions, free
+  non-commercial release via AlphaFold DB) and the new Gemini Transcribe 1 / Transcribe Live 1
+  models. The transcribe item's canonical `deepmind.google` URL 302-redirects to `blog.google`,
+  which is outside this session's allowed network domains (`ENOTFOUND`) — corroborated instead via
+  the `deepmind.google/blog/` listing page (title/date only) plus WebSearch hits on secondary
+  outlets (The Decoder, Android Authority, mlq.ai) citing Google's own post; numbers in the card are
+  attributed to those secondary sources, not a direct primary-source read. Flagging for awareness:
+  if `blog.google` keeps appearing as a DeepMind canonical-URL redirect target, it may be worth an
+  allowlist request.
+- Microsoft's NeurIPS 2026 showcase: borderline — 175 papers listed, but only 7 have described
+  results (titles-only for the other ~168). Kept because it is Microsoft's own research (not a
+  roundup of others' work) and the 7 oral papers carry specific, verifiable numbers (e.g. 762
+  resume-screening-bias experiments, a certifiably-optimal sync algorithm with public code);
+  written up as a showcase/digest rather than claiming one single new release.
+- NVIDIA's two items (MockOptix test framework, Halos SAFE AV-safety-evaluation framework): both
+  read in full; Halos SAFE's Scenario Transfer pipeline is explicitly "not yet released" per the
+  post — noted as such in the card, not invented as shipped.
+- Hugging Face's three items: NVIDIA's own Nemotron open-data post (kept on the HF page per house
+  convention — published as an HF blog post by the `nvidia` org, not a same-URL duplicate of any
+  `topics/nvidia.md` item), Ai2's Olmo-on-TPUs training writeup (full technical detail: MFU curve,
+  mid-run expert-routing fix), and Tether AI Research's TranscribePsy2 (Open ASR Leaderboard numbers
+  vs. NVIDIA Parakeet and its own first generation).
+
+**google-research, xai, cursor, perplexity — all confirmed clean via gap-scrape (mistral via
+confirmed 304), 0 new items.** Detail in the per-company column above — all four gap-scrape hits
+were either already on file or (perplexity) produced no confirmable December hub post, consistent
+with the last several days' pattern.
+
+**Week-heading handling.** `topics/openai.md`, `topics/google-deepmind.md`, `topics/microsoft.md`,
+and `topics/anthropic.md` still had `## 2026-W49` open at the top; per the standing recommendation,
+today's new items opened a fresh `## 2026-W50` heading above the stale one in each (existing W49
+content left untouched, owner data). `topics/nvidia.md` and `topics/huggingface.md` already had
+`## 2026-W50` open from yesterday — today's items appended under it, newest-first.
+
+**Linear: UNAVAILABLE again this run — day 114.** Reconnecting to the Linear MCP server with its
+existing sign-in was refused again (same state as every run since 2026-08-24; also confirmed
+refused again mid-run via the tool-search reconnect path). No News-digest cards created for today's
+10 items — fully covered in the five topics files and the ten new artifacts above, to be backfilled
+to Linear once reconnected.
+
+Commit: `news: daily run 2026-12-11 (+10 items, 6 companies fresh, Linear unavailable)`.

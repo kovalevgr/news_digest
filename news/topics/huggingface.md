@@ -5,13 +5,16 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W50
 
+- **2026-12-10** — [The Open Data Behind Nemotron Models](https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models) — NVIDIA publishes pretraining/post-training datasets behind seven Nemotron 3/3.5 models (72 public HF datasets, NeMo Gym RL blends); positioned as the only open-model family (per a Mozilla review) disclosing meaningful training data. NVIDIA plans $26B over five years mostly for open model development.
+- **2026-12-10** — [Training the next Olmo with Google Cloud TPUs](https://huggingface.co/blog/allenai/google-cloud-neurips) — Ai2 pretrains the next Olmo (72.6B total/4.1B active MoE) on 3,072 Cloud TPU v4 chips over 14T tokens in 17.8 days, matching/beating Olmo 3 32B with ~70% less training compute; early-2027 release targeted.
+- **2026-12-10** — [QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU](https://huggingface.co/blog/qvac/transcribepsy2) — Tether AI Research releases TranscribePsy2 (0.6B/25 languages, 250M-EU-sub/8 languages), beating NVIDIA Parakeet-TDT-0.6B-v3 and its own first generation on the Open ASR Leaderboard; Apache 2.0.
 - **2026-12-09** — [Agents That Wake Up: How CUGA Listens, Acts and Reports Back](https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up) — IBM Research adds Events and Channels to its open CUGA agent (`pip install cuga`): agents can now start on a schedule/webhook/poll and report into chat apps (Discord, Slack, Telegram); demoed with a GitHub Watcher posting daily repo reports via gpt-oss-120b on watsonx.ai.
 - **2026-12-09** — [What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)](https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx) — Dharma-AI builds a local privacy gateway at a Lenovo/NVIDIA hackathon on a ThinkStation PGX (GB10, 128GB): classifies/anonymizes sensitive requests locally before routing to a local model or Claude; its routing model scored 98.5% on synthetic tests but only 68.0% on real traffic, rising to 87.6% after one night of continuous learning.
 

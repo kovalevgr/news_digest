@@ -4,10 +4,14 @@ aliases:
   - Claude
 sources:
   - https://www.anthropic.com/news
-updated: 2026-12-06
+updated: 2026-12-11
 ---
 
 MOC page for **Anthropic** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W50
+
+- **2026-12-10** — [Updating the alignment and AI R&D risk assessments from our August Risk Report](https://www.anthropic.com/news/risk-report-updates) — Anthropic raises misalignment risk from "very low" to "low" and moves AI R&D risk from "low" to "uncertain" (mainly over weight-security concerns), citing its newest internal model; delays next frontier pretraining to January. Found via gap-scrape (WebFetch — anthropic.com/news listing).
 
 ## 2026-W49
 
