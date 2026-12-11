@@ -11267,3 +11267,100 @@ No push notification sent: the Linear blockage is a standing, repeatedly-flagged
 in the weekly digest), and this run surfaced nothing else new.
 
 Commit: `news: deep dive 2026-12-10 (0 cards, blocked — Linear unavailable)`.
+
+## 2026-12-11 05:0x UTC — radar — ok (+15 items, 3 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-10T03:02:53 UTC` (last successful radar
+run: 2026-12-10 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 1 | 1 | - |
+| oss-ml-systems | 2 | 2 | eleuther HTTP 404 |
+| bigtech-eng | 0 | 0 | github-ai Tunnel 403 (standing allowlist) |
+| research-institutes | 1 | 1 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 0 | 0 | latent-space Tunnel 403 (standing allowlist) |
+| youtube | 6 | 4 | - |
+| community | 27 | 7 | reddit HTTP 404 |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 37 raw candidates, 15 confirmed, 3 highlights.
+
+**Error wrinkles (all repeats of standing conditions).** `eleuther` returned HTTP 404 again
+(previously-flagged, feed URL likely moved — second run in a row, worth a direct check if it
+persists). `reddit` returned HTTP 404 again on `/r/LocalLLaMA+LLMDevs/top/.rss` (no-retry handling
+applied, same as a 429 would get). `github-ai` (`github.blog`) and `latent-space`
+(`www.latent.space`) repeat their standing network-allowlist 403s — flagged in prior runs, still not
+fixed.
+
+**Pass 1/triage drops (not confirmed).** Three non-AI Show HN posts (an ultra-wideband hardware
+explainer, a CI-job-skipping tool, an architecture/CAD modeling kernel) — no AI/ML content. One
+Show HN product launch (`Cekura`, a voice-AI eval startup's CEO announcing an "Emotional
+Intelligence" benchmark for their own product) — dropped as self-promotional product marketing
+despite the evals-adjacent topic. One consumer-app Show HN (a physical-sticker printing service) —
+off-topic. One GitHub-trending clickbait repo (`ai-money-maker-handbook`) and one general (non-AI)
+dev-tooling repo (`zed-industries/gpui`, a Rust UI framework) — off-topic for this radar. One
+GitHub-trending geopolitics-dashboard product (`koala73/worldmonitor`) — thin on AI/ML technique
+despite an MCP-server component, cut as marketing-shell. One HF trending model
+(`ideogram-ai/Ideogram-4.6-dev-Comfy`) and all three HF trending Spaces (two image editors, one
+video-generation factory) — image/video-gen demos with no technique revealed on the page itself;
+LOW interest bucket, cut for budget headroom (one video-gen trending model, `GensPI/Vidu-S3`-style,
+was already kept on a prior day — no repeat needed). Two ML Street Talk Shorts
+(`The Cup of Coffee That Entropy Can't Explain`, `Random to You Isn't Random to a Bigger Computer`)
+— same-day Shorts from the same guest/batch as the kept `Why Less Compute Can Make AI Generalize
+Better` entry; same-episode-clip dedup already applied to GPU MODE and the Avigad 3-Shorts case.
+
+**Same-story dedup vs `radar/community.md` — not re-added.** `Show HN: Entity MCP for AI agents`
+(`github.com/yourappspace/yourappspace-mcp`, cross-posted across `hn-show-rag`/`hn-show-mcp`/
+`hn-show-agents`) and `Show HN: Trunk Dynamic CI` (`trunk.io/dynamic-ci`) are both re-surfaces of
+items this file already logged on 2026-12-09 (same URLs) — HN's "Show" search feeds resurfacing a
+post two days after its original submission date; confirmed same URL against the existing entries
+and skipped per the dedup rule. Cross-tag HN duplicates within today's own fetch (Cekura hit 3
+query sources, Entity MCP 3, Trunk 2, the architecture kernel 2) were collapsed to one mention each
+before that dedup check.
+
+**15 confirmed items, 3 highlights (today's 5-slot verification cap used on `modal.com/blog/
+any-image-any-gpu` [WebFetch, success], `pytorch.org`'s Muse Spark/TorchTitan post [WebFetch,
+success], `forcedotcom/sf-skills` [`git clone`, success], `MiniMax-AI/minimax-code` [`git clone`,
+success], and `github.com/yourappspace/yourappspace-mcp` — this last slot was spent before the
+dedup check caught it as a 2026-12-09 repeat, so it never needed verifying).** A YouTube video page
+(Latent Space's "Inside Lovable" engineering deep-dive) hit the standing bot-check wall on both
+WebFetch and the one curl retry — kept as a regular item, out of highlight consideration.
+
+- ⭐ **[MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code)** (community) — an
+  open-source (MIT) agentic coding harness with a same-day arXiv technical report benchmarking the
+  same model checkpoint across eight coding harnesses on 230 tasks: MiniMax Code matches Claude
+  Code's frontier quality using 57% fewer tokens, with no harness scoring higher on fewer tokens.
+  HIGH fit — "AI agents in practice: coding agents, agent harnesses" + "Reproducible techniques WITH
+  CODE" — today's top pick.
+- ⭐ **[Meta and NVIDIA Accelerate a Muse Spark Open Pretraining Workload 4× on Vera Rubin NVL72
+  with TorchTitan](https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/)**
+  (oss-ml-systems) — a dense hardware/software co-design writeup: TorchTitan co-optimized for an
+  816B-param MoE recipe gets 4x per-GPU throughput on a single Vera Rubin NVL72 rack vs. an initial
+  GB300 NVL72 baseline, with full microbenchmark tables (TFLOPs/s, NVLink bandwidth) and upstreamed
+  code. MEDIUM-HIGH fit — "GPU/kernel engineering" + big-tech "how we built X".
+- ⭐ **[Any Image, Any GPU, One Command](https://modal.com/blog/any-image-any-gpu)**
+  (inference-infra) — `modal server deploy` turns any OCI container image into a serverless GPU
+  server with no SDK baked in; a real production-traffic sample (114,646 requests/day, 97.25% p50
+  GPU utilization) backs the claim. HIGH fit — "Local/self-hosted models: serving cost/perf".
+  `forcedotcom/sf-skills` (Salesforce's own agent-skills library, verified via clone, working
+  Claude-Code/Codex demos) was a strong candidate held out of today's 3-pick cap.
+
+**Linear: UNAVAILABLE again this run — day ~114 (the running count has drifted before; see the
+2026-12-10 deep-dive entry's note).** Reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24); the separate
+`plugin:design:linear` server also failed to connect (`ERR_PROXY_TUNNEL`, standing proxy 403). No
+review-queue cards created; today's 15 items (3 marked ⭐ as top picks) are fully covered in
+`radar/inference-infra.md`, `radar/oss-ml-systems.md`, `radar/research-institutes.md`,
+`radar/youtube.md` and `radar/community.md`, and should be backfilled to Linear once reconnected.
+
+No push notification sent via the owner-facing channel for this run: the Linear blockage is a
+standing, repeatedly-flagged condition (logged in every run since 2026-08-24 and carried in the
+weekly digest), and otherwise this was a healthy, on-budget day (15/~15 items, 3 substantively
+verified highlights — a coding-harness efficiency benchmark, a hardware-co-design training post
+with hard numbers, and a one-command any-GPU deploy feature) with no new failure mode beyond the
+standing Linear/eleuther/latent-space/github-ai allowlist blockages already flagged in prior runs.
+
+Commit: `news: radar run 2026-12-11 (+15 items, 3 highlights, Linear unavailable)`.

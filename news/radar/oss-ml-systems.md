@@ -1,6 +1,6 @@
 ---
 category: oss-ml-systems
-updated: 2026-11-25
+updated: 2026-12-11
 ---
 
 # Radar: oss-ml-systems
@@ -178,3 +178,5 @@ Appended by the daily routine under weekly headings; format matches topics files
 ## 2026-W50
 
 - **2026-12-07** — [vllm release v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) — Routine vLLM release (tag v0.35.0); no release-note text available at fetch time (github.com WebFetch-blocked in this env; confirmed via git tags only). HIGH fit — vLLM is a dedicated special-watch source under "Local/self-hosted models: inference engines"; out of highlight consideration pending a readable transport, but a new minor release from the default local-serving engine is itself radar-worthy.
+- **2026-12-10** — ⭐ [Meta and NVIDIA Accelerate a Muse Spark Open Pretraining Workload 4× on Vera Rubin NVL72 with TorchTitan](https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/) — Verified via WebFetch: Meta's PyTorch team and NVIDIA co-optimized TorchTitan for an 816B-parameter MoE pretraining workload (Muse Spark Open recipe), getting 4x per-GPU throughput on a single Vera Rubin NVL72 rack vs. an initial GB300 NVL72 MXFP8 baseline (BF16 reached ~3x) — co-optimizing TorchTitan on GB300 alone doubled throughput, Vera Rubin's NVLink 6 (3.6 TB/s/GPU, 260 TB/s/rack) and NVLink-C2C (faster CPU↔GPU offload) added the other 2x. Stack: FSDP2 + context parallelism + expert parallelism across 64 GPUs, a dropless Dist-MoE with CuTe-DSL fused kernels for SM100+, activation offloading over NVLink-C2C, FlashAttention 4, MXFP8 with FP32 master weights, and optimizer-state offloading (fits the 816B model on one rack). Microbenchmarks: Vera Rubin vs. GB300 per-GPU TFLOPs/s 2,370 vs. 1,295 (BF16 training) and 3,736 vs. 2,062 (MXFP8 Mega); NVLink TX/RX 168.4 vs. 93.5 GB/s. Model weights, training code and the TorchTitan optimizations are upstreamed; benchmark recipes land in torchtitan PR #6346. MEDIUM-HIGH fit — "GPU/kernel engineering" + big-tech "how we built X" with a genuinely numbers-dense hardware/software co-design writeup — today's top pick.
+- **2026-12-10** — [PyTorch Profiler Integration with Spyre](https://pytorch.org/blog/pytorch-profiler-integration-with-spyre/) — Not independently verified beyond the feed's own summary this run (outside today's 5-slot verification cap). Per the summary: a new `REGISTER_PRIVATEUSE1_PROFILER` macro lets any out-of-tree accelerator backend (demonstrated on IBM's Spyre) plug into PyTorch Profiler/Kineto without checking in backend-specific profiling code upstream. MEDIUM fit — "GPU/kernel engineering," profiler/tooling plumbing rather than a benchmarked technique; out of highlight consideration, unverified.
