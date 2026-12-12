@@ -11444,3 +11444,94 @@ refused again mid-run via the tool-search reconnect path). No News-digest cards 
 to Linear once reconnected.
 
 Commit: `news: daily run 2026-12-11 (+10 items, 6 companies fresh, Linear unavailable)`.
+
+## 2026-12-12 05:0x UTC — radar — ok (+10 items, 3 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-11T03:02:53 UTC` (last successful radar
+run: 2026-12-11 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 1 | 1 | eleuther HTTP 404 |
+| bigtech-eng | 2 | 2 | github-ai Tunnel 403 (standing allowlist) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 1 | 0 | latent-space Tunnel 403 (standing allowlist) |
+| youtube | 5 | 0 | yt-ai-engineer/yt-karpathy/yt-latent-space/yt-sentdex/yt-umar-jamil HTTP 503 |
+| community | 23 | 7 | reddit HTTP 404 |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 32 raw candidates, 10 confirmed, 3 highlights.
+
+**Error wrinkles.** `eleuther` HTTP 404 again — third run in a row now, likely the feed URL moved;
+worth a direct check soon. `github-ai` (`github.blog`) and `latent-space` (`www.latent.space`)
+repeat their standing network-allowlist 403s. `reddit` HTTP 404 again on
+`/r/LocalLLaMA+LLMDevs/top/.rss` — no-retry handling applied. New this run: five of the seven
+YouTube sources (`yt-ai-engineer`, `yt-karpathy`, `yt-latent-space`, `yt-sentdex`, `yt-umar-jamil`)
+returned HTTP 503 while `yt-mlst` and `yt-gpu-mode` succeeded — looks like transient per-request
+throttling rather than a channel-level block (worth re-checking tomorrow before treating it as a
+new standing condition).
+
+**Pass 1/triage drops (not confirmed).** `interconnects.ai`'s "Advice for new people in ML" —
+general career advice, no engineering/technique/benchmark content. Five `yt-mlst` (ML Street Talk)
+Shorts, all from a Jay McClelland tribute/philosophy batch (`The Mental Abacus`, `Proving the
+Riemann Hypothesis Won't Take Your Job`, `Remembering David Rumelhart`, `I Have Disabused Myself`,
+`The Natural Numbers Were Invented`) — quote/eulogy clips, not technical content. Four non-AI Show
+HN posts (a mail-server rewrite `Haraka`, cross-posted across `hn-show-rag`/`hn-show-mcp`/
+`hn-show-agents` and collapsed to one mention before this drop; a Danish transit-isochrone viz; an
+ultra-wideband hardware explainer; a cross-domain recommendation-engine experiment adapting
+HackerTube) — no AI/ML content. Two HF trending models (`SC117/Qwen4-35B-A3B-abliterated-UD-GGUF`,
+`sergiogmn/Qwen4-35B-A3B-Cyber-GGUF`) — generic community GGUF/abliterated repacks of an
+already-tracked base model, no new technique, cut for budget headroom. Two HF trending Spaces
+(`ukisai/swift-qwen4-35b-countdown`, a game demo; `aet256/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental`,
+an image-editing LoRA demo) — consumer-demo shells, no technique revealed on the page, LOW bucket.
+
+**Same-story dedup vs `radar/community.md` — not re-added.** `sliderforthewin/Looped-Qwen4-35B-A3B`
+(same URL logged 2026-12-05) and `CohereLabs/cohere-transcribe-2.0-nano` (same URL logged
+2026-12-04/07, alongside the Simon Willison build in `radar/practitioner-blogs.md`) both re-surfaced
+on today's HF trending snapshot — confirmed same URL against existing entries and skipped.
+
+**10 confirmed items, 3 highlights.** Today's 5-slot verification cap was used on
+`blog.cloudflare.com/open-sourcing-infire` (WebFetch, success), `lmsys.org`'s generative-retrieval
+SGLang post (WebFetch, success), `A79-ai/ampup-memory` (`git clone`, success),
+`KKKKhazix/khazix-skills` (`git clone`, success), and `research.google`'s agentic-coding paper
+(WebFetch, success) — all five verified. A sixth, lower-priority attempt on `cryptography-letter.ai`
+(the lobsters-sourced cryptography-researchers statement) was also made but the host doesn't
+resolve in this session's network (outside the allowlist); it stayed unverified and out of highlight
+consideration, kept on title/tags plus WebSearch context only. `MervinPraison/PraisonAI` and the
+`Evolution Strategies at Scale` arXiv paper were confirmed on title/abstract alone, outside the cap.
+
+- ⭐ **[Open-sourcing Infire: Lessons from building an inference engine in Rust](https://blog.cloudflare.com/open-sourcing-infire/)**
+  (bigtech-eng) — Cloudflare open-sources a Rust inference engine built on disaggregated
+  prefill/decode over RDMA; vs. SGLang 0.5.18 on Kimi K2.7 Code (8xH200): up to ~44% faster prefill,
+  ~14% faster decode; production Workers AI traffic saw p90 time-per-token fall ~3x. HIGH fit —
+  "Local/self-hosted models: inference engines" + "Reproducible techniques WITH CODE" — today's top
+  pick.
+- ⭐ **[Generative Retrieval in SGLang: Production-Scale Constrained Beam Search](https://lmsys.org/blog/2026-12-11-sglang-generative-retrieval)**
+  (oss-ml-systems) — constrained beam search (Trie-Head + shared-context attention) lets SGLang
+  serve catalog-ID generation alongside ordinary chat traffic; LinkedIn's own production numbers:
+  3→28 QPS and 6→24 QPS on two workloads at a fixed p95 target (4–9x more load/GPU). HIGH fit —
+  "Local/self-hosted models: inference engines (SGLang)" — today's top pick.
+- ⭐ **[A79-ai/ampup-memory](https://github.com/A79-ai/ampup-memory)** (community) — an Apache-2.0
+  agent-memory layer that learns reusable "advice" from successful past agent runs; self-reported
+  benchmarks with 95% CIs show double-digit-point accuracy gains at lower per-task cost across three
+  benchmarks, and it ships a Claude Code plugin. HIGH fit — "AI agents in practice: agent memory" —
+  today's top pick. `KKKKhazix/khazix-skills` (a seven-skill Agent Skills collection for Claude Code
+  and 40+ agents, verified via clone) was a close second, held out of today's 3-pick cap.
+
+**Linear: UNAVAILABLE again this run.** Reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24; the separate
+`plugin:design:linear` server also failed, `ERR_PROXY_TUNNEL`, standing proxy 403). No review-queue
+cards created; today's 10 items (3 marked ⭐) are fully covered in `radar/oss-ml-systems.md`,
+`radar/bigtech-eng.md` and `radar/community.md`, and should be backfilled to Linear once
+reconnected.
+
+No push notification sent for this run: the Linear blockage is a standing, repeatedly-flagged
+condition, and otherwise this was a healthy, on-budget day (10/~15 items, 3 substantively verified
+highlights) with no new failure mode beyond the standing Linear/eleuther/latent-space/github-ai/
+reddit blockages already flagged in prior runs, plus the new (likely transient) YouTube 503s noted
+above.
+
+Commit: `news: radar run 2026-12-12 (+10 items, 3 highlights, Linear unavailable)`.
