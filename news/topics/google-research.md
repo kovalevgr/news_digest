@@ -4,10 +4,14 @@ aliases:
   - Google AI
 sources:
   - https://research.google/blog/rss/
-updated: 2026-12-09
+updated: 2026-12-12
 ---
 
 MOC page for **Google Research** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W50
+
+- **2026-12-11** — [10 years: From a landmark paper to one million AI eye screenings](https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/) — Ten years after the 2016 JAMA study on AI diabetic-retinopathy screening, Google's licensed model has powered over 1 million screenings across clinics in India, Thailand, and Australia, with partners targeting 6 million within a decade.
 
 ## 2026-W49
 

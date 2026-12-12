@@ -4,13 +4,14 @@ aliases:
   - Open AI
 sources:
   - https://openai.com/news/rss.xml
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 MOC page for **OpenAI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W50
 
+- **2026-12-11** — [Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra) — OpenAI launches GPT-6.3 Astra, its new flagship model for coding, physical/visual engineering, native audio/video understanding, and long-running professional work; rolling out in ChatGPT, Codex, and the API at unchanged pricing.
 - **2026-12-10** — [Reconstructing molecular structures with AI](https://openai.com/index/reconstructing-molecular-structures-with-ai) — OpenAI and Ligo Biosciences build CryoAnalysisBench (100 cryo-EM tasks); GPT-6.2 Astra approaches/matches expert performance on several specimens without specialized software, mostly on easier complexes.
 
 ## 2026-W49

@@ -11535,3 +11535,70 @@ reddit blockages already flagged in prior runs, plus the new (likely transient) 
 above.
 
 Commit: `news: radar run 2026-12-12 (+10 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-12 06:0x UTC — daily — ok (+4 items, 4 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0; mistral reported HTTP 304 not-modified). Window since
+`2026-12-11T04:01:47 UTC` (last successful daily run: 2026-12-11 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 1 | no | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news — confirmed no post newer than the already-captured Dec 10 risk-report-updates entry; the Dec 12 heading on the page carries no article yet) | - |
+| google-deepmind | rss | 1 | no | - |
+| google-research | rss | 1 | no | - |
+| microsoft | rss | 0 | yes (WebSearch — no Microsoft AI/Research announcement dated December 2026 surfaced) | - |
+| nvidia | rss | 1 | no | - |
+| xai | jina | 0 | yes (Jina `r.jina.ai` returned HTTP 401 "Invalid API key" — no working `JINA_API_KEY` set; WebSearch fallback found no December 2026 xAI/Grok announcement) | - |
+| mistral | rss | 0 | yes (confirmed HTTP 304 not-modified; ran a WebSearch anyway as a double-check — no December 2026 announcement found beyond already-tracked items) | - |
+| huggingface | rss | 0 | yes (WebSearch — no December 2026 Hugging Face post found; only older NVIDIA-acquisition coverage) | - |
+| cursor | rss | 0 | yes (WebSearch — no December 2026 release found beyond the already-captured Dec 7 multiplayer-agents entry) | - |
+| perplexity | jina→websearch | 0 | yes (anonymous Jina hit HTTP 401 "Invalid API key" — no working `JINA_API_KEY`; WebSearch fallback found no December 2026 hub post, same pattern as recent days) | - |
+
+Totals: 4 items, 4 companies fresh (openai, google-deepmind, google-research, nvidia) — 7
+gap-scrapes attempted (anthropic, microsoft, xai, mistral, huggingface, cursor, perplexity) — all
+seven came up clean/empty in-window.
+
+**4 TIER-1 items confirmed, 0 duplicates dropped, 0 ads/hiring/roundups rejected.** All four passed
+the real-announcement check (verified via WebFetch content read, not just title/summary) and were
+written to `topics/openai.md`, `topics/google-deepmind.md`, `topics/google-research.md`, and
+`topics/nvidia.md`, plus four new `artifacts/2026-12-12-*.md` files.
+
+- OpenAI's GPT-6.3 Astra launch: read in full — new flagship model (coding, physical/visual
+  engineering, native audio/video, long-running "persistent mode"), concrete benchmark deltas vs.
+  Claude Opus 5.5/Fable 5.2 and Gemini 4 Neon, unchanged API pricing. Model-release, High priority.
+- Google DeepMind's CANOS-PST/CANOS-Switch grid-congestion models: read in full — explicitly
+  research-stage (arXiv papers, no code/product release), with concrete simulated-overload
+  reduction numbers (31% / 21%) and stated speedups vs. traditional optimizers; card notes the
+  "not yet deployed, needs expert evaluation" caveat so it isn't read as a shipped product.
+- Google Research's 10-year eye-screening retrospective: a genuine research/impact post (not an
+  ad) — a decade-old JAMA study's model now licensed to partners in India, Thailand, and Australia,
+  1M+ screenings to date, concrete per-country scale numbers. Kept despite being a retrospective
+  rather than a new release, consistent with the research-blog bar used for prior Google Research
+  items.
+- NVIDIA's retail-AI-assistant scaling post: borderline — it is a vendor tutorial/solutions
+  write-up (NVIDIA AI Blueprint + Nemotron 3.5) with promotional framing and the author's own
+  disclaimer that the numbers illustrate a method rather than a benchmark. Kept per the established
+  precedent for this source (prior kept tutorial-style NVIDIA Developer Blog posts: MockOptix, NCCL
+  runtime diagnostics) — it carries real architecture detail, a concrete workload, and measured
+  prefix-caching throughput/latency deltas, not just marketing copy.
+
+**anthropic, microsoft, xai, mistral, huggingface, cursor, perplexity — all confirmed clean via
+gap-scrape, 0 new items.** Detail in the per-company column above. Note: the Jina fallback for xAI
+and Perplexity failed with HTTP 401 "Invalid API key" rather than the previously-seen anonymous 403
+AbuseAlleviation — `JINA_API_KEY` is set to something, but it is not a valid key; worth a direct
+check of that secret. Both fell through to the WebSearch last resort per the one-fallback-attempt
+rule, with no further retry.
+
+**Week-heading handling.** `topics/google-research.md` still had `## 2026-W49` open at the top;
+today's item opened a fresh `## 2026-W50` heading above it (existing W49 content left untouched,
+owner data). `topics/openai.md`, `topics/google-deepmind.md`, and `topics/nvidia.md` already had
+`## 2026-W50` open from yesterday — today's items appended under it, newest-first.
+
+**Linear: UNAVAILABLE again this run.** Reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same state as every run since 2026-08-24; the separate
+`plugin:design:linear` server also failed, `ERR_PROXY_TUNNEL`, standing proxy 403). No
+News-digest cards created for today's 4 items — fully covered in the four topics files and the
+four new artifacts above, to be backfilled to Linear once reconnected.
+
+Commit: `news: daily run 2026-12-12 (+4 items, 4 companies fresh, Linear unavailable)`.

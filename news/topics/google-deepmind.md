@@ -5,13 +5,14 @@ aliases:
   - Gemini
 sources:
   - https://deepmind.google/blog/rss.xml
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 MOC page for **Google DeepMind** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W50
 
+- **2026-12-11** — [Easing power grid congestion](https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion) — Google DeepMind introduces CANOS-PST and CANOS-Switch, ML models that control phase-shifting transformers and substation switches to relieve power-grid congestion, cutting simulated line overloads by 31% and 21% respectively at orders-of-magnitude faster speeds than traditional optimizers.
 - **2026-12-10** — [AlphaFold Kinome: Mapping the internal wiring of the cell](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/) — Google DeepMind releases AlphaFold Kinome (built on AlphaFold 3), predicting kinase-to-target phosphorylation relationships across six species; 150M+ predictions released free for non-commercial research via the AlphaFold Database.
 - **2026-12-10** — [Accurate, robust transcription for real-world audio](https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/) — Google DeepMind releases Gemini Transcribe 1 and Gemini Transcribe Live 1, improving on Gemini 3.5 Transcribe on accuracy/speed/language coverage; available now via the Gemini API and AI Studio.
 

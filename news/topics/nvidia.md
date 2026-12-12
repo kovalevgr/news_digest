@@ -4,13 +4,14 @@ aliases:
   - Nvidia
 sources:
   - https://developer.nvidia.com/blog/feed
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 MOC page for **NVIDIA** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W50
 
+- **2026-12-11** — [Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron](https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/) — NVIDIA publishes a technical walkthrough on scaling a retail shopping-assistant agent (Nemotron 3.5 + LangChain Deep Agents) for concurrent load, showing prefix caching roughly doubling throughput and halving latency, plus a GPU-sizing method.
 - **2026-12-10** — [How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE](https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/) — NVIDIA introduces Halos SAFE, a simulation safety-evaluation framework for AVs combining real-dashcam hazard injection, a VLM triage reasoner, and a statistical workflow to tighten confidence bounds on rare-event safety metrics; core components on GitHub/Hugging Face.
 - **2026-12-10** — [Develop NVIDIA OptiX Applications Faster with MockOptix](https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/) — NVIDIA ships MockOptix, a Google Mock-based testing framework in the OptiX Toolkit that intercepts OptiX API calls so host code can be unit-tested without GPU work, catching agent-made refactor regressions earlier.
 - **2026-12-09** — [Solve NCCL Communication Issues Faster with Runtime Diagnostics](https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/) — NVIDIA ships runtime diagnostics in NCCL 2.32: active checks (incl. a new `ib_write_bw` bandwidth test) run at communicator init, and RAS diagnostics compare config across ranks (PCIe, GPU Xid/NVSwitch SXid, driver versions, NVLink, transport paths) without touching the data path; informational only, never aborts init.
