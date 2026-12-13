@@ -11602,3 +11602,94 @@ News-digest cards created for today's 4 items — fully covered in the four topi
 four new artifacts above, to be backfilled to Linear once reconnected.
 
 Commit: `news: daily run 2026-12-12 (+4 items, 4 companies fresh, Linear unavailable)`.
+
+## 2026-12-13 05:0x UTC — radar — ok (+11 items, 2 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-12T03:02:55 UTC` (last successful radar
+run: 2026-12-12 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 0 | 0 | eleuther HTTP 404 |
+| bigtech-eng | 0 | 0 | github-ai Tunnel 403 (standing allowlist) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 1 | 0 | - |
+| practitioner-blogs | 1 | 1 | latent-space Tunnel 403 (standing allowlist) |
+| youtube | 9 | 4 | - |
+| community | 23 | 6 | reddit HTTP 404 |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 34 raw candidates, 11 confirmed, 2 highlights.
+
+**Error wrinkles.** `eleuther` HTTP 404 again (now a recurring pattern — likely the feed URL moved,
+worth a direct check). `github-ai` (`github.blog`) and `latent-space` (`www.latent.space`) repeat
+their standing network-allowlist 403s. `reddit` HTTP 404 again on `/r/LocalLLaMA+LLMDevs/top/.rss`
+— no-retry handling applied, per the standing failure mode.
+
+**Pass 1/triage drops (not confirmed).** `newsletter.semianalysis.com`'s "Is the US Running Out of
+People to Build Datacenters?" — a labor-market/finance piece, the explicit SemiAnalysis
+finance/markets drop criterion. Five `yt-mlst` (ML Street Talk) Shorts (a Kevin Buzzard AI-math
+clip, three Julian Gould/Sakana AI one-liners, an Andrew Gordon Wilson "AI slop" quip) — all
+decontextualized highlight-reel clips carrying no independent technical content, not real
+engineering/technique material. Three `hn-show-ai50` Show HNs (an IKEA sensor I²C hardware hack, a
+UI-design tool "No Slop UI," an "AI Era" historical timeline site) — none delivers AI
+engineering/technique content, consumer-launch-shaped. Three more non-AI Show HN posts cross-posted
+across `hn-show-rag`/`hn-show-agents` (an always-on iPad wall dashboard, a WebGPU reaction-diffusion
+UI sandbox, a rewritten `Haraka` mail server) — no AI/ML content. `PathOfBuildingCommunity/
+PathOfBuilding-PoE2` (GitHub trending) — a Path of Exile 2 build planner, a non-AI trending-list
+false positive.
+
+**Same-story dedup vs `radar/community.md` — not re-added.** `A79-ai/ampup-memory` ("Local agent
+memory that learns from agent trajectories, in Rust") and the `Evolution Strategies at Scale: LLM
+Fine-Tuning Beyond Reinforcement Learning` arXiv paper (`arxiv.org/abs/2509.24372`) both resurfaced
+today (new HN submissions, `hn-show-rag`/`hn-show-agents` and `hn-trend-llm` respectively) — both
+confirmed same-URL against entries this file already carries from 2026-12-11 (the AmpUp Memory ⭐
+top pick and the Evolution Strategies MEDIUM-fit entry) and skipped per the never-re-add rule.
+
+**11 confirmed items, 2 highlights.** Today's 5-slot verification cap was used on
+`magazine.sebastianraschka.com`'s US/China LLM architecture-lineage piece (WebFetch, partial —
+intro + Section 1 readable, rest paywalled), `huggingface.co/ukisai/Swift-Qwen4-35B-A3B` (WebFetch,
+success), `huggingface.co/spaces/rjwittams/earshot` (WebFetch — page revealed no description/README,
+stayed unverified), `BaaRai/ARTEX` (`git clone`, success), and `cribbinsb.github.io/nanocodec`
+(WebFetch — DNS failure, outside the network allowlist; one curl retry on the same host and one
+WebFetch attempt on the HN item page itself both tunnel-blocked the same way — stayed unverified).
+The four `yt-ai-engineer` conference-talk titles were logged on title/speaker alone, consistent with
+this file's standing YouTube-bot-check precedent (not attempted against today's cap). `google/
+magenta-realtime-3` and `ACE-Music/ACE-Music-V1-Flash` were confirmed on trending-listing metadata
+alone, outside the cap, both LOW-MEDIUM fit (music/audio generation, outside the named interest
+buckets) and kept for budget headroom.
+
+- ⭐ **[ukisai/Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B)** (community)
+  — a reasoning-efficient Qwen4-35B-A3B fine-tune (Apache-2.0): 54.2% fewer thinking tokens
+  (median, Terminal-Bench 2.1) while matching or beating the base model on most benchmarks
+  (Terminal-Bench 70.11%→77.12%, AIME 2026 94.00%→95.33%), with GGUF/MLX builds reported down to
+  Q4_K_M. HIGH fit — "Local/self-hosted models" with a concrete, reproducible recipe and numbers
+  across quantization levels — today's top pick.
+- ⭐ **[How US and Chinese LLMs Build on Each Other](https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on)**
+  (practitioner-blogs) — Sebastian Raschka traces individual architecture components shared between
+  US and Chinese open-weight labs (RoPE's RoFormer→LLaMA lineage verified in the readable intro
+  section); paywalled past Section 1, but the readable portion alone is a strong, source-cited
+  `tech_explainer` seed. HIGH fit — today's practitioner-blogs top pick.
+
+No third pick today: the strongest remaining candidate (`cribbinsb.github.io`'s "15 days of AI
+agents building a video codec" Show HN) is a direct hit on the article lens's own `project_post`
+example, but both its own page and the HN item page itself sit outside this session's network
+allowlist — kept on title alone and out of highlight consideration per the verified-only highlight
+rule.
+
+**Linear: UNAVAILABLE again this run.** Reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same standing state as every run since 2026-08-24; the separate
+`plugin:design:linear` server also failed, `ERR_PROXY_TUNNEL`, standing proxy 403). No review-queue
+cards created; today's 11 items (2 marked ⭐) are fully covered in `radar/community.md`,
+`radar/youtube.md` and `radar/practitioner-blogs.md`, and should be backfilled to Linear once
+reconnected.
+
+No push notification sent for this run: the Linear blockage is a standing, repeatedly-flagged
+condition carried forward unchanged since 2026-08-24, and otherwise this was a healthy, on-budget
+day (11/~15 items, 2 substantively verified highlights) with no new failure mode beyond the standing
+Linear/eleuther/latent-space/github-ai/reddit/YouTube-bot-check blockages already flagged in prior
+runs.
+
+Commit: `news: radar run 2026-12-13 (+11 items, 2 highlights, Linear unavailable)`.
