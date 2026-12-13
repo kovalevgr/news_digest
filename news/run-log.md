@@ -11761,3 +11761,83 @@ created for today's 4 items — fully covered in `topics/perplexity.md` and the 
 above, to be backfilled to Linear once reconnected.
 
 Commit: `news: daily run 2026-12-13 (+4 items, 1 company fresh, Linear unavailable)`.
+
+## 2026-12-13 07:1x UTC — weekly digest 2026-W50 — ok (Linear unavailable)
+
+Wrote `news/weeks/2026-W50/summary.md` (new, not a regeneration — the directory did not exist).
+Scope: ISO week 2026-W50 = 7–13 Dec. **29 items / 9 of 11 companies fresh.**
+
+| company | items | ⭐ (High per Linear priority rubric) |
+| --- | --- | --- |
+| nvidia | 8 | 2 |
+| huggingface | 7 | 2 |
+| google-deepmind | 4 | 3 |
+| perplexity | 3 | 1 |
+| openai | 2 | 1 |
+| google-research | 2 | 0 |
+| anthropic | 1 | 1 |
+| microsoft | 1 | 0 |
+| cursor | 1 | 1 |
+| mistral / xai | 0 | — reported silent, not padded |
+
+Verification done before committing: all 29 item URLs in the digest were grepped back against
+`news/topics/`, `news/artifacts/` and `news/radar/` — every link traced to a collected item, zero
+invented links. Per-item text comes from the `## card` blocks of the 29 matching
+`news/artifacts/` files; ⭐ items additionally carry their `**Деталі:**` bullets trimmed to 3–4.
+
+**Week-heading drift: RECURRED, and this time it had swallowed items.** 8 items dated 7–8 Dec sit
+under the `## 2026-W49` heading in `topics/*.md` — appended by the 8 and 9 Dec daily runs while the
+W49 heading was still the open one, i.e. **after** the W49 digest was assembled on 6 Dec. They were
+therefore in no digest at all. This digest includes them by publication date (the alternative was
+losing 8 real stories permanently, one of them a flagship image-model launch):
+`google-deepmind` Nano Banana 3 (12-08), `google-research` WMO flood-forecasting pilot (12-08),
+`huggingface` SPECTER3 (12-08) + harness adapters (12-07), `nvidia` Amazon Ergo / STRATA /
+Parabricks+DeepSAP / Health Validation (all 12-08). Documented in the digest's reconciliation box.
+`topics/*.md` was **not** edited this run (owner hand-edits are sacred; commit scope is
+`news/weeks/` + this log) — moving those 8 lines under `## 2026-W50` is left as an owner call.
+Counter-checks both clean: nothing dated ≤6 Dec sits under `## 2026-W50`, and nothing dated 7–13 Dec
+sits under W48-or-older headings. Note for the owner: `perplexity` also gained a 12-03 backfill item
+under W49 **after** the W49 digest reported Perplexity silent — that digest's "без свіжого" line is
+now stale for W49.
+
+Root cause is unchanged from W47/W48 and is in the daily `WRITE STATE` step: it appends under "this
+week's heading" meaning the last heading present, not the heading for the item's own ISO week. Three
+recurrences in four weeks; worth a fix in `workflow.md` step 5 rather than a weekly reconciliation.
+
+**Radar week summary** (step 3): 92 items under `## 2026-W50` across 8 of 10 categories, 18
+highlights over 7 radar runs. community 54, youtube 22, bigtech-eng 4, oss-ml-systems 4,
+practitioner-blogs 3, research-institutes 3, inference-infra 1, technical-newsletters 1;
+lab-engineering / mistral-watch at 0. (Daily radar logs total 93 collected 7–13 Dec vs 92 under the
+heading — one item landed under the W49 radar heading on 7 Dec; same drift, radar side.) Top-3
+chosen: Cloudflare Infire (Rust inference engine, disaggregated prefill/decode over RDMA, ~44%
+faster prefill vs SGLang, ~3x p90 time-per-token drop in Workers AI production), SGLang generative
+retrieval (constrained beam search, LinkedIn production 3→28 and 6→24 QPS on one H200),
+Raschka on US/Chinese architectural lineage (strongest `tech_explainer` seed of the week).
+Deep dives this week: **0** — `radar/deep/` still holds only `TEMPLATE.md`; both Mon+Thu deep-dive
+runs (7 Dec, 10 Dec) are logged `blocked (Linear unavailable)`. `hot`-approved: **0, and not as an
+owner verdict** — with Linear down in all 7 radar runs none of the 92 items ever became a "Ready to
+Review" card, so there was no queue to approve from. Expired cards: not measurable, same cause.
+
+**Linear: UNAVAILABLE — day 112, exactly 16 weeks.** Reconnecting to the Linear MCP server with its
+existing sign-in was refused again this run (a new owner sign-in is required; a non-interactive
+scheduled session cannot complete OAuth — separately `plugin:design:linear` failed to connect with
+`ERR_PROXY_TUNNEL`, proxy 403). Therefore workflow steps 4 (DIGEST CARD) and 5 (Close the board
+week) were **not performed**: no `📰 Тижневий дайджест 2026-W50` issue in project "News digest", no
+Todo cards moved to Done, no Radar review-queue cleanup. Standing since 2026-08-24. Owner action
+needed: reconnect the Linear connector (claude.ai Settings → Connectors) or authorize it via `/mcp`
+in an interactive session. All content is in the repo — only board delivery is lost.
+
+**Collection losses / source notes this week.**
+- `perplexity.ai` — **recovered.** Jina worked cleanly on 10 Dec and backfilled all three Perplexity
+  items of this week (12-07, 12-09, 12-10) after prior runs' WebSearch fallback had missed them.
+  `JINA_API_KEY` still unset, so this is luck rather than a fix.
+- `cursor.com/changelog` — produced its first item since 6 Nov (12-07, multiplayer agents). The post
+  page also carries a banner that **Cursor is now called Grok Build**; `sources.json` may need
+  re-pointing if the changelog domain moves.
+- [[mistral]] and [[xai]] silent all week. The xai note from W49 stands: the Jina gap-scrape resolves
+  to `spacexsi.com/news`, newest post still "Introducing Grok 4.7" (21 Sep) — silent, not unreachable.
+
+Owner push notification sent for this run (weekly digest delivered + the 8 swallowed items / drift
+recurrence + the 112-day Linear blockage).
+
+Commit: `news: weekly digest 2026-W50`.
