@@ -4,10 +4,20 @@ aliases:
   - Perplexity AI
 sources:
   - https://www.perplexity.ai/hub/blog
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
 MOC page for **Perplexity** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W50
+
+- **2026-12-10** — [Introducing the browser in the Agent API](https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api) — Perplexity adds a Chromium browser tool to the Agent API (text accessibility-tree view, screenshots on demand, driven from Code Mode scripts); beats OpenAI/Anthropic/Google's own browser/computer-use tools on the same BU Bench V2.1 tasks for each of their models. Backfilled: missed by prior runs' WebSearch fallback, confirmed today via Jina (worked cleanly this run).
+- **2026-12-09** — [Teammates now work together, and with your whole team](https://www.perplexity.ai/hub/blog/multiplayer-teammates) — Perplexity launches multiplayer Teammates: colleagues and multiple Teammates can share one Project workspace, edit the same deliverables, and route final sign-off to the Project owner; live today on web for Max subscribers. Backfilled: missed by prior runs' WebSearch fallback, confirmed today via Jina (worked cleanly this run).
+- **2026-12-07** — [Pre-built teammates get work started faster](https://www.perplexity.ai/hub/blog/pre-built-teammates-get-work-started-faster) — Perplexity ships five pre-built Teammate roles (Executive Assistant, Software Engineer, SEO & AEO Manager, Ad Designer, Sales Prospector) with workflows/schedules/approval rules built in, aiming for under-five-minute setup. Backfilled: missed by prior runs' WebSearch fallback, confirmed today via Jina (worked cleanly this run).
+
+## 2026-W49
+
+- **2026-12-03** — [Introducing Code Mode in the Agent API](https://www.perplexity.ai/hub/blog/introducing-code-mode-in-the-agent-api) — Perplexity launches Code Mode (`programmatic_tool_calling`) in the Agent API: models write one script calling tools directly in an embedded QuickJS runtime instead of a round-trip per call; Sol-6.2+Code Mode reaches 80.5% at $3.85/task on its WANDR benchmark (47% cheaper than the prior `xhigh` preset). Backfilled: missed by prior runs' WebSearch fallback, confirmed today via Jina (worked cleanly this run).
 
 ## 2026-W47
 

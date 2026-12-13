@@ -11693,3 +11693,71 @@ Linear/eleuther/latent-space/github-ai/reddit/YouTube-bot-check blockages alread
 runs.
 
 Commit: `news: radar run 2026-12-13 (+11 items, 2 highlights, Linear unavailable)`.
+
+## 2026-12-13 06:0x UTC — daily — ok (+4 items, 1 company fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0; microsoft/nvidia/mistral/huggingface reported HTTP 304
+not-modified). Window since `2026-12-12T04:01:41 UTC` (last successful daily run: 2026-12-12 06:0x
+UTC). All 11 companies returned zero fresh TIER-1 candidates — full gap-scrape round.
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebSearch — no Dec 12/13 announcement surfaced; search index lagged to Dec 2025 stories) | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news — confirmed no post dated Dec 11–13; closest is the already-captured Dec 10 risk-report-updates entry; a Dec 13 category heading is orphaned with no article under it yet) | - |
+| google-deepmind | rss | 0 | yes (WebSearch — no Dec 12 post found; index showed only already-captured/older items) | - |
+| google-research | rss | 0 | yes (WebSearch — no Dec 12 post found; index lagged to Dec 3–4) | - |
+| microsoft | rss | 0 | yes (confirmed HTTP 304 not-modified; WebSearch double-check found nothing newer) | - |
+| nvidia | rss | 0 | yes (confirmed HTTP 304 not-modified; WebSearch double-check found nothing newer than the already-captured Dec 11 retail-AI-assistant item) | - |
+| xai | jina | 0 | yes (Jina `r.jina.ai` worked cleanly anonymously — no `JINA_API_KEY` needed this run, redirects to spacexsi.com/news; no item newer than the already-captured Nov 16 Grok Bot accounting entry) | - |
+| mistral | rss | 0 | yes (confirmed HTTP 304 not-modified; WebSearch double-check found nothing newer) | - |
+| huggingface | rss | 0 | yes (confirmed HTTP 304 not-modified; WebSearch double-check found nothing newer) | - |
+| cursor | rss | 0 | yes (WebSearch — no Dec 12 changelog entry found) | - |
+| perplexity | jina | 4 | yes (Jina `r.jina.ai` worked cleanly anonymously for the first time in weeks — full dated post listing readable, no 401/403) | - |
+
+Totals: 4 items, 1 company fresh (perplexity) — 11 gap-scrapes attempted, 10 came up clean/empty for
+the run window, 1 (perplexity) surfaced a real multi-week blind spot once its primary source became
+readable again.
+
+**4 items confirmed, 0 duplicates dropped, 0 ads/hiring/roundups rejected.** All four read in full
+(via Jina) and written to `topics/perplexity.md` plus four new `artifacts/2026-12-*.md` files — all
+four are genuine product/feature launches, not the glossary-style explainer posts ("Tokenmaxxing",
+"MCP Resources", "non-human identity", "AI watermarking", "Deterministic AI") that also appear on
+the same listing and were rejected as content marketing, not announcements.
+
+- **Introducing the browser in the Agent API** (Dec 10) — a real Chromium browser tool added to the
+  Agent API, with a head-to-head benchmark (BU Bench V2.1) showing Perplexity's own harness beating
+  OpenAI/Anthropic/Google's vendor browser tools on the same models/tasks. Product, Medium priority.
+- **Teammates now work together, and with your whole team** (Dec 9) — multiplayer Teammates (shared
+  Project workspace for colleagues + multiple agents), live today for Max subscribers. Product,
+  Medium priority.
+- **Pre-built teammates get work started faster** (Dec 7) — five ready-made Teammate roles with
+  built-in workflows/approval rules. Product, Medium priority.
+- **Introducing Code Mode in the Agent API** (Dec 3) — `programmatic_tool_calling`: models write one
+  script to call tools directly instead of a round-trip per call, with concrete WANDR
+  benchmark deltas (cost/accuracy). Infra, Medium priority.
+
+All four are **Backfilled**: missed by prior days' WebSearch-based gap-scrapes for Perplexity (its
+jina/anonymous-Jina tier has intermittently 401/403'd for weeks per the standing failure mode below),
+confirmed today once Jina read the blog listing cleanly. Added under their real publish dates'
+ISO-week headings (`## 2026-W50` for Dec 7/9/10, `## 2026-W49` for Dec 3) above the existing
+`## 2026-W47` section in `topics/perplexity.md` — no existing content touched. Checked the full
+`topics/perplexity.md` history first to confirm none of the four were already captured (two
+similarly-dated/titled candidates on the listing — "Introducing Perplexity Frontier Research" and
+"Perplexity Decider" — were already in the file from a prior backfill and correctly skipped as
+duplicates).
+
+**All other 10 companies confirmed clean via gap-scrape, 0 new items** — detail in the per-company
+column above. Note: both xAI's and Perplexity's Jina calls succeeded anonymously this run (no
+`JINA_API_KEY` set in the environment, yet no 401/403) — a change from 2026-12-12's run, where both
+hit HTTP 401 "Invalid API key". Worth continued monitoring; no action needed while it keeps working.
+
+**Week-heading handling.** `topics/perplexity.md` had `## 2026-W47` open at the top; today's items
+opened fresh `## 2026-W50` and `## 2026-W49` headings above it, newest-first, nothing in W47 or below
+touched.
+
+**Linear: UNAVAILABLE again this run.** Reconnecting to the Linear MCP server with its existing
+sign-in was refused again (same standing state as every run since 2026-08-24). No News-digest cards
+created for today's 4 items — fully covered in `topics/perplexity.md` and the four new artifacts
+above, to be backfilled to Linear once reconnected.
+
+Commit: `news: daily run 2026-12-13 (+4 items, 1 company fresh, Linear unavailable)`.
