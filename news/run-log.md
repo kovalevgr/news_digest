@@ -11971,3 +11971,36 @@ No push notification sent for this run: a quiet, uneventful day (0/~N items, no 
 with the Linear blockage being a standing, already-flagged condition.
 
 Commit: `news: daily run 2026-12-14 (+0 items, 0 companies fresh, Linear unavailable)`.
+
+## 2026-12-14 07:0x UTC — deep-dive — blocked (Linear unavailable)
+
+**Blocked at step 1 (PICK): the Linear MCP server refused the session's existing sign-in
+(re-authorization required; one reconnect attempt made via a ToolSearch call naming Linear,
+refused again). Same state as every run since 2026-08-24 — 112 days by calendar (prior
+entries' day counts have drifted; this morning's daily entry said 114).** (The separate
+`plugin:design:linear` server also failed to connect, `ERR_PROXY_TUNNEL` proxy 403, as in
+prior runs.) The deep dive's only input is the `hot` label on cards in Linear project
+"Radar"; with the board unreadable there is no way to know which cards the owner approved,
+and no repo-side fallback exists — picking items by own judgement would bypass the
+owner-approval gate. Cards processed: 0. Files written: 0 (`radar/deep/` still holds only
+`TEMPLATE.md`). Leftovers: unknown (the queue is unreadable, not known-empty).
+This is the ninth consecutive fully-blocked deep-dive run under the current Mon/Thu cadence
+(11-16, 11-19, 11-23, 11-26, 11-30, 12-03, 12-07, 12-10, 12-14); the pipeline has produced
+zero documents since going live 2026-08-27.
+
+**Branch note.** Session started with HEAD detached at `e053ee2` (this morning's daily-run
+tip, which `origin/main` already matched); local `main` was stale — reset the local `main`
+ref to `e053ee2` and checked it out (same recurring stale-container-snapshot pattern as
+every daily/radar/deep-dive run since 2026-11-19). No divergence, no missing work.
+
+Owner action needed (unchanged): reconnect the Linear connector via claude.ai Settings →
+Connectors, or authorize it via `claude mcp`/`/mcp` in an interactive session. Radar
+collection remains healthy (yesterday's radar run added +8 items, 2 highlights), so once
+Linear is back the review queue can be backfilled from the radar files and the next Mon/Thu
+run picks up any `hot` backlog automatically (up to 3 cards per run, oldest first).
+
+No push notification sent: the Linear blockage is a standing, repeatedly-flagged condition
+(pushed to the owner multiple times before; logged in every run since 2026-08-24 and carried
+in the weekly digest), and this run surfaced nothing else new.
+
+Commit: `news: deep dive 2026-12-14 (0 cards, blocked — Linear unavailable)`.
