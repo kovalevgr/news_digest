@@ -11841,3 +11841,96 @@ Owner push notification sent for this run (weekly digest delivered + the 8 swall
 recurrence + the 112-day Linear blockage).
 
 Commit: `news: weekly digest 2026-W50`.
+
+## 2026-12-14 05:0x UTC — radar — ok (+8 items, 2 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-13T03:03:22 UTC` (last successful radar
+run: 2026-12-13 05:1x UTC). First run of 2026-W51; all four touched radar files opened a fresh
+`## 2026-W51` heading.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 1 | 1 | - |
+| bigtech-eng | 0 | 0 | github-ai Tunnel 403 (standing allowlist) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 1 | 1 | latent-space Tunnel 403 (standing allowlist) |
+| youtube | 6 | 3 | - |
+| community | 15 | 3 | reddit HTTP 429 |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 23 raw candidates, 8 confirmed, 2 highlights.
+
+**Error wrinkles.** `github-ai` (`github.blog`) and `latent-space` (`www.latent.space`) repeat their
+standing network-allowlist 403s. `reddit` HTTP 429 this run (not 404 as last time) — no-retry
+handling applied either way, per the standing failure mode.
+
+**`eleuther` date anomaly.** The one `oss-ml-systems` candidate ("Tracing Subliminal Learning
+Through Pretraining") carries a `published` date of 2026-10-25 — about 7 weeks before this run's
+fetch window. `fetch_radar.py`'s RSS path filters purely on `published` vs. the window (no
+seen-set for this source), so a post that old should have been excluded; either the feed re-served
+it with a changed ETag/Last-Modified or the parser mis-extracted a date from the entry. Confirmed
+and verified by content (real, substantive, not a backlog dump) and logged in `radar/
+oss-ml-systems.md` with the anomaly flagged inline — worth a look at `fetch_radar.py`'s date
+extraction for this source if it recurs, but not fixed this run (script changes are out of scope
+for a daily collection pass).
+
+**Same-story dedup vs `radar/community.md` — not re-added.** `cribbinsb.github.io`'s "Show HN: I
+left AI agents running for 15 days to build a video codec" resurfaced today (new fetch via
+`hn-show-rag`/`hn-show-agents`, same HN id `50866957`) but is already in this file from
+2026-12-12 (logged there as transport-blocked/unverified) — skipped per the never-re-add rule, not
+re-logged. `huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash` (HF trending Spaces) likewise
+resurfaced and is already in this file from 2026-12-12 — skipped.
+
+**Pass 1/triage drops (not confirmed).** Three `yt-mlst` (ML Street Talk) Shorts ("Why Do a PhD in
+the Age of AI?", "Empty Mazes Break Reasoning Models," "What Epiplexity Actually Measures") — all
+decontextualized highlight-reel clips, no independent technical content beyond a title. One
+`hn-show-ai50` Show HN (an IKEA air-monitor I²C sensor hack) — hardware hack, no AI/ML content.
+"Show HN: No Slop UI" (cross-posted `hn-show-ai50`/`hn-show-rag`/`hn-show-agents`, same URL counted
+once) — a CSS/design toolkit for AI-agent-generated UIs; consumer dev-tool-shaped, not an AI
+technique. "Show HN: Turning an old iPad into an always-on wall dashboard" (`hn-show-rag`) — no
+AI/ML content. Two `hf-trending-spaces` LoRA-aggregator Spaces (`Daankular/qwen-image-2.1-
+uncensored-aio-loras`, `aet256/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental`) — low-substance
+trending noise, NSFW-adjacent. `github-trending`'s `twobirdsfly/Hentai-Park` — explicit adult-content
+aggregator, irrelevant and inappropriate; dropped outright.
+
+**8 confirmed items, 2 highlights.** Today's 5-slot verification cap was used on
+`blog.eleuther.ai`'s subliminal-learning-through-pretraining post (WebFetch, success),
+`huggingface.co/thinkingmachines/Inkling-2-Mini-Base` (WebFetch, success),
+`github.com/KeygraphHQ/shannon` (`git clone`, success), `github.com/r3drun3/loop` (`git clone`,
+success), and `simonwillison.net`'s GPT-6.3 Astra video/3D post (WebFetch, success). The three
+`yt-ai-engineer`/`yt-latent-space` conference-talk titles were logged on title/speaker alone,
+consistent with this file's standing YouTube-bot-check precedent (one curl retry attempted on two
+of them, both returned no usable page body) — not attempted against today's cap.
+
+- ⭐ **[KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon)** (community) — an open-source
+  autonomous AI pentester for web apps/APIs: reads source code, maps attack paths, and executes
+  real exploits to prove each finding ("no exploit, no report") rather than flagging suspicions.
+  HIGH fit — direct hit on "AI agents in practice" with a concrete, reproducible agentic-security
+  architecture — today's top pick.
+- ⭐ **[thinkingmachines/Inkling-2-Mini-Base](https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base)**
+  (community) — Thinking Machines' Apache-2.0 base checkpoint of the looped-transformer Inkling 2
+  Mini family (26.4B total/5.4B active, already covered post-trained in this file on 2026-11-17),
+  fine-tunable via LoRA on Tinker. HIGH fit — "Local/self-hosted models" + a from-scratch checkpoint
+  the owner could actually experiment with — today's second top pick.
+
+No third pick today: `r3drun3/loop` (Kubernetes-native agentic offensive framework, verified via
+`git clone`) was the next-strongest candidate but its own README flags it as early-stage/unproven
+("may still contain bugs, architecture might change") — kept as a regular MEDIUM-fit item, not a
+highlight.
+
+**Linear: UNAVAILABLE again this run — day 113.** Reconnecting to the Linear MCP server with its
+existing sign-in was refused again (same standing state as every run since 2026-08-24; the separate
+`plugin:design:linear` server also failed, `ERR_PROXY_TUNNEL`, standing proxy 403). No review-queue
+cards created; today's 8 items (2 marked ⭐) are fully covered in `radar/community.md`,
+`radar/oss-ml-systems.md`, `radar/practitioner-blogs.md` and `radar/youtube.md`, and should be
+backfilled to Linear once reconnected.
+
+No push notification sent for this run: a healthy, well-under-budget day (8/~15 items, 2
+substantively verified highlights, no new failure mode) with the Linear blockage being a standing,
+already-flagged condition — see the weekly digest's day-112 note from 2026-12-13 for the latest
+detailed status.
+
+Commit: `news: radar run 2026-12-14 (+8 items, 2 highlights, Linear unavailable)`.
