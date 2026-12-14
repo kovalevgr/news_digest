@@ -11934,3 +11934,40 @@ already-flagged condition — see the weekly digest's day-112 note from 2026-12-
 detailed status.
 
 Commit: `news: radar run 2026-12-14 (+8 items, 2 highlights, Linear unavailable)`.
+
+## 2026-12-14 06:0x UTC — daily — ok (+0 items, 0 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0; google-deepmind/microsoft/nvidia/mistral/huggingface reported
+HTTP 304 not-modified; openai/google-research/cursor parsed with no items past the cursor). Window
+since `2026-12-13T04:01:28 UTC` (last successful daily run: 2026-12-13 06:0x UTC). All 11 companies
+returned zero fresh TIER-1 candidates — full gap-scrape round.
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebSearch — no Dec 12/13 item surfaced; index lagged to Sep 2026 DevDay coverage) | - |
+| anthropic | fetch | 0 | yes (WebFetch anthropic.com/news — confirmed newest post is still the already-captured Dec 10 risk-report-updates entry; nothing dated Dec 11–14) | - |
+| google-deepmind | rss | 0 | yes (confirmed HTTP 304 not-modified; WebSearch double-check found nothing newer than the already-captured Dec 11 items) | - |
+| google-research | rss | 0 | yes (WebSearch — no Dec 12/13 post found; index lagged to the already-captured Dec 11 eye-screenings post) | - |
+| microsoft | rss | 0 | yes (confirmed HTTP 304 not-modified; WebSearch double-check found nothing newer than the already-captured Dec 11 NeurIPS post) | - |
+| nvidia | rss | 0 | yes (confirmed HTTP 304 not-modified; WebSearch double-check found nothing newer than the already-captured Dec 11 retail-AI-assistant item) | - |
+| xai | jina | 0 | yes (Jina `r.jina.ai` returned HTTP 200 anonymously, but the page content looks like a stale cache — its own archive list omits the already-captured Nov 2/16 items, so it couldn't be used to confirm or rule out anything past them; no action beyond this run's single attempt) | - |
+| mistral | rss | 0 | yes (WebSearch — no Dec 12/13 item found; nothing newer than the already-captured Dec 3 Crash Dynamics item) | - |
+| huggingface | rss | 0 | yes (WebSearch — no Dec 12/13 item found; nothing newer than the already-captured Dec 10 items) | - |
+| cursor | rss | 0 | yes (WebSearch — no Dec 12/13 changelog entry found; nothing newer than the already-captured Dec 7 item) | - |
+| perplexity | jina | 0 | yes (Jina `r.jina.ai` 403 AbuseAlleviationError, anonymous block; WebSearch fallback per the Jina-403 failure mode found only a Nov 25 "weekly Computer usage" post, older than the already-captured Dec 10 item — not new) | - |
+
+Totals: 0 items, 0 companies fresh — 11 gap-scrapes attempted, all came up clean/empty for the run
+window. A genuinely quiet 24h across all 11 companies.
+
+**0 items confirmed, 0 duplicates, 0 ads/hiring/roundups rejected.** No `topics/*.md` or `artifacts/`
+files touched this run.
+
+**Linear: UNAVAILABLE again this run — day 114.** Reconnecting to the Linear MCP server with its
+existing sign-in was refused again (same standing state as every run since 2026-08-24; the separate
+`plugin:design:linear` server also failed, `ERR_PROXY_TUNNEL`, standing proxy 403). No action needed
+today regardless — zero new stories to card.
+
+No push notification sent for this run: a quiet, uneventful day (0/~N items, no new failure mode)
+with the Linear blockage being a standing, already-flagged condition.
+
+Commit: `news: daily run 2026-12-14 (+0 items, 0 companies fresh, Linear unavailable)`.
