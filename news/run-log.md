@@ -11995,7 +11995,7 @@ every daily/radar/deep-dive run since 2026-11-19). No divergence, no missing wor
 
 Owner action needed (unchanged): reconnect the Linear connector via claude.ai Settings →
 Connectors, or authorize it via `claude mcp`/`/mcp` in an interactive session. Radar
-collection remains healthy (yesterday's radar run added +8 items, 2 highlights), so once
+collection remains healthy (this morning's radar run added +8 items, 2 highlights), so once
 Linear is back the review queue can be backfilled from the radar files and the next Mon/Thu
 run picks up any `hot` backlog automatically (up to 3 cards per run, oldest first).
 
