@@ -12004,3 +12004,102 @@ No push notification sent: the Linear blockage is a standing, repeatedly-flagged
 in the weekly digest), and this run surfaced nothing else new.
 
 Commit: `news: deep dive 2026-12-14 (0 cards, blocked — Linear unavailable)`.
+
+## 2026-12-15 05:0x UTC — radar — ok (+10 items, 3 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-14T03:03:01 UTC` (last successful radar
+run: 2026-12-14 05:0x UTC). Session started with a detached HEAD at `55e8449` (this run-log's own
+prior fix commit, already matching `origin/main`) — same recurring stale-container-snapshot
+pattern as every run since 2026-11-19; checked out `main` and fast-forwarded it to match, no
+divergence.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 0 | 0 | - |
+| bigtech-eng | 1 | 0 | github-ai Tunnel 403 (redirect target `blog.github.com`) |
+| research-institutes | 2 | 1 | - |
+| technical-newsletters | 1 | 1 | - |
+| practitioner-blogs | 1 | 1 | latent-space Tunnel 403 (redirect target `latent.space`) |
+| youtube | 0 | 0 | all 7 channels HTTP 503 |
+| community | 20 | 7 | reddit HTTP 404 (standing) |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 25 raw candidates, 10 confirmed, 3 highlights.
+
+**Error wrinkles — new shape on a standing issue.** `github-ai` (configured as the already-allowlisted
+`github.blog`) and `latent-space` (already-allowlisted `www.latent.space`) both 403'd — not on the
+configured host itself but on the **redirect target** each one 301s to (`blog.github.com` and bare
+`latent.space` respectively), which isn't on the environment's allowlist. Since this looked like a
+concrete, fixable gap (two already-intended sources failing only on a redirect hop) rather than the
+usual standing third-party 403, attempted `update_environment` to add both exact redirect-target
+hosts to the "Test" environment's allowlist — refused: no person is present to approve an
+environment change on this unattended scheduled run. No action taken beyond logging it; either the
+owner approves the same add next time they run this routine with "Run now," or makes the two-host
+addition directly in environment settings. `reddit` HTTP 404 again on `/r/LocalLLaMA+LLMDevs/top/.rss`
+— the long-standing, already-flagged shape for this source, no-retry handling as always. **All 7**
+YouTube channels (not a subset, as in the prior transient-503 precedent) returned HTTP 503 this
+run — logged and moved on per the no-fallback-ladder rule for radar sources; worth a re-check next
+run to see if it clears or has become a harder block.
+
+**Pass 1/2 triage drops (not confirmed).** `blog.cloudflare.com`'s privacy-policy/subscription-
+agreement update (`bigtech-eng`) — legal/policy text, not engineering content. BAIR's "BAIR at CDC
+2026" (`research-institutes`) — a conference-schedule listing of 30 papers, no single technical
+finding to carry. From the HN/community sweep: "Show HN: Pomar" (a general systems-programming
+language; "AI-friendly" build-time claims aside, not AI/ML content), "Show HN: SVG that boots Linux"
+(novelty hack, unrelated to AI), "Show HN: IPv4 Explorer" (unrelated to AI) — all cleared the config
+filters on an AI-adjacent search term but failed the technical-bar pass. `lobste.rs`'s "horb of the
+mivvel" (tagged `ai`, score 41) — empty feed summary and an opaque title gave no signal to judge by;
+dropped per "when in doubt, drop" rather than guessed into the file. Three `hf-trending-spaces`
+entries dropped: one explicit-content generation space (NSFW, out of scope on content grounds
+regardless of technical merit) and two (`Daankular/H3EROS`, `facebook/grog3d`) with no description,
+README or other substance signal beyond a trending score. Both `github-trending` entries
+(`abhinavxd/libredesk`, a customer-support desk; `horizon-rust/horizon`, a Minecraft rewrite) —
+that source isn't AI-filtered upstream, so general-software noise is expected and triaged out here;
+neither is AI/ML content.
+
+**10 confirmed items, 3 highlights.** Today's 5-slot verification cap was used on
+`github.com/gradiated/grad` (`git clone`, success), `github.com/skillland-io/skill-validator`
+(`git clone`, success), `cameronrwolfe.substack.com`'s decision-models piece (WebFetch, success),
+`interconnects.ai`'s open-artifacts roundup (WebFetch, success), and
+`huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214` (WebFetch, success) — all five delivered real
+substance matching their titles. `lucumr.pocoo.org` (lobste.rs cross-post) and
+`dn42.burble.com` (the dropped `horb of the mivvel` item) were not attempted beyond the cap; both
+sit outside this session's network allowlist regardless (DNS/tunnel failure), consistent with the
+standing pattern of aggregator-linked third-party hosts not being individually allowlisted.
+
+- ⭐ **[Show HN: Grad](https://github.com/gradiated/grad)** (community) — an open-source
+  post-training CLI/SDK stack turning production LLM traces into small (100M–27B) task-specific
+  models, self-hostable, MIT-licensed, with a ~$0.02 demo training run. HIGH fit — direct hit on
+  "Local/self-hosted models" + "Reproducible techniques WITH CODE" — today's top pick.
+- ⭐ **[Decision Models: Jev, Kev, Mammoth, Nimble, and More](https://cameronrwolfe.substack.com/p/decision-models)**
+  (technical-newsletters) — a survey of small single-forward-pass routing/tool-selection models,
+  with a genuinely reproducible recipe (Nimble: Qwen3.5-9B + LoRA on ~2,700 contrastive examples).
+  HIGH fit — "AI agents in practice" (routing/tool-selection) + "Reproducible techniques WITH
+  CODE" — today's second top pick.
+- ⭐ **[Show HN: SKILL.md linter](https://github.com/skillland-io/skill-validator)** (community) —
+  an MIT-licensed linter for agent-skill folders, every one of its 61 rules quoting the spec/vendor
+  doc it's based on; directly applicable to this repo's own `.claude/skills/`. HIGH fit — "MCP and
+  the agent-tool ecosystem" — today's third top pick.
+
+Two strong non-highlights worth flagging: `interconnects.ai`'s open-artifacts roundup (HIGH fit,
+landscape-tracking across DeepSeek/Thinking Machines/Qwen4/Kimi releases plus live open-weight
+regulatory context — SAFE AI Act, TRACE Act) and `deepseek-ai/DeepSeek-V4.1-Flash-1214` itself
+(HIGH fit, 763B-param MIT release) both cleared verification but lost out on "build something
+yourself" potential to the three picks above.
+
+**Linear: UNAVAILABLE again this run — day 114 by calendar (2026-08-24 to today, inclusive).**
+Reconnecting to the Linear MCP server with its existing sign-in was refused again (same standing
+state as every run since 2026-08-24; the separate `plugin:design:linear` server also failed,
+`ERR_PROXY_TUNNEL`, standing proxy 403). No review-queue cards created; today's 10 items (3 marked
+⭐) are fully covered in `radar/research-institutes.md`, `radar/technical-newsletters.md`,
+`radar/practitioner-blogs.md` and `radar/community.md`, and should be backfilled to Linear once
+reconnected.
+
+No push notification sent for this run: a healthy, well-under-budget day (10/~15 items, 3
+substantively verified highlights, no new blocking failure) — the redirect-target 403s are a minor,
+non-urgent fix the owner can make at their convenience, and the Linear blockage remains the same
+standing, already-flagged condition.
+
+Commit: `news: radar run 2026-12-15 (+10 items, 3 highlights, Linear unavailable)`.
