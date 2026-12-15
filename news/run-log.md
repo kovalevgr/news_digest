@@ -12103,3 +12103,47 @@ non-urgent fix the owner can make at their convenience, and the Linear blockage 
 standing, already-flagged condition.
 
 Commit: `news: radar run 2026-12-15 (+10 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-15 06:0x UTC — daily — ok (+0 items, 0 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0; google-deepmind/microsoft/nvidia/mistral/huggingface reported
+HTTP 304 not-modified; openai/google-research/cursor parsed with no items past the cursor). Window
+since `2026-12-14T04:01:53 UTC` (last successful daily run: 2026-12-14 06:0x UTC). All 11 companies
+returned zero fresh TIER-1 candidates — full gap-scrape round.
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | yes (WebSearch — no Dec 14/15 item surfaced; index lagged to the already-captured Dec 11 GPT-6.3 Astra launch) | - |
+| anthropic | fetch | 0 | yes (WebFetch + raw-HTML curl check on anthropic.com/news — the page's "December 15, 2026" banner is the page's own date stamp, not an article date; newest actual post is still the already-captured Nov 9 Claude Fable/Mythos 5.2 launch) | - |
+| google-deepmind | rss | 0 | yes (confirmed HTTP 304 not-modified; WebSearch double-check found only December items already predating the window — CellGemma, Antigravity data curation) | - |
+| google-research | rss | 0 | yes (WebSearch — no Dec 14/15 post found; newest indexed items, MedGemma 2 (Dec 3) and Commitment tuning (Dec 4), predate the window) | - |
+| microsoft | rss | 0 | yes (confirmed HTTP 304 not-modified; WebSearch double-check found nothing newer than already-indexed mid-2026 posts — index clearly stale, no Dec 14/15 signal either way) | - |
+| nvidia | rss | 0 | yes (confirmed HTTP 304 not-modified; WebSearch double-check found nothing newer than the already-captured Dec 11 retail-AI-assistant item) | - |
+| xai | jina | 0 | yes (Jina `r.jina.ai` returned HTTP 200 anonymously this time — x.ai/news now redirects to spacexsi.com/news (xAI rebranded under "SpaceX Super Intelligence"); its own latest-update is "Introducing Grok 4.7", Sep 21 2026, well before the window) | - |
+| mistral | rss | 0 | yes (WebSearch — no dated Dec 2026 item surfaced; results were mostly undated company pages) | - |
+| huggingface | rss | 0 | yes (WebSearch — no Dec 14/15 item found; newest confirmed is the already-captured Nov 30 Fall 2026 State-of-Open-Source report) | - |
+| cursor | rss | 0 | yes (WebSearch — no Dec 2026 changelog entry confirmed; one aggregator result claiming an xAI/SpaceX–Cursor acquisition deal was flagged unreliable/conflicting by the search itself and not acted on) | - |
+| perplexity | jina | 0 | yes (Jina `r.jina.ai` 403 AbuseAlleviationError, anonymous block — standing failure mode; WebSearch fallback found nothing newer than the already-captured Nov 16 Frontier Research post) | - |
+
+Totals: 0 items, 0 companies fresh — 11 gap-scrapes attempted, all came up clean/empty for the run
+window. A second consecutive quiet 24h across all 11 companies.
+
+**0 items confirmed, 0 duplicates, 0 ads/hiring/roundups rejected.** No `topics/*.md` or `artifacts/`
+files touched this run. `news/state/cursors.json` updated (ETags/Last-Modified/last_run refreshed by
+the script) — committed as-is, never hand-edited.
+
+**Note on a maybe-noteworthy non-event.** xAI's `x.ai/news` now 301s to `spacexsi.com/news`, i.e. the
+whole site is rebranded "SpaceX Super Intelligence" in its page title and copy. This is a
+site-identity change, not a confirmed news item with its own URL/date in-window, so it is logged
+here rather than written to `topics/xai.md` — worth the owner's own look, and a candidate dated item
+next time xAI itself publishes something about it.
+
+**Linear: UNAVAILABLE again this run — day 115.** Reconnecting to the Linear MCP server with its
+existing sign-in was refused again (same standing state as every run since 2026-08-24; the separate
+`plugin:design:linear` server also failed, `ERR_PROXY_TUNNEL`, standing proxy 403). No action needed
+today regardless — zero new stories to card.
+
+No push notification sent for this run: a quiet, uneventful day (0/~N items, no new failure mode)
+with the Linear blockage being a standing, already-flagged condition.
+
+Commit: `news: daily run 2026-12-15 (+0 items, 0 companies fresh, Linear unavailable)`.
