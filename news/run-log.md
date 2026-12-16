@@ -12232,3 +12232,54 @@ verified highlights, no new blocking failure beyond the standing Linear/YouTube/
 here needed the owner's immediate attention.
 
 Commit: `news: radar run 2026-12-16 (+15 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-16 06:0x UTC — daily — ok (+12 items, 6 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0; mistral reported HTTP 304 not-modified). Window since
+`2026-12-15T04:01:49 UTC` (last successful daily run: 2026-12-15 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 1 | - | - |
+| anthropic | fetch | 2 | fetch (WebFetch anthropic.com/news) | - |
+| google-deepmind | rss | 3 | - | - |
+| google-research | rss | 1 | - | - |
+| microsoft | rss | 0 | websearch | no Dec 15/16 post found; index stale |
+| nvidia | rss | 2 | - | - |
+| xai | jina | 0 | jina | spacexsi.com/news (x.ai rebrand, standing since 2026-12-15) latest post still Sep 21 2026 (Grok 4.7), predates window |
+| mistral | rss | 0 | websearch | HTTP 304 not-modified; no Dec 15/16 item found |
+| huggingface | rss | 3 | - | - |
+| cursor | rss | 0 | websearch | no Dec 15/16 changelog entry found |
+| perplexity | jina | 0 | jina→websearch | Jina 403 AbuseAlleviationError (anonymous block, standing failure mode, no JINA_API_KEY); websearch found nothing in-window |
+
+Totals: 12 items, 6 companies fresh — 5 gap-scrapes attempted (microsoft/xai/mistral/cursor/perplexity
+had zero TIER-1 fresh), all came up empty for the window.
+
+**12 items confirmed, 0 duplicates, 0 ads/hiring/roundups rejected.** All written to the relevant
+`topics/*.md` (new `## 2026-W51` heading — first daily items of the week) plus 12 new
+`artifacts/2026-12-15-*.md` files.
+
+**Transport note (new failure mode, logged for future runs).** The DeepMind blog's RSS entries for
+all three fresh items today redirect (302) from `deepmind.google/blog/...` to `blog.google/...`;
+`blog.google` is not in this cloud environment's network allowlist (`getaddrinfo ENOTFOUND`).
+WebSearch corroborated only partial/stale detail for two of the three (Gemini Decision 2 — found the
+Nov 11 predecessor Gemini Decision 1's specs, not confirmation of v2 itself; Gemini 4 scientist-post —
+found only a May 2026 "Gemini for Science" program page and one unverified LinkedIn claim about a
+"Gemini 4 Argon" model, not used). Lyria 4 content could not be corroborated at all. All three items
+are still written to `topics/google-deepmind.md` (confirmed real via the official RSS feed itself —
+title/URL/date are primary-sourced), but their artifact cards are deliberately thin/flagged rather
+than padded — worth adding `blog.google` to the allowlist so these resolve cleanly going forward.
+
+**xAI non-event, continued.** `x.ai/news` → `spacexsi.com/news` rebrand (first seen 2026-12-15) is
+still the state today; still no dated post in-window, so still not written as a topics item — logged
+here only, per the same reasoning as yesterday's run.
+
+**Linear: UNAVAILABLE again this run — day 117** (standing since 2026-08-24; reconnect with the
+existing sign-in was refused again, same as every run). No review-queue cards created; today's 12
+items are fully covered in `topics/openai.md`, `topics/anthropic.md`, `topics/google-deepmind.md`,
+`topics/google-research.md`, `topics/nvidia.md` and `topics/huggingface.md`, and should be backfilled
+to Linear once reconnected. One item this run is itself owner-attention-worthy regardless of Linear:
+Anthropic's GTG-23003 deceptive-recruitment disruption (Russia/Ukraine war recruitment via Claude
+misuse) — flagged in the push notification for this run.
+
+Commit: `news: daily run 2026-12-16 (+12 items, 6 companies fresh, Linear unavailable)`.

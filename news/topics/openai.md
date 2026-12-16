@@ -4,10 +4,14 @@ aliases:
   - Open AI
 sources:
   - https://openai.com/news/rss.xml
-updated: 2026-12-12
+updated: 2026-12-16
 ---
 
 MOC page for **OpenAI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W51
+
+- **2026-12-15** — [Dynamic Weird Machine Programming](https://openai.com/index/dynamic-weird-machine-programming) — OpenAI shows GPT-6 Cyber adapting an exploit live to a target's memory contents, succeeding on an NGINX HTTP/2 CVE (CVE-2026-123007) where a hardcoded exploit always failed; F5 has fixed the bug.
 
 ## 2026-W50
 

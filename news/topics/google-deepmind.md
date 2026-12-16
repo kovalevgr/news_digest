@@ -5,10 +5,16 @@ aliases:
   - Gemini
 sources:
   - https://deepmind.google/blog/rss.xml
-updated: 2026-12-12
+updated: 2026-12-16
 ---
 
 MOC page for **Google DeepMind** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W51
+
+- **2026-12-15** — [Gemini Decision 2: A frontier decision model](https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/) — DeepMind announces Gemini Decision 2, successor to the November Gemini Decision 1 fast multimodal-decision model; full detail unreachable (redirects to blog.google, not allowlisted in this cloud env).
+- **2026-12-15** — [How Gemini 4 is helping scientists accelerate their research](https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/) — DeepMind post on real-world scientist use cases of Gemini 4; full detail unreachable (redirects to blog.google, not allowlisted in this cloud env).
+- **2026-12-15** — [Lyria 4: Evolving music generation into co-production](https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/) — DeepMind announces Lyria 4, next-gen music-generation model framed around collaborative co-production; full detail unreachable (redirects to blog.google, not allowlisted in this cloud env).
 
 ## 2026-W50
 

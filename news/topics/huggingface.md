@@ -5,10 +5,16 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W51
+
+- **2026-12-15** — [NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs](https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model) — NVIDIA + Stanford InfoLab release a tabular-LLM hybrid trained only on synthetic data, up to +22% AUROC over the tabular foundation model and 15x faster than a plain LLM at large context.
+- **2026-12-15** — [Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation](https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm) — Multiverse Computing's Ash-Droid (1.51B params, ~58% smaller than π0.5) controls a low-cost SO-101 arm from an 8GB Jetson Orin Nano Super; skills learned entirely in MuJoCo simulation, no real teleoperation.
+- **2026-12-15** — [Building Robust and Domain-Adapted Tabular Foundation Models](https://huggingface.co/blog/ibm-research/rad-tfm) — IBM Research's RAD-TFM improves tabular foundation models via adversarial synthetic-pretraining-distribution search; up to +10.8pp ROC-AUC on TabPFN V2 using <0.1% of its pretraining data.
 
 ## 2026-W50
 

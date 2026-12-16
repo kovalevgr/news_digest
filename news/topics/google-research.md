@@ -4,10 +4,14 @@ aliases:
   - Google AI
 sources:
   - https://research.google/blog/rss/
-updated: 2026-12-12
+updated: 2026-12-16
 ---
 
 MOC page for **Google Research** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W51
+
+- **2026-12-15** — [Google Research 2026: Asking bold questions, accelerating breakthroughs](https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/) — Google Research's 2026 year-in-review: Co-Scientist/ERA (Nature), Deep Review (80K+ documents analyzed), a complete fruit-fly brain map, quantum contextuality on 105 qubits, and flood/damage-assessment AI now covering 150+ countries.
 
 ## 2026-W50
 
