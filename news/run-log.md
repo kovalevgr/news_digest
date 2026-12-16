@@ -12147,3 +12147,88 @@ No push notification sent for this run: a quiet, uneventful day (0/~N items, no 
 with the Linear blockage being a standing, already-flagged condition.
 
 Commit: `news: daily run 2026-12-15 (+0 items, 0 companies fresh, Linear unavailable)`.
+
+## 2026-12-16 05:0x UTC — radar — ok (+15 items, 3 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-15T03:02:46 UTC` (last successful radar
+run: 2026-12-15). Two source errors, both expected/known: `github-ai` and `latent-space` tunnel-403'd
+(hosts not in this session's network allowlist — `blog.github.com`/`latent.space` also flagged by the
+agent proxy at command start, same standing gap); `reddit` returned HTTP 404 on its combined-subreddit
+query (not the usual 429 — feed URL may need a look, skipped per no-retry-loop rule, no second call
+made). 36 raw candidates surfaced across 10 sources with signal; 15 confirmed after dedup + triage.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 1 | 1 | - |
+| oss-ml-systems | 2 | 2 | - |
+| bigtech-eng | 2 | 2 | - |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 1 | 1 | - |
+| youtube | 7 | 4 | - |
+| community | 23 | 5 | github-ai tunnel-403, reddit HTTP 404 |
+| mistral-watch | 0 | 0 | - |
+
+**Dedup.** Three HN items cross-posted across `hn-show-ai50`/`hn-show-rag`/`hn-show-mcp`/`hn-show-agents`
+this run (`gradiated/grad`, `skillland-io/skill-validator`, `gnawbit/tabretake`) were dropped outright as
+duplicates of yesterday's (2026-12-14-dated) entries already in `radar/community.md` — the feed
+re-surfaced them rather than the owner needing a second look. `Dedalus Machines` also cross-posted
+across four `hn-show-*` queries but was new; counted once.
+
+**Triage detail (what was dropped and why).**
+- Off-topic noise from the HN `ai50`/`rag`/`mcp` keyword searches (no real AI/ML angle despite
+  matching the search terms): *Show HN: Pomar* (a systems programming language), *Show HN: SVG that
+  boots Linux*, *Show HN: IPv4 Explorer* — all dropped at pass 1.
+- `lobsters`: *modus: bare metal lisp for sovereign computing in the infinite zero-day future* — a
+  niche systems/Lisp project with no AI/agent content — dropped at pass 1.
+- `hf-trending-spaces`: an uncensored Qwen-image finetune Space — not real technical signal, dropped.
+- `github-trending`: `danieldaeschle/rusty-teams` — checked via `git clone --depth 1` (README): a
+  native Rust Microsoft Teams client. It does ship a local MCP server letting coding-agent CLIs read
+  chats and propose replies, but that's a minor bolt-on to a consumer productivity app, not agent-harness
+  content itself — dropped as a consumer-app launch per the triage rule.
+- `yt-ai-engineer`: *Do it All with Devin — Cognition* dropped as vendor product marketing for the
+  speakers' own product; *Warning: This Pull Request Contains Graphic Content* dropped on budget —
+  title too ambiguous to confirm real technical substance, and the slot went to higher-confidence items.
+- `yt-mlst`: a YouTube Shorts clip on a Sakana-AI-adjacent growing-network idea — dropped; shorts format
+  too thin to carry technical signal, and the underlying topic (pure architecture research) is
+  LOW-bucket regardless.
+- `hf-daily-papers`: *AV-DuplexBench* (an audio-visual dialogue benchmark paper, no code release noted)
+  and `hf-trending-models`: `facebook/universal-brain-base` (a brain-signal-decoding foundation model,
+  verified via its HF card — real research, but off the owner's tracked topics entirely, no
+  `interests.md` bucket fits) — both dropped for budget at the LOW end of today's candidate pool.
+
+**Verification (substance check, within the 5-candidate cap).** Read in full: the Modal agent-harness/
+censorship post (WebFetch — training pipeline, eval rubric, numbers, caveats all present), the vLLM
+Kimi K3.1 Pro MI355X post and the SGLang Qwen3.8-Flash-Next MI355X post (both WebFetch — kernel-level
+before/after numbers, upstreamed PRs, named profiling tools). Attempted and failed on transport: both
+Netflix posts (direct WebFetch 403, Jina retry hit Medium's CAPTCHA wall — medium.com-hosted blogs
+remain unreadable from this env) and two YouTube video pages (page returns only site-chrome, no
+description/transcript — standing YouTube gap). Netflix items and all `youtube` items this run are kept
+as title-only, out of highlight consideration, per the "transport error → keep item, skip highlight"
+rule. Two more hosts turned out unreachable outside the verification cap: `news.ycombinator.com` (so
+Dedalus Machines was corroborated only via WebSearch against the vendor's own docs, not the primary
+thread) and the bare `go.dev` / `sebastianraschka.com` domains (both kept title-only; note
+`magazine.sebastianraschka.com` — a different subdomain, used elsewhere in `practitioner-blogs.md` —
+*is* reachable, so this is a subdomain-specific allowlist gap worth the owner's attention, not a
+blanket raschka block).
+
+**Highlights (3, the day's cap).** ⭐ Modal's agent-harness/political-censorship study
+(`radar/inference-infra.md`) — direct "AI agents in practice" + reproducible methodology with a
+GitHub/HF release pointed to. ⭐ vLLM's Kimi K3.1 Pro on MI355X disaggregated-inference writeup and
+⭐ SGLang's Qwen3.8-Flash-Next on MI355X kernel-optimization writeup (both `radar/oss-ml-systems.md`) —
+a genuinely reproducible pair from the same AgentX/MI355X benchmark cluster, upstreamed PRs, published
+logs, actionable profiling methodology. All three cleared full-text verification and score HIGH on
+`interests.md`.
+
+**Linear: UNAVAILABLE again this run — day 116** (standing since 2026-08-24; `plugin:design:linear`
+also failed, `ERR_PROXY_TUNNEL`, same proxy 403 as every run). No review-queue cards created; today's
+15 items (3 ⭐) are fully covered in `radar/inference-infra.md`, `radar/oss-ml-systems.md`,
+`radar/bigtech-eng.md`, `radar/practitioner-blogs.md`, `radar/youtube.md` and `radar/community.md`, and
+should be backfilled to Linear once reconnected.
+
+No push notification sent for this run: a healthy, at-budget day (15/~15 items, 3 substantively
+verified highlights, no new blocking failure beyond the standing Linear/YouTube/Medium gaps) — nothing
+here needed the owner's immediate attention.
+
+Commit: `news: radar run 2026-12-16 (+15 items, 3 highlights, Linear unavailable)`.
