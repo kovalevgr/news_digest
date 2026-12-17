@@ -12374,3 +12374,72 @@ github-blog gaps, all of which are either already-known or logged-and-moved-on) 
 the owner's immediate attention.
 
 Commit: `news: radar run 2026-12-17 (+12 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-17 06:0x UTC — daily — ok (+6 items, 5 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0; no source errors). Window since `2026-12-16T04:01:23 UTC`
+(last successful daily run: 2026-12-16 06:0x UTC).
+
+Note: before this run started, today's earlier radar-run commit (`b08fd4d`, pushed from a prior
+session) was found sitting in a detached HEAD with no branch pointing at it — `origin/main` had not
+advanced past yesterday's daily run. Fast-forwarded local `main` onto it and pushed, so no radar work
+was lost; flagging here in case the radar routine's git state needs a look.
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | websearch | no Dec 16/17 post found in-window (GPT-6.3 Astra is 5 days old, pre-window) |
+| anthropic | fetch | 1 | fetch (WebFetch anthropic.com/news) | - |
+| google-deepmind | rss | 2 | - | - |
+| google-research | rss | 1 | - | - |
+| microsoft | rss | 0 | websearch | no Dec 16/17 post found |
+| nvidia | rss | 3 (1 kept, 2 dropped) | - | - |
+| xai | jina | 0 | jina | spacexsi.com/news (x.ai rebrand, standing since 2026-12-15) latest post still Sep 21 2026 (Grok 4.7), predates window |
+| mistral | rss | 0 | websearch | no Dec 16/17 item found |
+| huggingface | rss | 1 | - | - |
+| cursor | rss | 0 | websearch | no Dec 16/17 changelog entry found |
+| perplexity | jina | 0 | jina→websearch | Jina 403 AbuseAlleviationError (anonymous block, standing failure mode, no JINA_API_KEY); websearch found nothing in-window |
+
+Totals: 6 items, 5 companies fresh (anthropic, google-deepmind, google-research, nvidia, huggingface) —
+7 gap-scrapes attempted (openai/anthropic/microsoft/xai/mistral/cursor/perplexity had zero TIER-1
+fresh); only anthropic's came back with a real item.
+
+**6 items confirmed, 0 duplicates, 2 tutorial/roundup posts rejected.** All written to
+`topics/anthropic.md`, `topics/google-deepmind.md`, `topics/google-research.md`, `topics/nvidia.md`,
+`topics/huggingface.md` (all under the already-open `## 2026-W51` heading) plus 6 new
+`artifacts/2026-12-16-*.md` files.
+
+**NVIDIA triage (2 of 3 fresh rss candidates dropped).** Per the standing NVIDIA trap note ("keep only
+genuine announcements/major posts, not every tutorial"): *Streaming Market Data at Scale with NVIDIA
+Holoscan Finance* (a how-to for an existing SDK-5.0 example, no new capability) and *Build Your Next AI
+Project Using Open Models on NVIDIA Jetson* (a 4-project tutorial roundup using only pre-existing
+models) were both dropped as tutorial/roundup content. Kept: *Making Agentic Artifact Distribution More
+Secure with Verifiable, OCI-Packaged Skills* — a genuine new feature (signed OCI skill distribution +
+open draft Agent Package Specification), confirmed by reading the full post.
+
+**DeepMind transport note (same standing failure as 2026-12-16).** Both fresh DeepMind rss items today
+redirect (302) from `deepmind.google/blog/...` to `blog.google/...`, which is `getaddrinfo ENOTFOUND` in
+this cloud env's network allowlist. WebSearch corroboration attempts for both titles ("Gemini Live
+Duplex 1"/"Gemini Live 1" and "Gemini Titanium") found no exact match — likely too recent to be
+indexed, or confused with similarly-named Live/Cyber models from earlier in 2026. Both items are still
+written to `topics/google-deepmind.md` (confirmed real via the official RSS feed — title/URL/date are
+primary-sourced) with deliberately thin/flagged artifact cards rather than padded ones. `blog.google`
+allowlisting would resolve this cleanly going forward (now a 2-day-running issue).
+
+**Anthropic gap-scrape detail.** Zero TIER-1 candidates (anthropic has no rss source, fetch-tier only).
+WebFetch of `anthropic.com/news` found one new item since the Dec 15 items already in `topics/`:
+"Advancing the Model Hardware Standard with Arm" (Dec 16) — read in full, confirmed genuine (partner
+integrations named: Infineon, NXP, Universal Robots, AWS, Oracle; MHS remains in research preview).
+The listing also showed a bare Dec 17 date header with no title rendered yet (likely a page not fully
+populated at fetch time) — not written as an item; worth a fresh look on tomorrow's run.
+
+**xAI non-event, continued.** Same state as the last several runs: `x.ai/news` → `spacexsi.com/news`
+rebrand, still no dated post in-window — logged here only, not written as a topics item.
+
+**Linear: UNAVAILABLE again this run — day 119** (standing since 2026-08-24; reconnect with the
+existing sign-in was refused again, same proxy/connector failure as every run). No review-queue cards
+created; today's 6 items are fully covered in `topics/anthropic.md`, `topics/google-deepmind.md`,
+`topics/google-research.md`, `topics/nvidia.md` and `topics/huggingface.md`, and should be backfilled
+to Linear once reconnected. Nothing in today's items looks urgent enough on its own to need the owner's
+immediate attention beyond the standing Linear gap and the recovered-commit note above.
+
+Commit: `news: daily run 2026-12-17 (+6 items, 5 companies fresh, Linear unavailable)`.
