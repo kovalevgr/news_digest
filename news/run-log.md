@@ -12283,3 +12283,94 @@ Anthropic's GTG-23003 deceptive-recruitment disruption (Russia/Ukraine war recru
 misuse) — flagged in the push notification for this run.
 
 Commit: `news: daily run 2026-12-16 (+12 items, 6 companies fresh, Linear unavailable)`.
+
+## 2026-12-17 05:0x UTC — radar — ok (+12 items, 3 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-16T03:02:55 UTC` (last successful radar
+run: 2026-12-16). Three source errors: `github-ai` and `latent-space` tunnel-403'd (hosts not in this
+session's network allowlist — `blog.github.com`/`latent.space`, flagged by the agent proxy at command
+start too, same standing gap as every prior run); `reddit` HTTP 404 on its combined-subreddit query
+(same symptom as 2026-12-16, not the usual 429 — worth the owner checking the feed URL, skipped per
+no-retry-loop rule); all 7 `youtube` sources returned HTTP 503 this run (new/worsening — prior runs saw
+individual-feed 503s, not a sweep across every channel; logged, no fallback per "no gap-scrape ladder
+for radar" rule). 34 raw candidates surfaced across 11 sources with signal; 12 confirmed after dedup +
+triage.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 3 | 3 | - |
+| bigtech-eng | 2 | 1 | - |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 1 | 1 | - |
+| youtube | 0 | 0 | HTTP 503 on all 7 channel feeds |
+| community | 28 | 7 | github-ai tunnel-403, reddit HTTP 404 |
+| mistral-watch | 0 | 0 | - |
+
+**Dedup.** Two items were same-story duplicates of yesterday's run and dropped outright: `Dedalus
+Machines – Putting the E back in EC2` and `Go Contributions in the LLM Era` are both already in
+`radar/community.md` dated 2026-12-15 (written by the 2026-12-16 radar run) — the feed re-surfaced
+both verbatim. Within today's own batch, four HN items were cross-posted across multiple `hn-show-*`
+queries and counted once each: *Show HN: I'm 80 and built a wisdom playground with AI* (`ai50`+`rag`),
+*Show HN: A relief map you can pour water on* (`rag`+`mcp`), *Show HN: Arden* (`rag`+`agents`) — Arden
+was new and kept; the wisdom-playground and relief-map items were new too but dropped at pass 1 (below).
+
+**Triage detail (what was dropped and why).**
+- *Show HN: I'm 80 and built a wisdom playground with AI* (wisdomtable.ai) — a personal hobby project
+  with a compelling author story but no real engineering/technique content — dropped at pass 1.
+- *Show HN: A relief map you can pour water on* (tactile.earth) and *Show HN: Undertone* (ultrasonic
+  offline messaging) — neither has an AI/ML angle despite surfacing on the `rag`/`mcp` keyword
+  searches — dropped at pass 1.
+- *Show HN: I made a Gmail extension that finds out the person behind an email* — an OSINT browser
+  extension, not AI/ML engineering content — dropped at pass 1.
+- `lobsters`: *Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms* — pure cryptography/
+  number theory, no AI angle — dropped at pass 1.
+- `hf-trending-models`: `LoyalAI/loyal-6gb` and `OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` —
+  low-signal/censorship-removal finetunes with no described technical contribution — dropped. `baidu/
+  Unlimited-SVG` — no card description available, too thin to confirm real substance — dropped for
+  budget at the LOW end.
+- `hf-trending-spaces`: all three fresh entries (`cereeenn120/MiniMax-H3-Turbo-Lora-Unrestricted-
+  REF2VA`, `AST-1320/Qwen-2511-Plus-Flux.2-klein`, `Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora`) are
+  low-signal LoRA/image-model demo Spaces with no engineering write-up — dropped at pass 1 (the
+  Spaces-equivalent of "memes/appreciation posts").
+- `github-trending`: `shanraisshan/claude-code-best-practice` (a tips/links collection, no original
+  content) and `jamwithai/production-agentic-rag-course` (a RAG learning course — tutorial-grade,
+  same bar the workflow applies to Copilot-education GitHub repos) — both dropped.
+- `cloudflare-ai`: *A year in milliseconds: 2026 Radar Year in Review* — a general internet-traffic
+  retrospective (bots, World Cup traffic, Starlink), no AI-engineering angle despite the source —
+  dropped; its companion crawler-freshness post (below) was kept.
+
+**Verification (substance check, within/slightly over the 5-candidate cap — 6 read this run).** Read in
+full: Hamel Husain's AI-benchmarks post (WebFetch), the SGLang/LMSYS GLM-5.3-Flash-MXFP4-on-H200 post
+(WebFetch), the PyTorch CUDA-Graph-kernel-mapping post (WebFetch), and three GitHub READMEs via `git
+clone --depth 1` (`arden-hq/arden`, `vllm-project/vllm-ascend`, `Zaneris/passenger`) — the git-proxy
+transport worked cleanly for all three, no WebFetch attempted (github.com is blocked for WebFetch in
+this env). The HF paper NavRSI was also read in full via WebFetch (paper-page text, truncated at 100K
+characters — no code link found in the read portion) as a judgment call once it looked highlight-
+adjacent; the other two HF daily papers (Toy Challenge, VideoFoundry) and the unsloth DeepSeek GGUF
+stayed abstract/listing-only to keep the overrun small.
+
+**Highlights (3, the day's cap).** ⭐ Hamel Husain's "Lies, Damned Lies, and AI Benchmarks"
+(`radar/practitioner-blogs.md`) — direct, example-by-example hit on "Evals in practice," the single
+most interests.md-aligned piece of the day. ⭐ SGLang's GLM-5.3-Flash-MXFP4-on-H200 writeup
+(`radar/oss-ml-systems.md`) — reproducible quantization technique with code, PRs and a dense
+throughput/memory/quality numbers table. ⭐ Arden, an open-source Mac/iPhone personal-agent stack
+(`radar/community.md`) — direct "AI agents in practice" hit with a complete, inspectable architecture
+(agent loop, memory, Tasks, Automations, MCP) rather than a product pitch. The PyTorch CUDA-kernel-
+mapping post and the NavRSI paper were close seconds (both HIGH-adjacent, both reproducible or close
+to it) but the cap is 3.
+
+**Linear: UNAVAILABLE again this run — day 118** (standing since 2026-08-24; `plugin:design:linear`
+also failed, `ERR_PROXY_TUNNEL`, same proxy 403 as every run — reconnect attempted with the existing
+sign-in, refused). No review-queue cards created; today's 12 items (3 ⭐) are fully covered in
+`radar/oss-ml-systems.md`, `radar/bigtech-eng.md`, `radar/practitioner-blogs.md` and
+`radar/community.md`, and should be backfilled to Linear once reconnected.
+
+No push notification sent for this run: a healthy, under-budget day (12/~15 items, 3 substantively
+verified highlights, no new blocking failure beyond the standing Linear/YouTube-sweep/latent-space/
+github-blog gaps, all of which are either already-known or logged-and-moved-on) — nothing here needed
+the owner's immediate attention.
+
+Commit: `news: radar run 2026-12-17 (+12 items, 3 highlights, Linear unavailable)`.
