@@ -4,10 +4,14 @@ aliases:
   - Mistral
 sources:
   - https://mistral.ai/rss.xml
-updated: 2026-12-04
+updated: 2026-12-18
 ---
 
 MOC page for **Mistral AI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W51
+
+- **2026-12-17** — [Mistral 5. Nano and Flash](https://mistral.ai/news/mistral-5/) — Mistral previews Mistral 5 Nano (95B/7B active) and Flash (422B/24B active), open-weight models co-developed with NVIDIA/Nemotron Coalition; both rank top-5 among open-weight models on the Artificial Analysis Intelligence Index. Same model line first surfaced via HF trending in `radar/mistral-watch.md` (2026-12-18), now confirmed by the official announcement.
 
 ## 2026-W49
 

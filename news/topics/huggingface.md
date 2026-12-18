@@ -5,13 +5,16 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W51
 
+- **2026-12-18** — [Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters](https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts) — NVIDIA shows an Arabic-language transcription prompt cuts Arabic ASR WER with Nemotron 3.5 Transcribe from 56.55% to 45.27% on the SADA test set.
+- **2026-12-17** — [Adding segmentation and text-free pointing to vLLM for Molmo 3](https://huggingface.co/blog/allenai/molmo3-vllm) — Ai2 integrates Molmo 3's segmentation and text-free pointing into vLLM, detailing engineering workarounds for the model's non-standard output modes. Same release already captured in `radar/research-institutes.md` (2026-12-18) — different angle, kept in both per house convention.
+- **2026-12-17** — [Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2) — IBM improves the Granite Switch Decision adapter (Jev Decision Index 53.8→67.6 for 30B LoRA) and ships agent-helper functions (clarification, answerability, hallucination/citation checks) as an MCP server usable by any tool-calling model.
 - **2026-12-16** — [Hugging Face Memo Series](https://huggingface.co/blog/huggingface/hugging-face-memo-series-security) — Hugging Face launches a monthly AI-policy memo series; first memo argues open and closed high-capability models carry comparable security risk/benefit, written after the July 2026 Hugging Face–OpenAI security incident.
 - **2026-12-15** — [NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs](https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model) — NVIDIA + Stanford InfoLab release a tabular-LLM hybrid trained only on synthetic data, up to +22% AUROC over the tabular foundation model and 15x faster than a plain LLM at large context.
 - **2026-12-15** — [Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation](https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm) — Multiverse Computing's Ash-Droid (1.51B params, ~58% smaller than π0.5) controls a low-cost SO-101 arm from an 8GB Jetson Orin Nano Super; skills learned entirely in MuJoCo simulation, no real teleoperation.

@@ -12575,3 +12575,79 @@ cards created; today's 14 items (3 ⭐) are fully covered in `radar/oss-ml-syste
 and should be backfilled to Linear once reconnected.
 
 Commit: `news: radar run 2026-12-18 (+14 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-18 06:0x UTC — daily — ok (+7 items, 4 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0 process-wise; one source-level error on google-deepmind, see
+below). Window since `2026-12-17T04:01:27 UTC` (last successful daily run: 2026-12-17 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | websearch | no Dec 17/18 post found in-window (GPT-6.3 Astra is ~1 week old, pre-window) |
+| anthropic | fetch | 1 | fetch (WebFetch anthropic.com/news) | - |
+| google-deepmind | rss | 0 | websearch | TRAP/not-a-feed on `deepmind.google/blog/rss.xml` this run (new — feed worked normally through 2026-12-17); websearch found no confirmable Dec 17/18 post with exact date |
+| google-research | rss | 0 | - | no Dec 17/18 item in-window |
+| microsoft | rss | 0 | websearch | no Dec 17/18 post found |
+| nvidia | rss | 5 (2 kept, 3 dropped) | - | - |
+| xai | jina | 0 | jina (401, see note)→websearch | Jina call returned `401 AuthenticationFailedError` (JINA_API_KEY is now *set* but invalid — new state, was previously absent/unset); websearch found no Dec 2026 x.ai/news post in-window (latest confirmable still Grok 4.7, pre-window) |
+| mistral | rss | 1 | - | - |
+| huggingface | rss | 3 | - | - |
+| cursor | rss | 0 | websearch | no confirmable Dec 2026 changelog entry with an exact date |
+| perplexity | jina | 0 | jina (401, see note)→websearch | same JINA_API_KEY-invalid error as xAI; websearch found no Dec 2026 perplexity.ai/hub/blog post (latest confirmable still Nov 25) |
+
+Totals: 7 items, 4 companies fresh (anthropic, mistral, nvidia, huggingface) — 6 gap-scrapes
+attempted (openai/google-deepmind/microsoft/xai/cursor/perplexity had zero TIER-1 fresh); only
+anthropic's zero-TIER-1 case (no rss source by design) came back with a real item.
+
+**7 items confirmed, 0 duplicates, 3 tutorial posts rejected.** Written to `topics/anthropic.md`,
+`topics/mistral.md`, `topics/nvidia.md`, `topics/huggingface.md` (all under the already-open
+`## 2026-W51` heading) plus 7 new `artifacts/2026-12-1{7,8}-*.md` files.
+
+**NVIDIA triage (3 of 5 fresh rss candidates dropped).** Read all 5 posts in full. Kept: *Flexible
+Floating Point Precision and Analysis in CCCL* (new header-only float-float/double-double types +
+precision-analysis tools, genuine new capability with tutorial elements) and *Ground Agents in
+Business Context with NVIDIA Auto-Ontology* (new four-toolkit product, not previously covered).
+Dropped as pure tutorials reusing already-released tools with no new capability: *Fine-Tune NVIDIA
+Nemotron 3.5 Decision with PyTorch* (links to a separate, already-covered launch post), *Controlling
+and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay* (combines existing
+OpenShell/Temporal/NeMo Relay/Isaac Sim, neither tool framed as new), *Cut Diffusion Model Latency on
+RTX GPUs with Torch-TensorRT-RTX* (uses TensorRT-RTX 1.7/1.8, already released).
+
+**Mistral/HF cross-reference.** `mistral.ai/news/mistral-5` ("Mistral 5. Nano and Flash") is the
+official confirmation of the model line radar caught yesterday only via HF trending
+(`mistralai/NemoChonk-Nano-95B-A7B-Preview` in `radar/mistral-watch.md`, 2026-12-18) — added to
+`topics/mistral.md` with a cross-reference, per house convention (same as the SPECTER3 precedent).
+Similarly, `huggingface.co/blog/allenai/molmo3-vllm` (kept in `topics/huggingface.md`, HF is tracked
+as a full blog-feed source per standing precedent — NVIDIA/IBM/Ai2 third-party posts on HF's blog are
+in-scope, not just HF's own announcements) is the same story as today's radar highlight in
+`radar/research-institutes.md` — kept in both, different angle/URL.
+
+**Anthropic gap-scrape detail.** Zero TIER-1 (anthropic has no rss source, fetch-tier only).
+WebFetch of `anthropic.com/news` found one new item since the Dec 16 item already in `topics/`:
+"Introducing Claude Conjectures" (Dec 17) — read the full page at its real URL
+(`anthropic.com/conjectures`; the news-listing link resolves there, not to a `/news/...` slug) and
+confirmed genuine: open catalog of AI-generated candidate biology discoveries + up to $100M grant
+program + new mgdb connector/VIA-align tool.
+
+**DeepMind transport note (NEW failure mode, not the standing redirect issue).** `fetch_feeds.py`
+reported `deepmind.google/blog/rss.xml` itself as `TRAP/not-a-feed` this run — the feed URL returned
+non-feed content, not the previously-logged per-article `blog.google` redirect issue. No fetch/jina
+fallback tier is configured for google-deepmind in `sources.json`, so the ladder went straight to
+WebSearch; nothing found with a confirmable Dec 17/18 date. Worth a direct check of the feed URL on
+a future run — if this persists, `sources.json` may need a fetch-tier fallback added for DeepMind.
+
+**JINA_API_KEY state change.** The env var is now present (previously absent/unset per all prior
+run-log entries) but authentication fails with `401 AuthenticationFailedError` / "Invalid API key" on
+both xAI and Perplexity calls — a different failure mode than the documented anonymous-403 case.
+Both fell through to WebSearch as the next rung of the ladder; neither found an in-window item. Worth
+flagging to the owner: the key appears to be set but is not a valid Jina key.
+
+**Linear: UNAVAILABLE again this run — day 120** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again — explicit result this time: "Claude Code connected to
+MCP server Linear again with its existing sign-in and was refused. The user needs to sign in.").
+No review-queue cards created; today's 7 items are fully covered in `topics/anthropic.md`,
+`topics/mistral.md`, `topics/nvidia.md` and `topics/huggingface.md`, and should be backfilled to
+Linear once reconnected. The Claude Conjectures grant program (up to $100M) and the confirmed Mistral
+5 Nano/Flash release are the two items here an owner skimming later would most want flagged.
+
+Commit: `news: daily run 2026-12-18 (+7 items, 4 companies fresh, Linear unavailable)`.

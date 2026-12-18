@@ -4,13 +4,15 @@ aliases:
   - Nvidia
 sources:
   - https://developer.nvidia.com/blog/feed
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 MOC page for **NVIDIA** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W51
 
+- **2026-12-17** — [Ground Agents in Business Context with NVIDIA Auto-Ontology](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/) — NVIDIA introduces Auto-Ontology, four open toolkits that draft business ontologies from DB metadata, serve them to agents, evaluate whether they improve answers, and share definitions across platforms.
+- **2026-12-17** — [Flexible Floating Point Precision and Analysis in CCCL](https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/) — NVIDIA adds header-only float-float/double-double arithmetic types, integer-based FP64 emulation, and precision-analysis tools to CCCL, letting developers trade precision/performance beyond native float/double. (3 other fresh NVIDIA posts today were pure tutorials reusing existing tools with no new capability — dropped per the "genuine announcements only" rule.)
 - **2026-12-16** — [Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills](https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/) — NVIDIA publishes signed, evaluated agent skills/plugins on GitHub and signed OCI packages on NGC Catalog, plus an open-sourced draft Agent Package Specification; walkthrough installs a verified cuOpt skill. (2 other fresh NVIDIA posts today were pure tutorials/roundups with no new capability — dropped per the "genuine announcements only" rule.)
 - **2026-12-15** — [NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/) — NVIDIA releases Nemotron 3.5 Decision, an open 8B model for fast agent judgment calls; lowest median latency (~18ms/decision) of any 5-10B model on the HF Decision Index.
 - **2026-12-15** — [What's New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry](https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/) — NVIDIA roundup: DirectX Linear Algebra exits preview in Shader Model 6.10, WaveWorks 2.2 goes open source (MIT), RTX Mega Geometry gives *Gears of War: E-Day* full-resolution Nanite meshes in ray tracing.

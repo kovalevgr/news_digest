@@ -4,13 +4,14 @@ aliases:
   - Claude
 sources:
   - https://www.anthropic.com/news
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 MOC page for **Anthropic** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W51
 
+- **2026-12-17** — [Introducing Claude Conjectures](https://www.anthropic.com/conjectures) — Anthropic publishes Claude Conjectures, an open catalog of candidate biology discoveries (tens of thousands generated, several hundred shared) that Claude agents produced from public genomics/protein data, plus a grant program (up to $100M) for scientists to test them.
 - **2026-12-16** — [Advancing the Model Hardware Standard with Arm](https://www.anthropic.com/news/model-hardware-standard-arm) — Anthropic, HHMI Janelia, and Arm extend the Model Hardware Standard (letting AI agents safely operate physical devices) to a wider range of equipment and networked fleets; partners Infineon, NXP, Universal Robots, AWS, and Oracle are integrating it. Found via gap-scrape (WebFetch — zero fresh TIER-1 candidates for Anthropic).
 - **2026-12-15** — [Disrupting the use of Claude in a deceptive recruitment operation for Russia's war in Ukraine](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia) — Anthropic disrupts GTG-23003: a Moscow front company (Skala Technologies) used Claude as back-office tooling to deceptively recruit vulnerable job seekers from Zimbabwe/DRC/Ecuador into Russia's armed forces; ~190 entered the pipeline, 15+ recorded arriving in Russia.
 - **2026-12-15** — [Policy principles for embedding independent evaluators in frontier AI companies](https://www.anthropic.com/news/policy-principles-embedded-evaluators) — Anthropic proposes 7 principles for laws requiring on-site independent evaluators (IVOs) at frontier AI developers above compute/revenue thresholds, focused on loss-of-control and automated-AI-research risks; says it already embeds a METR team.
