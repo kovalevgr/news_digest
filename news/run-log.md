@@ -12475,3 +12475,103 @@ No push notification sent: the Linear blockage is a standing, repeatedly-flagged
 in the weekly digest), and this run surfaced nothing else new.
 
 Commit: `news: deep dive 2026-12-17 (0 cards, blocked — Linear unavailable)`.
+
+## 2026-12-18 05:0x UTC — radar — ok (+14 items, 3 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-17T03:03:10 UTC` (last successful radar
+run: 2026-12-17). Three source errors: `github-ai` and `latent-space` tunnel-403'd (hosts not in this
+session's network allowlist — `blog.github.com`/`www.latent.space` flagged by the agent proxy at
+command start too, same standing gap as 2026-12-16); `reddit` HTTP 429 (standing failure mode, skipped
+per no-retry-loop rule). Branch note: session started with a stale local `main` ref again (same
+recurring stale-container-snapshot pattern as every run since 2026-11-19) — `git fetch` showed
+`origin/main` already at yesterday's deep-dive commit; fast-forwarded local `main` onto it before
+starting, no divergence, no work lost. 41 raw candidates surfaced across 15 sources with signal; 14
+confirmed after dedup + triage.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 2 | 2 | - |
+| bigtech-eng | 0 | 0 | github-ai tunnel-403 |
+| research-institutes | 1 | 1 | - |
+| technical-newsletters | 1 | 0 | - |
+| practitioner-blogs | 1 | 0 | latent-space tunnel-403 |
+| youtube | 7 | 4 | - |
+| community | 29 | 5 | reddit HTTP 429 |
+| mistral-watch | 0 | 2 | - |
+
+**Dedup (caught before writing).** `hamel.dev`'s "Lies, Damned Lies, and AI Benchmarks" re-surfaced in
+today's `practitioner-blogs` fetch — already a ⭐ highlight in `radar/practitioner-blogs.md` dated
+2026-12-17; dropped outright. `yt-gpu-mode`'s "Together Compiler — Simran Arora" (same video ID,
+`t6vpcfz7THc`) re-surfaced from the channel RSS — already in `radar/youtube.md` dated 2026-12-07;
+dropped. `Show HN: Arden, open-source local-first personal agent for Mac` (cross-posted
+`hn-show-rag`/`hn-show-agents`) is the same repo already confirmed yesterday (`radar/community.md`,
+2026-12-17 ⭐); dropped. All three checked by grepping existing radar files for the URL/title before
+writing — the "never re-add a duplicate" rule holds even when the underlying feed re-surfaces old
+items with fresh-looking ETags.
+
+**Triage detail (what was dropped and why).**
+- `semianalysis`: *Ingot We Trust: Musk's Moves Towards U.S. Solar Supremacy* — explicitly the
+  finance/markets-post pattern the triage rule names for this source (solar-fab supply chain, not AI
+  engineering) — dropped at pass 1.
+- Off-topic/consumer HN noise across the `ai50`/`rag`/`mcp`/`agents` keyword searches (matched the
+  search terms but no real AI/ML engineering content): *Show HN: I'm 80 and built a wisdom playground
+  with AI* (consumer app), *Show HN: 99% compatible cleanroom Apple IIe ROM* (retro computing, no AI
+  angle), *Show HN: Kitten Red* (general-purpose compression library, no AI tie confirmed), *Show HN:
+  Whiteboard — code review for the 10k-line PR* (dev tool, no AI/RAG content in the post text), *Show
+  HN: A relief map you can pour water on* (physical model, no AI), *Show HN: Gmail extension that finds
+  out who sent an email* (browser extension, no technical AI content) — all dropped at pass 1.
+- `hn-show-inference`: *Show HN: We built an ML engineer agent that topped OpenAI's MLE-bench* (Impulse
+  AI, 27 pts/3 comments) — a founder's self-reported benchmark claim; `impulselabs.ai` is outside this
+  session's network allowlist (WebFetch `ENOTFOUND`) so the claim couldn't be independently checked.
+  Dropped rather than carried forward as an unverifiable marketing claim — "when in doubt, drop."
+- `lobsters`: *What are the Countermeasures?* (massicotte.org, tag `ai`, score 0) — `www.massicotte.org`
+  is outside this session's network allowlist (WebFetch `ENOTFOUND`), so nothing beyond the ambiguous
+  title was confirmable. Dropped for budget rather than kept as a bare, unconfirmable title.
+- `hf-trending-models`: `banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` — a random-looking
+  account name alongside a base-model name (Qwen4-35B-A3B) that trends heavily in low-effort
+  community quant/uncensored dumps (several sibling dumps of the same base model sit in the trending
+  snapshot); the "Fable-5" branding in the title doesn't correspond to any model actually released as
+  open weights. Flagged here as a probable misleading/spam listing rather than invented into an item.
+  `hf-trending-spaces`: `Poij3012/Myspace` and `CodeGiant01/Krea2T-Revamped` — random-pattern account
+  names, zero confirmable content — dropped as noise.
+- `yt-latent-space`: *A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics* — computational-
+  biology infra, outside every named `interests.md` bucket — dropped for budget.
+- `yt-sentdex`: *What a month in AI!* — a monthly news-roundup video, not a specific technique/release —
+  dropped (roundup content, same spirit as the smol.ai "not much happened" skip rule).
+- `hf-trending-spaces`: `Amazon-FAR/Ora` — WebFetched the Space page directly: no description, model
+  details or README text beyond the org name and GPU type. Dropped for budget as the least
+  differentiated unverifiable entry (unlike `KSYJA/Minimax-H3-4STEP-DMAD` below, which did yield
+  confirmable content).
+
+**Verification (substance check, within the 5-candidate cap, extended to a couple of inclusion-only
+checks).** Read in full via WebFetch: `mistralai/NemoChonk-Nano-95B-A7B-Preview` and
+`-Flash-422B-A24B-Preview` model cards (architecture, benchmarks, license all confirmed), the vLLM
+Ascend EPLB post (full kernel-level before/after numbers), the Ai2 Molmo3-vLLM post (full engineering
+narrative), `HuggingFaceTB/smol-training-playbook` and `KSYJA/Minimax-H3-4STEP-DMAD` (Space pages — the
+former returned no loadable description text despite the fetch succeeding; the latter did, and is kept
+on that basis), the `Implicit Neural Tokenizers` paper (first 100K of 184K chars — github repo
+confirmed via the HF paper's own metadata, not the prose). Attempted and failed on transport:
+`impulselabs.ai` and `www.massicotte.org` (both `ENOTFOUND`, outside this session's allowlist — no
+curl retry attempted since the failure is DNS-level, not a target-side 403).
+
+**Highlights (3, the day's cap).** ⭐ **`mistralai/NemoChonk-Nano-95B-A7B-Preview`**
+(`radar/mistral-watch.md`) — today's single biggest story: a new Mistral model line ("Mistral 5
+Nano/Flash Preview") co-developed with NVIDIA under a named "Nemotron Coalition" partnership, caught
+only via the general `hf-trending-models` source (all three dedicated mistral-watch sources returned
+zero fresh again) and not yet reflected in `topics/mistral.md` (company-core has found nothing
+Mistral-related in several days per `run-log.md`) — direct hit on the "Mistral: everything" special
+watch. ⭐ vLLM Ascend's Async EPLB writeup (`radar/oss-ml-systems.md`) — real before/after cluster
+benchmarks (+7.5% throughput, −17.0% ITL P99) on non-NVIDIA (Ascend) hardware, reproducible
+architecture detail. ⭐ Ai2's Molmo3-vLLM integration post (`radar/research-institutes.md`) — a
+concrete "infrastructure lock-in" narrative with named technical workarounds and a ready-made
+`tech_explainer` angle. All three cleared full-text verification and score HIGH on `interests.md`.
+
+**Linear: UNAVAILABLE again this run** (standing since 2026-08-24, ~116 calendar days; reconnect
+attempt via calling the server by name was refused again, same state as every run). No review-queue
+cards created; today's 14 items (3 ⭐) are fully covered in `radar/oss-ml-systems.md`,
+`radar/research-institutes.md`, `radar/mistral-watch.md`, `radar/youtube.md` and `radar/community.md`,
+and should be backfilled to Linear once reconnected.
+
+Commit: `news: radar run 2026-12-18 (+14 items, 3 highlights, Linear unavailable)`.
