@@ -12651,3 +12651,87 @@ Linear once reconnected. The Claude Conjectures grant program (up to $100M) and 
 5 Nano/Flash release are the two items here an owner skimming later would most want flagged.
 
 Commit: `news: daily run 2026-12-18 (+7 items, 4 companies fresh, Linear unavailable)`.
+
+## 2026-12-19 05:0x UTC — radar — ok (+15 items, 3 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-18T03:03:05 UTC` (last successful radar
+run: 2026-12-18). Local `main` matched `origin/main` exactly at session start (`0df02d9`) — no stale-ref
+fast-forward needed this run. Three source errors: `github-ai` and `latent-space` tunnel-403'd (hosts
+not in this session's network allowlist, same standing gap as recent runs — `blog.github.com`/
+`latent.space` flagged by the agent proxy at command start too); `reddit` HTTP 404 (new error code for
+this standing failure mode — previously seen as 429 — skipped per no-retry-loop rule, same as 429
+would be). 32 raw candidates surfaced across 7 sources with signal; 15 confirmed after dedup + triage.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 2 | 2 | - |
+| bigtech-eng | 0 | 0 | github-ai tunnel-403 |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 0 | 0 | latent-space tunnel-403 |
+| youtube | 1 | 1 | - |
+| community | 29 | 11 | reddit HTTP 404 |
+| mistral-watch | 0 | 1 | - |
+
+**Dedup (caught before writing).** `hn-show-rag`/`hn-show-mcp`/`hn-show-agents`/`hn-show-inference`
+re-surfaced four stories already seen across multiple Show HN queries this run (same URL, several
+query tags) — each counted once, not per-query. No cross-run duplicate against existing radar files
+found this time (checked `chonk.cpp`/`gemini-skills`/`ESPA`/`ARC-AGI-3D`/the two PyTorch posts/
+`impulselabs.ai` by URL/title against `radar/mistral-watch.md`, `radar/community.md`,
+`radar/oss-ml-systems.md`, and (for the Anthropic-safeguards lobsters pickup, dropped — see below)
+`topics/anthropic.md`).
+
+**Triage detail — dropped (pass 1, not a technical builder's content or off-topic for this radar).**
+`Show HN: Whiteboard (YC W26) – code review for the 10k-line PR` — startup product-marketing pitch
+("Hello, we're the co-founders..."), general code-review tool rather than an AI/ML technique; `Show HN:
+99% compatible MIT-licensed cleanroom implementation of Apple IIe ROM` — not AI; `Show HN: Interactive
+map of who's funding whom in AI boom` — finance/markets, explicit drop criterion; `Show HN: WiseTom, a
+personal tutor` — consumer-app launch, explicit drop criterion; `Show HN: Kitten Red` (compression) —
+not AI; `google-gemini/gemini-skills`'s GitHub-trending co-listees `gofiber/fiber` (Go web framework),
+`commaai/openpilot` (no new event, perennial trending repo, robotics explicit LOW anyway) and
+`aquasecurity/trivy` (security scanner) — all not AI. `Expanding our safeguards on AI research`
+(anthropic.com via lobsters pickup) — an official Anthropic announcement, not yet in `topics/
+anthropic.md`; left for today's 06:00 UTC company-core run to pick up on its own merits rather than
+cross-filed here (the lobsters repost adds no radar-specific angle).
+
+**Triage detail — kept but unverified (transport blocked, kept on title/tag per standing convention).**
+`impulselabs.ai` (ML-engineer-agent-vs-MLE-bench Show HN) — `ENOTFOUND`, same as yesterday's run, no
+curl retry (DNS-level). `blog.cappnc.org` (AlphaFold retrospective) and `avartha.ai` (duplex-architecture
+post), both lobsters picks — both `ENOTFOUND`, outside this session's allowlist; stopped after the
+first failure on each per "if another host has failed the same way, stop trying more" guidance, no
+curl retry attempted. `webgpu-kernels/diffusers.js` (HF trending Space) — WebFetch succeeded but the
+page itself carries no README/description text, same as several prior trending-Space entries.
+
+**Verified substance (highlight candidates + budget-worthy regulars, 5 fetched this run).**
+`V3sr/chonk.cpp` (GitHub `git clone --depth 1`) — a `llama.cpp`-derived engine serving yesterday's
+`NemoChonk-Nano-95B-A7B` (Mistral 5 Nano) at 108–266 tok/s across consumer-GPU tiers, real per-tier
+benchmark table in the README. `google-gemini/gemini-skills` (GitHub `git clone --depth 1`) — Google's
+official Gemini-API Agent Skills library with a stated 87%/96% correct-code eval lift. `ESPA` paper
+(WebFetch, HF) — trillion-parameter local personal-assistant stack (LUMI/LSC/FusedSearch) with dense,
+specific latency numbers. `ARC-AGI-3D` paper (WebFetch, HF) — 48-task physics-based agent benchmark,
+best agent 45.8% vs. human 88.1%. Both PyTorch blog posts (WebFetch) — CUDA-graph diffusion-trajectory
+capture (-21% median latency) and Xet-optimized container images (-36 to -62% upload/storage) — both
+checked out as genuine, numbers-dense engineering writeups, not marketing.
+
+**Highlights (3, the day's cap).** ⭐ **`V3sr/chonk.cpp`** (`radar/mistral-watch.md`) — today's top
+pick: "Mistral: everything" special watch + "Local/self-hosted models: runs on my hardware" in one
+item, a community engine making the two-day-old Mistral 5 Nano actually usable on a 24GB RTX 3090 at
+108 tok/s, with a full per-GPU-tier benchmark table. ⭐ `ESPA` (`radar/community.md`) — trillion-
+parameter local inference with real device-level latency numbers (2.07 tok/s for a 1.6T model on a
+24GB-GPU laptop), direct hit on "Local/self-hosted models." ⭐ `google-gemini/gemini-skills`
+(`radar/community.md`) — official vendor agent-skills release with a concrete eval lift, direct hit on
+"MCP and the agent-tool ecosystem." `ARC-AGI-3D` and both PyTorch posts were strong runners-up (real
+numbers, no highlight slot left) — kept as regular confirmed items.
+
+**Linear: UNAVAILABLE again this run — day 121** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again — same explicit result as every recent run: "Claude Code
+connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign
+in."). No review-queue cards created; today's 15 items (3 ⭐) are fully covered in
+`radar/mistral-watch.md`, `radar/oss-ml-systems.md`, `radar/youtube.md` and `radar/community.md`, and
+should be backfilled to Linear once reconnected. The `chonk.cpp`/Mistral-5-Nano-on-a-3090 story and the
+ESPA trillion-parameter-on-consumer-devices paper are the two items here an owner skimming later would
+most want flagged.
+
+Commit: `news: radar run 2026-12-19 (+15 items, 3 highlights, Linear unavailable)`.

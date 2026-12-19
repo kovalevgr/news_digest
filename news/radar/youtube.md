@@ -1,6 +1,6 @@
 ---
 category: youtube
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Radar: youtube
@@ -192,3 +192,4 @@ All 7 `yt-*` feeds recovered today after HTTP 404 on every channel for the 3rd r
 - **2026-12-16** — [Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar](https://www.youtube.com/watch?v=d9EXwn1Eshs) (AI Engineer) — YouTube blocked WebFetch with the standing bot-check wall — title/speaker only, no transcript fetched. HIGH fit on title — direct hit on "AI agents in practice: coding agents" from a named Sonar practitioner, applied to CI code verification — out of highlight consideration for the unverified content.
 - **2026-12-16** — [Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS](https://www.youtube.com/watch?v=5jxA7FRxFso) (AI Engineer) — YouTube blocked WebFetch with the standing bot-check wall — title/speaker only, no transcript fetched. HIGH fit on title — a hands-on build talk on Kiro Crew (AWS), the same agent framework already covered via "Ship More as a Team of One with Kiro Crew" on 2026-12-11 above — out of highlight consideration for the unverified content.
 - **2026-12-17** — [The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain](https://www.youtube.com/watch?v=SX1e13JPYvA) (Latent Space) — YouTube blocked WebFetch with the standing bot-check wall — title/speaker only, no transcript fetched. HIGH fit on title/speaker — direct hit on "AI agents in practice," from LangChain's CEO and a named colleague, framed as a state-of-the-field talk rather than a single feature — out of highlight consideration for the unverified content (title-level fit is strong, but this run's 3 highlight slots went to more concretely verified items).
+- **2026-12-18** — [Would You Send an AI Agent to a Meeting in Your Place? — Atlassian CEO Mike Cannon-Brookes](https://www.youtube.com/watch?v=5AC_gIAjrtg) (Latent Space) — YouTube blocked WebFetch with the standing bot-check wall — title/speaker only, no transcript fetched. MEDIUM fit — an exec-level framing of agent delegation/adoption rather than a hands-on build, but from a named practitioner source on "AI agents in practice" — out of highlight consideration for the unverified content.
