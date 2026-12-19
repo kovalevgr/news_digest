@@ -4,13 +4,16 @@ aliases:
   - Open AI
 sources:
   - https://openai.com/news/rss.xml
-updated: 2026-12-16
+updated: 2026-12-19
 ---
 
 MOC page for **OpenAI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W51
 
+- **2026-12-18** — [Staying in the loop: Measuring human oversight of agent-mediated AI research](https://openai.com/index/human-oversight-of-ai-research) — OpenAI measures how often researchers correctly identify Codex's own research-design decisions; agent-driven decisions grew 16x April-November 2026 (vs. 8x traffic growth), and researchers answered only 45% of comprehension questions correctly.
+- **2026-12-18** — [How we built Intelligent UI in ChatGPT](https://openai.com/index/how-we-built-intelligent-ui) — OpenAI details the server-side compiler, sandboxed client runtime, and platform-native renderers behind Intelligent UI, a new ChatGPT response format that renders a purpose-built interface instead of plain text.
+- **2026-12-18** — [Introducing GPT-Live-1.2 with full-duplex video](https://openai.com/index/introducing-gpt-live-1-2) — OpenAI launches GPT-Live-1.2, a full-duplex voice-and-video model that sees shared camera/screen input while listening and responding live; becomes the default voice model for paid ChatGPT tiers and is available in the API.
 - **2026-12-15** — [Dynamic Weird Machine Programming](https://openai.com/index/dynamic-weird-machine-programming) — OpenAI shows GPT-6 Cyber adapting an exploit live to a target's memory contents, succeeding on an NGINX HTTP/2 CVE (CVE-2026-123007) where a hardcoded exploit always failed; F5 has fixed the bug.
 
 ## 2026-W50

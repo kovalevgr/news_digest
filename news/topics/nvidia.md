@@ -4,13 +4,14 @@ aliases:
   - Nvidia
 sources:
   - https://developer.nvidia.com/blog/feed
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 MOC page for **NVIDIA** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W51
 
+- **2026-12-18** — [Run Any Inference Engine in Its Own Container with a More Modular Dynamo](https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/) — NVIDIA ships Dynamo 1.8.0's sidecar deployment: the inference engine runs unmodified in its own container, registered via a Rust sidecar over gRPC; delivered 20% more tokens than the in-process backend at high concurrency on GB200 NVL72.
 - **2026-12-17** — [Ground Agents in Business Context with NVIDIA Auto-Ontology](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/) — NVIDIA introduces Auto-Ontology, four open toolkits that draft business ontologies from DB metadata, serve them to agents, evaluate whether they improve answers, and share definitions across platforms.
 - **2026-12-17** — [Flexible Floating Point Precision and Analysis in CCCL](https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/) — NVIDIA adds header-only float-float/double-double arithmetic types, integer-based FP64 emulation, and precision-analysis tools to CCCL, letting developers trade precision/performance beyond native float/double. (3 other fresh NVIDIA posts today were pure tutorials reusing existing tools with no new capability — dropped per the "genuine announcements only" rule.)
 - **2026-12-16** — [Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills](https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/) — NVIDIA publishes signed, evaluated agent skills/plugins on GitHub and signed OCI packages on NGC Catalog, plus an open-sourced draft Agent Package Specification; walkthrough installs a verified cuOpt skill. (2 other fresh NVIDIA posts today were pure tutorials/roundups with no new capability — dropped per the "genuine announcements only" rule.)

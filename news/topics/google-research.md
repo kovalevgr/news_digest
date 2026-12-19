@@ -4,13 +4,16 @@ aliases:
   - Google AI
 sources:
   - https://research.google/blog/rss/
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 MOC page for **Google Research** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W51
 
+- **2026-12-18** — [Why Europe's search data sharing mandate puts users' privacy at risk](https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/) — Google Research argues the EU's DMA-mandated search-data-sharing scheme uses ad-hoc anonymization heuristics instead of k-anonymity/differential privacy; finds 4 compounding re-identification attack surfaces, with ~91.8% of events (700B+/year) shared with verbatim query text.
+- **2026-12-18** — [Mathematical proof discovery with Gemini](https://research.google/blog/mathematical-proof-discovery-with-gemini/) — Google Research's Cogentic multi-agent system (built on Gemini 4) reports new results across number theory, game theory, combinatorics and complexity, including the first new exact Cohen-Lenstra case since 1971.
+- **2026-12-18** — [Beyond the bottleneck: Rapid AI prototyping with Model Specializer](https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/) — Google Research launches Model Specializer, an experimental agent system helping domain experts adapt LLMs to their own data; cut failure rate from 14.7% to 5.3% across 150 stress-test rollouts in simulated evals.
 - **2026-12-16** — [Building planetary resilience against disease outbreaks](https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/) — Google Research launches Outbreak Resilience, applying Google Earth AI (PDFM, Geospatial Reasoning, Planetary Prediction Engine) to help partners anticipate disease outbreaks; tested on Ebola (DRC, Bundibugyo) and dengue (Brazil) forecasting.
 - **2026-12-15** — [Google Research 2026: Asking bold questions, accelerating breakthroughs](https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/) — Google Research's 2026 year-in-review: Co-Scientist/ERA (Nature), Deep Review (80K+ documents analyzed), a complete fruit-fly brain map, quantum contextuality on 105 qubits, and flood/damage-assessment AI now covering 150+ countries.
 

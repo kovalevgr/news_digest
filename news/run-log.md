@@ -12735,3 +12735,93 @@ ESPA trillion-parameter-on-consumer-devices paper are the two items here an owne
 most want flagged.
 
 Commit: `news: radar run 2026-12-19 (+15 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-19 06:0x UTC — daily — ok (+8 items, 4 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0, no source_errors). Window since `2026-12-18T04:01:22 UTC`
+(last successful daily run: 2026-12-18 06:0x UTC). `JINA_API_KEY` is absent again this run (was
+present-but-invalid, HTTP 401, in the 2026-12-18 run — now unset entirely, a third distinct state
+in three days; worth flagging to the owner).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 3 | - | - |
+| anthropic | fetch | 1 | fetch (WebFetch anthropic.com/news) | - |
+| google-deepmind | rss | 0 | websearch | no post confirmable after Dec 16 in-window; WebSearch/WebFetch of an alternate deepmind.google listing page surfaced undated "December 2026" titles (`CellGemma`, `Antigravity citation verification`, `Gemini Helium`) but month-only precision and some hosted on blog.google (not allowlisted, ENOTFOUND) — not confirmable enough to add, see note below |
+| google-research | rss | 3 | - | - |
+| microsoft | rss | 0 | websearch | no confirmable Dec 2026 post after Dec 11 found |
+| nvidia | rss | 1 (1 kept, 0 dropped) | - | - |
+| xai | jina | 0 | jina (200, stale/incomplete content, see note)→websearch | Jina call itself succeeded (200) but returned a page whose "Latest updates"/archive sections don't include anything past Oct 22 2026 and omit all the Nov 2026 Grok Bot posts already in `topics/xai.md` — treated as unreliable, not as a real zero; websearch found only an unconfirmed third-party report of a "Grok 1.6T" EU filing (Dec 11), not an official announcement — not added |
+| mistral | rss | 0 | websearch | 304 not modified on rss; no confirmable Dec 2026 item after Dec 17 found |
+| huggingface | rss | 0 | websearch | no confirmable item after the already-captured Dec 18 item |
+| cursor | rss | 0 | websearch | no confirmable Dec 2026 changelog entry after Dec 7 found |
+| perplexity | jina | 0 | jina (403 AbuseAlleviation, anonymous — same standing issue)→websearch | no confirmable Dec 2026 hub post after Dec 10 found; search surfaced an undated "Bumblebee"/"Search as Code" mention and a Dec 7 security-triage post (older than Dec 10, already superseded) — not added |
+
+Totals: 8 items, 4 companies fresh (openai, anthropic, google-research, nvidia) — 8 gap-scrapes
+attempted (anthropic/google-deepmind/microsoft/xai/mistral/huggingface/cursor/perplexity had zero
+TIER-1 fresh); only anthropic's zero-TIER-1 case (no rss source by design) came back with a
+confirmed item.
+
+**8 items confirmed, 0 duplicates, 0 rejected as ads/hiring/roundup.** Written to `topics/openai.md`,
+`topics/anthropic.md`, `topics/google-research.md`, `topics/nvidia.md` (all under the already-open
+`## 2026-W51` heading) plus 8 new `artifacts/2026-12-18-*.md` files (published dates are Dec 18;
+collected today).
+
+**Anthropic gap-scrape detail — closes the loop from this morning's radar run.** Zero TIER-1
+(anthropic has no rss source, fetch-tier only). WebFetch of `anthropic.com/news` found "Expanding
+our safeguards on AI research" (Dec 18) — the same story this morning's 05:0x radar run spotted via
+a lobsters pickup and deliberately left uncaptured ("an official Anthropic announcement, not yet in
+topics/anthropic.md; left for today's 06:00 UTC company-core run to pick up on its own merits").
+Confirmed genuine on the primary source: Claude will be blocked from LLM-pretraining work starting
+with the next Opus model, to slow AI self-improvement; public models have been trained to gain
+those capabilities more slowly since Fable 5.2; company acknowledges a June safeguard that silently
+weakened responses was the wrong approach.
+
+**DeepMind — inconclusive, flagged rather than silently dropped.** `fetch_feeds.py` reported zero
+fresh with no source error (clean RSS fetch, nothing new since the last successful run). The
+WebSearch fallback and a follow-up WebFetch of `deepmind.google/discover/blog/?page=1` (checking a
+lead on "CellGemma"/antimicrobial-peptides titles) surfaced several December-2026 titles — including
+one, "Introducing Gemini Helium," ordered ahead of the already-captured Dec 16 items, which would be
+new if genuine — but the listing shows month-only dates, several of the linked URLs resolve to
+`blog.google` (ENOTFOUND in this cloud env, the same standing redirect/allowlist gap as prior
+DeepMind items), and the page's ordering did not look strictly chronological against known dates.
+Per the "never invent facts, confirm real announcements" rule, none of these were added without a
+confirmable exact date and readable primary source. Worth a direct owner check of
+`deepmind.google/blog` for "Gemini Helium" / "CellGemma" / the Antigravity citation-verification
+post — the RSS-only TIER-1 source may be missing items that publish straight to `blog.google`.
+
+**xAI gap-scrape — Jina succeeded but content looked stale/incomplete, not treated as a confirmed
+zero.** Unlike recent runs (401 invalid key, or anonymous 403), Jina returned HTTP 200 this time and
+resolved cleanly to `spacexsi.com/news` (same rebrand as prior runs), but its "Latest updates" and
+archive sections stop at Oct 22 2026 and do not list any of the Nov 2026 Grok Bot posts already
+confirmed in `topics/xai.md` — meaning the page render Jina captured is itself missing known-real
+content, so a true negative here can't be trusted. The WebSearch last-resort turned up only a
+third-party, unconfirmed report of a "Grok 1.6T" EU training-data filing (Dec 11) that xAI's own
+docs reportedly don't list — not added per the no-invented-facts rule.
+
+**NVIDIA.** One fresh TIER-1 candidate, read in full and kept: Dynamo 1.8.0's new sidecar deployment
+option (engine runs unmodified in its own container, Rust sidecar over gRPC) — genuine new capability,
+not a tutorial reusing existing tools, with a real benchmark number (+20% tokens at high concurrency
+on GB200 NVL72, same AgentX benchmark style as prior NVIDIA posts).
+
+**Google Research (3/3 TIER-1 kept).** Two research posts (Cogentic math results — first new exact
+Cohen-Lenstra case since 1971, LN[1/3] factoring exponent; Model Specializer research preview) and
+one policy-adjacent research post (an argument against the EU's DMA search-data-sharing anonymization
+scheme, backed by Google's own paper finding 91.8% of search events would leak with verbatim query
+text) — all genuine, source-grounded, no category filter configured for this company (unlike OpenAI).
+
+**OpenAI (3/3 TIER-1 kept).** An internal AI-research-oversight study (Codex-driven research
+decisions up 16x vs. 8x traffic growth; researchers answered only 45% of comprehension questions
+correctly), an engineering writeup on ChatGPT's new "Intelligent UI" response format, and the
+GPT-Live-1.2 full-duplex-video voice model launch (default for paid ChatGPT tiers).
+
+**Linear: UNAVAILABLE again this run — day 122** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again, same explicit result as every recent run: "Claude Code
+connected to MCP server Linear again with its existing sign-in and was refused. The user needs to
+sign in."). No cards created; today's 8 items are fully covered in `topics/openai.md`,
+`topics/anthropic.md`, `topics/google-research.md`, and `topics/nvidia.md`, and should be backfilled
+to Linear once reconnected. The Anthropic LLM-pretraining safeguard (policy-safety, High) and the
+GPT-Live-1.2 launch (model-release, High) are the two items here an owner skimming later would most
+want flagged.
+
+Commit: `news: daily run 2026-12-19 (+8 items, 4 companies fresh, Linear unavailable)`.

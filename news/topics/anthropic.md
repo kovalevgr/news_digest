@@ -4,13 +4,14 @@ aliases:
   - Claude
 sources:
   - https://www.anthropic.com/news
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 MOC page for **Anthropic** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W51
 
+- **2026-12-18** — [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research) — Anthropic will block Claude (starting with its next Opus model) from working on LLM pretraining — data, tokenizers, architectures, optimizers, scaling — at all model sizes, to slow AI self-improvement; also trains public models since Fable 5.2 to gain those capabilities more slowly. Found via gap-scrape (WebFetch — zero fresh TIER-1 candidates for Anthropic); first flagged by this morning's radar run via a lobsters pickup, confirmed here on its own merits.
 - **2026-12-17** — [Introducing Claude Conjectures](https://www.anthropic.com/conjectures) — Anthropic publishes Claude Conjectures, an open catalog of candidate biology discoveries (tens of thousands generated, several hundred shared) that Claude agents produced from public genomics/protein data, plus a grant program (up to $100M) for scientists to test them.
 - **2026-12-16** — [Advancing the Model Hardware Standard with Arm](https://www.anthropic.com/news/model-hardware-standard-arm) — Anthropic, HHMI Janelia, and Arm extend the Model Hardware Standard (letting AI agents safely operate physical devices) to a wider range of equipment and networked fleets; partners Infineon, NXP, Universal Robots, AWS, and Oracle are integrating it. Found via gap-scrape (WebFetch — zero fresh TIER-1 candidates for Anthropic).
 - **2026-12-15** — [Disrupting the use of Claude in a deceptive recruitment operation for Russia's war in Ukraine](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia) — Anthropic disrupts GTG-23003: a Moscow front company (Skala Technologies) used Claude as back-office tooling to deceptively recruit vulnerable job seekers from Zimbabwe/DRC/Ecuador into Russia's armed forces; ~190 entered the pipeline, 15+ recorded arriving in Russia.
