@@ -12908,3 +12908,57 @@ backfilled to Linear once reconnected. `patchbay` and the Fish Audio voice-reaso
 items here an owner skimming later would most want flagged.
 
 Commit: `news: radar run 2026-12-20 (+8 items, 2 highlights, Linear unavailable)`.
+
+## 2026-12-20 06:0x UTC — daily — ok (+1 item, 1 company fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0, no source_errors; google-deepmind/microsoft/nvidia/mistral/
+huggingface reported HTTP 304 not-modified, others parsed with nothing past the cursor). Window
+since `2026-12-19T04:01:26 UTC` (last successful daily run: 2026-12-19 06:0x UTC). All 11 companies
+returned zero fresh TIER-1 candidates — full gap-scrape round.
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | websearch | no confirmable Dec 19/20 item found; nothing newer than the already-captured Dec 18 items |
+| anthropic | fetch | 0 | fetch (WebFetch anthropic.com/news) | full list re-confirmed; newest still the already-captured Dec 18 "Expanding our safeguards on AI research" |
+| google-deepmind | rss | 0 | websearch | no confirmable Dec 19/20 item found; nothing newer than the already-captured Dec 16 Gemini Live/Titanium posts |
+| google-research | rss | 0 | websearch | no confirmable Dec 19/20 item found; nothing newer than the already-captured Dec 18 items (year-in-review from Dec 15 already captured too) |
+| microsoft | rss | 0 | websearch | no confirmable Dec 2026 post after the already-captured Dec 11 NeurIPS item |
+| nvidia | rss | 0 | websearch | no confirmable Dec 19/20 item found; nothing newer than the already-captured Dec 18 Dynamo 1.8.0 post |
+| xai | jina | 0 | jina (401 AuthenticationFailedError, anonymous — no JINA_API_KEY) → websearch | no confirmable item found past the already-captured Nov 16 Grok Bot accounting post |
+| mistral | rss | 0 | websearch | no confirmable Dec 19/20 item found; nothing newer than the already-captured Dec 17 Mistral 5 Nano/Flash preview |
+| huggingface | rss | 0 | websearch | no confirmable Dec 19/20 item found; nothing newer than the already-captured Dec 18 item |
+| cursor | rss | 0 | fetch (WebFetch cursor.com/changelog) | newest changelog entry still the already-captured Dec 7 post; see rebrand note below |
+| perplexity | jina | 1 | jina (401 AuthenticationFailedError, anonymous — no JINA_API_KEY) → websearch | — |
+
+Totals: 1 item, 1 company fresh (perplexity) — 11 gap-scrapes attempted, 10 came back clean/empty,
+1 surfaced a confirmable backfill.
+
+**1 item confirmed, 0 duplicates, 0 rejected as ads/hiring/roundup.** Written to `topics/
+perplexity.md` under a newly-opened `## 2026-W51` heading, plus one new `artifacts/
+2026-12-17-perplexity-for-engineering.md` (published Dec 17, collected today).
+
+**Perplexity backfill.** WebSearch surfaced "Introducing Perplexity for Engineering" (Dec 17) —
+missed by the Dec 18 and Dec 19 daily runs' fallbacks (anonymous Jina 403/401 both days, no
+`JINA_API_KEY`; the WebSearch last-resort apparently didn't surface it either time). Confirmed via
+multiple secondary outlets quoting/describing the primary `perplexity.ai/hub/blog` post directly
+(itself not independently re-fetchable this run — `perplexity.ai` is outside this cloud env's
+WebFetch allowlist, and anonymous Jina 401'd again): a coding agent spanning local/remote/cloud
+machines, mid-task model switching, persistent sessions past laptop close, Connected Devices via Mac
+app + CLI. Company-reported Artificial Analysis Coding Agent Index v2.1 score (60.2) kept as a
+claim, flagged unverified, not asserted as fact.
+
+**Cursor — "Grok Build" rebrand banner re-confirmed, not a new item.** `cursor.com/changelog` still
+banners the Cursor→Grok Build rename on top of the page (standing since the Nov 30 rename, already
+flagged in multiple prior runs — see 2026-12-1x entries); no new dated changelog post accompanies it
+today, so nothing added. The newest actual changelog entry remains Dec 7's "Multiplayer Agents
+Everywhere you Work."
+
+**Linear: UNAVAILABLE again this run — day 124** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again — same explicit result as every recent run: "Claude Code
+connected to MCP server Linear again with its existing sign-in and was refused. The user needs to
+sign in."). No cards created; today's single item is fully covered in `topics/perplexity.md` and
+`artifacts/2026-12-17-perplexity-for-engineering.md`, and should be backfilled to Linear once
+reconnected. Medium priority (regular announcement, not a major launch) — no urgent flag needed for
+an owner skimming later.
+
+Commit: `news: daily run 2026-12-20 (+1 item, 1 company fresh, Linear unavailable)`.

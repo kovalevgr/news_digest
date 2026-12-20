@@ -4,10 +4,14 @@ aliases:
   - Perplexity AI
 sources:
   - https://www.perplexity.ai/hub/blog
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 MOC page for **Perplexity** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W51
+
+- **2026-12-17** — [Introducing Perplexity for Engineering](https://perplexity.ai/hub/blog/introducing-perplexity-for-engineering) — Perplexity launches a coding agent spanning local, remote, and cloud machines that can switch frontier models mid-task and keeps working after the laptop closes; claims 60.2 on the Artificial Analysis Coding Agent Index v2.1 (company-reported). Backfilled: missed by the Dec 18/19 runs' fallbacks (Jina 401, no JINA_API_KEY), confirmed today via secondary coverage of the primary post.
 
 ## 2026-W50
 
