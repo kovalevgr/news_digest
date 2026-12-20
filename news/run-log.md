@@ -12825,3 +12825,86 @@ GPT-Live-1.2 launch (model-release, High) are the two items here an owner skimmi
 want flagged.
 
 Commit: `news: daily run 2026-12-19 (+8 items, 4 companies fresh, Linear unavailable)`.
+
+## 2026-12-20 05:0x UTC — radar — ok (+8 items, 2 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-19T03:02:49 UTC` (last successful radar
+run: 2026-12-19). Local `main` matched `origin/main` exactly at session start (`a1bfaf8`) — no
+stale-ref fast-forward needed this run. Four source-error shapes, all standing/known: `github-ai`
+and `latent-space` tunnel-403'd (hosts not in this session's network allowlist — `blog.github.com`/
+`www.latent.space`, flagged by the agent proxy at command start too, same gap as every recent run);
+`reddit` HTTP 404 on its combined-subreddit query (standing failure mode, no retry per rule); 5 of 7
+`youtube` channels (`yt-ai-engineer`, `yt-gpu-mode`, `yt-karpathy`, `yt-mlst`, `yt-sentdex`) returned
+HTTP 503 while `yt-latent-space` and `yt-umar-jamil` succeeded with nothing fresh — the known
+transient-subset pattern, not treated as a new failure. 22 raw candidates surfaced across 3
+categories with signal; 8 confirmed after dedup + triage.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 0 | 0 | - |
+| bigtech-eng | 1 | 1 | github-ai tunnel-403 |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 2 | 2 | latent-space tunnel-403 |
+| youtube | 0 | 0 | 5/7 channels HTTP 503 |
+| community | 19 | 5 | reddit HTTP 404 |
+| mistral-watch | 0 | 0 | - |
+
+**Cross-run dedup (caught before writing).** `Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5
+Nano (95B)` (`github.com/V3sr/chonk.cpp`, now 413 pts/116 comments, up from 252 pts/82 comments) is
+the exact canonical-URL repeat of yesterday's ⭐ top pick already written to `radar/mistral-watch.md`
+(and not, on checking, re-added to `radar/community.md` yesterday either) — vote/comment growth only,
+dropped, not re-added. Within-run, the three `hn-show-rag`/`hn-show-mcp`/`hn-show-agents` queries
+returned heavy cross-tag overlap (`patchbay`, `ML News`, `Assert` and the funding-map/`WiseTom` Show
+HNs each appeared on 2–3 queries) — each counted once before triage, not per-query.
+
+**Triage detail — dropped (pass 1, not a technical builder's content or off-topic for this radar).**
+`Show HN: ML News – Hacker News for machine learning related content` — a content-aggregator product
+pitch, not a technique itself. `Show HN: Interactive map of who's funding whom in AI boom` —
+finance/markets, explicit drop criterion (same call as several prior VC-funding-map Show HNs).
+`Show HN: WiseTom, a personal tutor` — consumer-app launch, explicit drop criterion. `github-trending`
+(3, 0 confirmed): `Leonxlnx/cinetic` (a "cinematic launch film" motion-design skill for coding agents —
+marketing-shaped demo repo, output lane is video/3D generation, an explicit LOW bucket anyway);
+`unitycatalog/unitycatalog` (a data/AI governance catalog — general data infra, not model/agent-
+technique content); `fastrepl/anarlog` (a local-first AI meeting-notepad app — consumer-app launch,
+same call as prior Yogurt/Granola-alternative drops). `hf-trending-models`' `AtomicChat/DeepSeek-
+V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF` — a generic community "uncensored" repack of an already-
+covered base model, no new signal, same standing drop pattern as prior Inkling-2-Mini/DeepSeek
+uncensored-GGUF entries. `lobsters`' "Is this a pigeon? (×300)" (score 4, tags ai/mobile) — title
+reads as the well-known confusing-object meme format rather than a technical write-up; `johnlian.net`
+is outside this session's network allowlist (WebFetch `ENOTFOUND`, one curl retry also tunnel-403'd),
+so substance couldn't be confirmed either way — dropped per "when in doubt, drop" rather than kept
+unverified on a meme-shaped title.
+
+**Verified substance (5 checked this run).** `ktataa/patchbay` (GitHub `git clone --depth 1`) — a
+genuine, dependency-free local Claude-Code/Codex session-observability tool, not a marketing shell.
+`V3sr/chonk.cpp` README re-read for the current numbers before confirming it as the cross-run dup
+above (108.2/119.3 tok/s on an RTX 3090, consistent with yesterday's entry). `fishaudio/realtime1-
+mini-thinker` (WebFetch, HF model card) — a real, detailed open-weight speech-reasoning architecture
+with training-stage and benchmark detail, not a bare trending repost. `Sandflow/dust-research-v1-9b`
+(WebFetch, HF model card) — a genuine image-to-3D-program model with concrete F-Score benchmarks.
+`netflixtechblog.com`'s Semantic-IDs post — WebFetch 403'd and the one Jina retry hit the same Medium
+bot-check wall as this file's other recent Netflix entries; kept on title only, not a confirmed
+substance check.
+
+**Highlights (2; no padding to reach 3 — chonk.cpp, the obvious third pick, is today's dup, not a
+new item).** ⭐ **`ktataa/patchbay`** (`radar/community.md`) — a live map of what the owner's own
+Claude Code agents are doing, direct hit on "AI agents in practice: agent harnesses," genuinely
+runnable and self-hostable today. ⭐ **`fishaudio/realtime1-mini-thinker`** (`radar/community.md`) —
+an open-weight voice-agent reasoning core with real architecture/training/benchmark detail, direct hit
+on "Local/self-hosted models" with a strong `tech_explainer` angle. Sebastian Raschka's December
+roundup (`radar/practitioner-blogs.md`) was a strong HIGH-fit runner-up, held back from a highlight
+slot on the same "digest, not something to build directly" grounds as this file's other recent
+roundup entries.
+
+**Linear: UNAVAILABLE again this run — day 123** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again — same explicit result as every recent run: "Claude Code
+connected to MCP server Linear again with its existing sign-in and was refused. The user needs to
+sign in."). No review-queue cards created; today's 8 items (2 ⭐) are fully covered in
+`radar/bigtech-eng.md`, `radar/practitioner-blogs.md` and `radar/community.md`, and should be
+backfilled to Linear once reconnected. `patchbay` and the Fish Audio voice-reasoning model are the two
+items here an owner skimming later would most want flagged.
+
+Commit: `news: radar run 2026-12-20 (+8 items, 2 highlights, Linear unavailable)`.
