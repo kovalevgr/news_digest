@@ -12962,3 +12962,103 @@ reconnected. Medium priority (regular announcement, not a major launch) — no u
 an owner skimming later.
 
 Commit: `news: daily run 2026-12-20 (+1 item, 1 company fresh, Linear unavailable)`.
+
+## 2026-12-20 07:1x UTC — weekly digest 2026-W51 — ok (Linear unavailable)
+
+Wrote `news/weeks/2026-W51/summary.md` (new, not a regeneration — the directory did not exist).
+Scope: ISO week 2026-W51 = 14–20 Dec. **34 items / 8 of 11 companies fresh.**
+
+| company | items | ⭐ (High per Linear priority rubric) |
+| --- | --- | --- |
+| huggingface | 7 | 3 |
+| nvidia | 6 | 2 |
+| anthropic | 5 | 3 |
+| google-deepmind | 5 | 0 — see below |
+| google-research | 5 | 2 |
+| openai | 4 | 2 |
+| mistral | 1 | 1 |
+| perplexity | 1 | 1 |
+| microsoft / cursor / xai | 0 | — reported silent, not padded |
+
+Verification done before committing: all 34 item URLs in the digest were extracted and diffed
+against the URLs under `## 2026-W51` in `news/topics/*.md` — **exact match, zero invented links,
+zero omissions.** Per-item text comes from the `## card` blocks of the 34 matching
+`news/artifacts/` files; ⭐ items additionally carry their `**Деталі:**` bullets trimmed to 3–4.
+
+**Week-heading drift: NONE this week** — the first clean week since W46. Both counter-checks pass:
+nothing dated ≤13 Dec sits under `## 2026-W51`, and nothing dated 14–20 Dec sits under an older
+heading. The W47/W48/W50 root cause in the daily `WRITE STATE` step (appending under the last
+heading present rather than the item's own ISO week) did not bite because the 14 Dec daily run
+found 0 fresh items and the 14 Dec radar run opened the `## 2026-W51` headings first. The latent
+bug in `workflow.md` step 5 is unchanged and will recur whenever a week opens with company items.
+
+**`google-deepmind` carries 0 ⭐ deliberately.** All five DeepMind items are RSS-only (title, URL,
+date): `deepmind.google` redirects to `blog.google`, which is not in this environment's network
+allowlist, so no post body was reachable and WebSearch confirmed nothing. ⭐ in this digest means
+"has verified details worth reading", and these have none — starring them would have produced five
+⭐ blocks whose `Деталі:` bullets all read "text unreachable". Stated explicitly in the digest's
+reading box and again as a section note, with the five model names (Gemini Live 1 / Live Duplex 1,
+Gemini Titanium, Gemini Decision 2, Gemini 4 for scientists, Lyria 4) left for owner verification.
+This is DeepMind's densest announcement week in months and its least verifiable.
+
+**Editorial threads in «Що це означає» (7, all grounded in this week's collected items).**
+(1) Automated AI research as a risk surface, hit from both sides on the same day — Anthropic
+blocking Claude from LLM-pretraining work (+6-week pretraining delay, 14-day waiting period) vs
+OpenAI measuring human oversight of Codex's own research decisions (16x growth, 45% comprehension),
+with Anthropic's 15 Dec IVO policy principles as the third frame and the 19 Dec practitioner-blogs
+pushback ("guardrails against open science") as counterpoint. (2) Decision models became a category
+in one week: Nemotron 3.5 Decision (~18 ms) + Gemini Decision 2 + IBM's Granite Switch Decision
+adapter (53.8→67.6) + Cameron Wolfe's survey naming five more, published the day before the
+releases. (3) The Mistral 5 arc in 48 h: HF trending preview (radar, 17 Dec) → official Nano/Flash
+announcement (17 Dec) → `chonk.cpp` at 107.9 tok/s on one RTX 3090 (radar, 18 Dec) against an
+announcement that framed Nano as "one Hopper GPU". (4) Full duplex stopped being a demo —
+GPT-Live-1.2 as the paid-tier default, Gemini Live Duplex 1, and open-weight
+`fishaudio/realtime1-mini-thinker` within five days. (5) Science agents each shipped their own way
+of being disproved (Conjectures' catalog + $100M, Cogentic's Lean-4 checks, Model Specializer's own
+14.7→5.3% failure rate, Outbreak Resilience measured against a published Bayesian baseline), with
+Hamel Husain's benchmark investigation as the week's counterweight. (6) Cyber: offense shown in
+detail (GPT-6 Cyber on CVE-2026-123007, code execution in every run), defence announced without any
+(Gemini Titanium), plus Mistral Nano's open-model Cyber Index claim and the `shannon` autonomous
+pentester trending. (7) Agent skills got a supply chain in one week — NVIDIA's signed OCI packages +
+draft Agent Package Specification, Google's official `gemini-skills` library, and a SKILL.md linter;
+flagged because this repository is built on that format.
+
+**Radar week summary** (step 3): **81 items** under `## 2026-W51` across 9 of 10 categories, 18 ⭐
+in-file. community 43, youtube 12, oss-ml-systems 10, practitioner-blogs 6, bigtech-eng 4,
+mistral-watch 2, research-institutes 2, inference-infra 1, technical-newsletters 1,
+`lab-engineering` **0** (silent all week). The seven daily radar runs log 19 highlight picks vs 18
+⭐ in the W51 sections — picks are per-run, file placement is by publication date; no action needed.
+Top-3 chosen: `V3sr/chonk.cpp` (Mistral 5 Nano 95B at 107.9 tok/s on a single RTX 3090, 252 pts HN —
+closes the loop on the week's biggest company release), Hamel Husain's "Lies, Damned Lies, and AI
+Benchmarks" (landed in the same week three companies propped releases up with indices and a fourth
+self-reported 60.2 vs 60.1), and Cameron Wolfe's decision-model survey (published one day before
+NVIDIA and DeepMind each shipped one). Standing source wrinkles noted in the digest: `github-ai`
+and `latent-space` 403s, Reddit 429, and two Netflix Tech Blog posts recorded on title alone
+(Medium CAPTCHA defeated both WebFetch and the Jina retry).
+Deep dives this week: **0** — `radar/deep/` still holds only `TEMPLATE.md`; both Mon+Thu deep-dive
+runs (14 Dec, 17 Dec) are logged `blocked (Linear unavailable)`. `hot`-approved: **0, and not as an
+owner verdict** — with Linear down in all 7 radar runs none of the 81 items ever became a "Ready to
+Review" card, so there was no queue to approve from. Expired cards: not measurable, same cause.
+
+**Linear: UNAVAILABLE — day 124.** Reconnecting to the Linear MCP server with its existing sign-in
+was refused again this run (a new owner sign-in is required; a non-interactive scheduled session
+cannot complete OAuth — separately `plugin:design:linear` failed to connect with
+`ERR_PROXY_TUNNEL`, proxy 403). Therefore workflow steps 4 (DIGEST CARD) and 5 (Close the board
+week) were **not performed**: no `📰 Тижневий дайджест 2026-W51` issue in project "News digest", no
+Todo cards moved to Done, no Radar review-queue cleanup. Standing since 2026-08-24 — 18 consecutive
+weeks, meaning the board has now been frozen longer than this file-based system has been running
+the weekly digest. Owner action needed: reconnect the Linear connector (claude.ai Settings →
+Connectors) or authorize it via `/mcp` in an interactive session. All content is in the repo — only
+board delivery is lost.
+
+**Collection losses / source notes this week.**
+- `perplexity.ai` — Jina 401 on the 18 and 19 Dec runs (`JINA_API_KEY` still unset), so
+  "Perplexity for Engineering" (17 Dec) was missed twice and backfilled on 20 Dec via secondary
+  coverage of the primary post. It is in this digest, flagged as a backfill with the benchmark
+  marked company-reported.
+- `deepmind.google` → `blog.google` redirect — the week's biggest content loss, 5 items reduced to
+  titles. Allowlisting `blog.google` in the "Test" environment would fix all five at once.
+- `anthropic.com` — no feed exists, so all 5 Anthropic items came through the gap-scrape ladder
+  (WebFetch) as designed; it held up all week.
+
+Commit: `news: weekly digest 2026-W51`.
