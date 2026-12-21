@@ -13146,3 +13146,72 @@ backfilled to Linear once reconnected. `antirez/ds4` and `nvidia/Nemotron-Labs-C
 the two items here an owner skimming later would most want flagged.
 
 Commit: `news: radar run 2026-12-21 (+7 items, 3 highlights, Linear unavailable)`.
+
+
+## 2026-12-21 06:0x UTC — daily — ok (+1 item, 1 company fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean overall (exit 0) but flagged `google-deepmind`'s RSS feed as
+TRAP/not-a-feed — a NEW failure mode for this source, diagnosed this run: a direct `curl` and a
+standalone `urllib` request both got HTTP 200 with `content-type: application/xml`, but the
+`urllib` body (the script's own fetch path through this session's HTTPS proxy) started with gzip
+magic bytes (`\x1f\x8b`) while carrying no `Content-Encoding` response header, so the script's
+`raw.decode(charset, errors="replace")` produced mojibake lacking the `<rss`/`<feed` guard
+substring — a proxy-side compression quirk, not a real HTML-trap page (the feed itself is healthy
+and well-formed). `fetch_feeds.py` has no gzip-aware decode path; flagging for the owner rather than
+patching the script mid-run. nvidia/mistral/huggingface reported HTTP 304 not-modified; openai,
+google-research, microsoft, cursor, anthropic, xai, perplexity (none of these run through
+`fetch_feeds.py`'s rss-only path except openai/google-research/microsoft/cursor, which simply had
+nothing past their cursors). All 11 companies returned zero fresh TIER-1 candidates — full
+gap-scrape round. Window since `2026-12-20T04:01:44 UTC` (last successful daily run: 2026-12-20
+06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 0 | websearch | no confirmable Dec 19–21 item; nothing newer than the already-captured Dec 18 items |
+| anthropic | fetch | 0 | fetch (WebFetch anthropic.com/news) | full list re-confirmed; newest still the already-captured Dec 18 "Expanding our safeguards on AI research" |
+| google-deepmind | rss | 0 | websearch | TIER-1 TRAP/not-a-feed (see gzip diagnosis above — feed itself is fine); websearch found nothing newer than the already-captured Dec 16 items either |
+| google-research | rss | 0 | websearch | no confirmable Dec 19–21 item; nothing newer than the already-captured Dec 18 items (Dec 15 year-in-review already captured too) |
+| microsoft | rss | 0 | websearch | no confirmable Dec 2026 post after the already-captured Dec 11 NeurIPS item |
+| nvidia | rss | 0 | websearch | no confirmable Dec 19–21 item; nothing newer than the already-captured Dec 18 Dynamo sidecar post |
+| xai | jina | 0 | jina (anonymous Jina worked — 200, no JINA_API_KEY needed this run) → websearch | Jina's response reads as a stale/cached snapshot (newest item Oct 22, 2026 — older than the already-captured Nov 16 item), so not trusted for freshness; websearch found no confirmable Dec 2026 item either |
+| mistral | rss | 0 | websearch | no confirmable Dec 19–21 item; nothing newer than the already-captured Dec 17 Mistral 5 Nano/Flash preview |
+| huggingface | rss | 0 | websearch | no confirmable Dec 19–21 item; nothing newer than the already-captured Dec 18 item |
+| cursor | rss | 0 | fetch (WebFetch cursor.com/changelog) | newest changelog entry still the already-captured Dec 7 post; Cursor→Grok Build rebrand banner re-confirmed, no new dated post under it |
+| perplexity | jina | 1 | jina (anonymous Jina worked cleanly this run — 200, no JINA_API_KEY needed) | — |
+
+Totals: 1 item, 1 company fresh (perplexity) — 11 gap-scrapes attempted, 10 came back clean/empty,
+1 surfaced a confirmable backfill.
+
+**1 item confirmed, 0 duplicates, 0 rejected as ads/hiring/roundup.** Written to `topics/
+perplexity.md` under the existing `## 2026-W51` heading (item itself dated Dec 16, inserted above
+the already-captured Dec 17 entry to keep the heading's newest-first order), plus one new
+`artifacts/2026-12-16-perplexity-hydra-multi-agent-rl.md`.
+
+**Perplexity backfill — Hydra.** "Hydra: Scaling multi-agent reinforcement learning for research"
+(Dec 16, 2026) was missed by prior daily runs because anonymous Jina was 401'ing without
+`JINA_API_KEY`; this run's anonymous Jina call succeeded cleanly (200, full content) for both
+`perplexity.ai/hub/blog` and, separately, `x.ai/news` — read directly via `r.jina.ai`, confirmed on
+its own article page. Hydra is a multi-agent RL system (trained from GLM-5.3-Flash, 321B params, on
+1,000 NVIDIA GB300 GPUs over ~5 days) for open-ended live-web research; a single Hydra agent ranks
+first among open-weight models on Vals AI's independent Legal Research Bench v2, more than halving
+per-task cost vs. the base model. Harness + CLI open-sourced.
+
+**xAI Jina result not used despite succeeding.** Unlike Perplexity's clean Jina read, the `x.ai/news`
+Jina response's own "Latest updates" and "Archive" sections top out at Oct 22, 2026 — before the
+already-captured Nov 2 and Nov 16, 2026 items — so it is internally inconsistent with this file's own
+state and was not trusted as a freshness signal; websearch was used as the real fallback instead
+(also found nothing confirmable for Dec 2026).
+
+**Cursor — "Grok Build" rebrand banner re-confirmed, not a new item.** Standing since the Nov 30
+rename; no new dated changelog post accompanies it today. Newest actual changelog entry remains
+Dec 7's "Multiplayer Agents Everywhere you Work."
+
+**Linear: UNAVAILABLE again this run — day 126** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again this run too: "Claude Code connected to MCP server
+Linear again with its existing sign-in and was refused. The user needs to sign in."). No cards
+created; today's single item is fully covered in `topics/perplexity.md` and `artifacts/
+2026-12-16-perplexity-hydra-multi-agent-rl.md`, and should be backfilled to Linear once reconnected.
+Medium priority (regular announcement extending an existing research line, not a major launch) — no
+urgent flag needed for an owner skimming later.
+
+Commit: `news: daily run 2026-12-21 (+1 item, 1 company fresh, Linear unavailable)`.
