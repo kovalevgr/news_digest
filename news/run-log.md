@@ -13062,3 +13062,87 @@ board delivery is lost.
   (WebFetch) as designed; it held up all week.
 
 Commit: `news: weekly digest 2026-W51`.
+
+## 2026-12-21 05:0x UTC — radar — ok (+7 items, 3 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-20T03:03:05 UTC` (last successful radar
+run: 2026-12-20). Local `main` matched `origin/main` exactly at session start (`56dcddd`) — no
+stale-ref fast-forward needed this run. Four source-error shapes, all standing/known: `github-ai`
+and `latent-space` tunnel-403'd (hosts not in this session's network allowlist, flagged by the agent
+proxy at command start too — same gap as every recent run); `reddit` HTTP 404 on its combined-
+subreddit query (standing failure mode, no retry per rule); 6 of 7 `youtube` channels
+(`yt-ai-engineer`, `yt-gpu-mode`, `yt-latent-space`, `yt-mlst`, `yt-sentdex`, `yt-umar-jamil`)
+returned HTTP 503, only `yt-karpathy` came back clean with nothing fresh — the known transient-subset
+pattern, not treated as a new failure. 19 raw candidates surfaced across 2 categories with signal
+(15 unique after same-URL cross-query collapses); 7 confirmed after dedup + triage.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 0 | 0 | - |
+| bigtech-eng | 0 | 0 | github-ai tunnel-403 |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 1 | 0 | - |
+| practitioner-blogs | 0 | 0 | latent-space tunnel-403 |
+| youtube | 0 | 0 | 6/7 channels HTTP 503 |
+| community | 18 | 7 | reddit HTTP 404 |
+| mistral-watch | 0 | 0 | - |
+
+**Cross-run dedup (caught before writing).** `Show HN: A live map of what your agents are doing`
+(`github.com/ktataa/patchbay`) is the exact canonical-URL repeat of yesterday's ⭐ second pick,
+already written to `radar/community.md` under 2026-12-19 — the Algolia HN queries resurfaced it
+(28 pts/8 comments today vs. 24/7 yesterday, vote growth only) — dropped, not re-added. Within-run,
+the `hn-show-rag`/`hn-show-mcp`/`hn-show-agents` queries overlapped heavily: `Show HN: Vespin`
+(rag+agents), `patchbay` (all three), and `Show HN: ML News` (rag+agents) each counted once before
+triage.
+
+**Triage detail — dropped (pass 1, not a technical builder's content or off-topic for this radar).**
+`Show HN: A web browser for going down rabbit holes` (Canvas Browser, 451 pts) — a consumer browsing-
+UX app, no AI/ML content despite the point count, explicit "consumer-app launches (HN)" drop
+criterion. `Show HN: ML News – Hacker News for machine learning related content` — a self-promo
+content-aggregator pitch, not a technique itself (same call as the near-identical "ML News" drop in
+yesterday's run-log). SemiAnalysis's `China's West Texas: Inside Inner Mongolia's 34GW Datacenter
+Market` — a finance/markets/physical-infrastructure piece (racks, substations, cooling towers,
+power/land pipeline), explicit "finance/markets posts (SemiAnalysis)" drop criterion. `hf-trending-
+models`' `AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF` — a generic community "uncensored" repack
+of an already-covered base model (`meta-models/Muse-Glimmer-1.5-30B`, this file's 2026-12-10 entry;
+`unsloth/...-GGUF`, 2026-12-19), no new signal, same standing drop pattern. `hf-trending-spaces`'
+`PGausL/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental` — thin substance (an experimental LoRA demo),
+outside the named interest buckets; dropped per "when in doubt, drop." `github-trending` (2 of 6, not
+confirmed): `sickn33/agentic-awesome-skills` — verified via `git clone`, but the README is dominated
+by vanity badges (star-history rank graphs, a trending-archive link, a "52556 stars"/"3882 skills"
+auto-sync banner) rather than substantive content on what the tooling actually does; reads as a
+gamed-metrics SEO repo rather than genuine agent-skill tooling, dropped on substance despite the
+topical fit. `NVIDIA/physicsnemo` — a real, substantial open-source physics-ML/scientific-ML
+framework, but outside every named bucket in `interests.md` (robotics/3D is the nearest, and explicit
+LOW); dropped per "when in doubt, drop" given budget headroom was better spent elsewhere today.
+
+**Verified substance (6 checked this run).** `antirez/ds4` (GitHub `git clone --depth 1`) — a real,
+detailed local-inference-engine README with concrete multi-GPU throughput numbers, not a bare
+trending repost; also resolves this file's 2026-10-02 title-only `dwarfstar.sh` entry (same project,
+new domain) with first-time confirmed substance. `HiveForensics-AI/knolo-core` (GitHub `git clone`) —
+a versioned, documented agent-knowledge framework (v6.2.x, changelog in the README), not a wrapper
+demo. `google/GNM` (GitHub `git clone`) — a real Google-authored 3D human-model release. `sickn33/
+agentic-awesome-skills` (GitHub `git clone`) — read in full; see triage-drop above. `nvidia/Nemotron-
+Labs-Cascade-3-30B-A3B` (WebFetch, HF model card) — a genuine NVIDIA MoE release with a full benchmark
+table and serving recipe. `vespin.dev` — WebFetch failed (`vespin.dev` not in this session's network
+allowlist); kept on the HN submission's own text only, substance not independently confirmed.
+
+**Highlights (3).** ⭐ **`nvidia/Nemotron-Labs-Cascade-3-30B-A3B`** (`radar/community.md`) — an
+open-weight 30B agentic-coding MoE with concrete SWE-bench/Terminal-Bench numbers and a runnable
+vLLM recipe, direct hit on "Local/self-hosted models." ⭐ **`antirez/ds4` (DwarfStar)** (`radar/
+community.md`) — a well-known practitioner's local inference engine, now independently verified
+after sitting title-only on this radar since 2026-10-02, and newly supporting Mistral 5 Nano/Flash —
+double hit on "Local/self-hosted models" + the "Mistral: everything" special watch. ⭐ `HiveForensics-
+AI/knolo-core` (`radar/community.md`) — a genuinely architected agent-knowledge-sharing framework,
+direct hit on "agent memory," named explicitly in `interests.md`'s HIGH bucket.
+
+**Linear: UNAVAILABLE again this run — day 125** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again this run too: "Claude Code connected to MCP server
+Linear again with its existing sign-in and was refused. The user needs to sign in."). No review-
+queue cards created; today's 7 items (3 ⭐) are fully covered in `radar/community.md` and should be
+backfilled to Linear once reconnected. `antirez/ds4` and `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` are
+the two items here an owner skimming later would most want flagged.
+
+Commit: `news: radar run 2026-12-21 (+7 items, 3 highlights, Linear unavailable)`.
