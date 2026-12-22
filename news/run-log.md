@@ -13248,3 +13248,98 @@ No push notification sent: the Linear blockage is a standing, repeatedly-flagged
 in the weekly digest), and this run surfaced nothing else new.
 
 Commit: `news: deep dive 2026-12-21 (0 cards, blocked — Linear unavailable)`.
+
+
+## 2026-12-22 05:0x UTC — radar — ok (+14 items, 2 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-21T03:02:53 UTC` (last successful radar
+run: 2026-12-21). Local `main` matched `origin/main` exactly at session start (`a4d46d6`) — no
+stale-ref fast-forward needed this run. Source-error shapes, all standing/known: `github-ai` and
+`latent-space` tunnel-403'd (hosts not in this session's network allowlist, flagged by the agent
+proxy at command start too — same gap as every recent run); `reddit` HTTP 404 on its combined-
+subreddit query (standing failure mode, no retry per rule); all 7 `youtube` channels returned
+HTTP 503 this run (the known full-sweep variant of this standing pattern, seen before on
+2026-12-16/12-17). 23 raw candidates surfaced across 4 categories with signal (21 unique after
+same-URL cross-query collapses); 14 confirmed after dedup + triage.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 1 | 1 | - |
+| bigtech-eng | 1 | 1 | github-ai tunnel-403 |
+| research-institutes | 2 | 2 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 3 | 1 | latent-space tunnel-403 |
+| youtube | 0 | 0 | 7/7 channels HTTP 503 |
+| community | 16 | 8 | reddit HTTP 404 |
+| mistral-watch | 0 | 1 (via community's hf-trending-models) | - |
+
+(Mistral-watch's confirmed item was caught by the general `hf-trending-models` source rather than
+the dedicated mistral sources, same pattern as this file's 2026-12-17 NemoChonk entry — written to
+`radar/mistral-watch.md`, not counted twice.)
+
+**Cross-run dedup (caught before writing).** `Show HN: Vespin – a Slack style workspace for coding
+agents` (`vespin.dev`) is the exact canonical-URL repeat of yesterday's `radar/community.md` entry
+(2026-12-20, 12 pts/16 comments then vs. today's resurfacing at the same URL) — dropped, not
+re-added. Sebastian Raschka's `Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight
+Gap` (`magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3`) reads, on
+WebFetch, as a podcast-episode page for the SAME December roundup story already verified and
+written to `radar/practitioner-blogs.md` under 2026-12-19 (`.../p/roundup-looped-transformers-
+qwen4` — identical title, same three threads: looped transformers, Qwen4 on the DGX Spark, the
+open-weight gap; this URL carries no new figures, only links back to the earlier piece and a
+45-minute reading-routine aside) — judged the same story via the title/content match required by
+DEDUP pass 2, dropped rather than re-added under a new URL. Within-run, `hn-show-rag`/
+`hn-show-inference` both surfaced `I built an HTML tool that decodes HN comment history`
+(`abixb.github.io/hindsight`) and `hn-show-rag`/`hn-show-agents` both surfaced `Vespin` — each
+counted once before triage (the latter then dropped as the cross-run dup above).
+
+**Triage detail — dropped (pass 1, not a technical builder's content or off-topic for this
+radar).** `Show HN: I built an HTML tool that decodes HN comment history` and `Show HN: Free EU
+stock prices API thanks to EU reg. MiFID II` — both keyword false-positives from the `rag`/
+`inference` query strings, no AI/ML content. `Show HN: A web browser for going down rabbit holes`
+— same false-positive pattern from the `rag` query, a general browsing-UX app with no stated AI
+angle. Anthropic's `Piloting a speed limit on AI self-improvement` (via lobsters) — a genuine,
+substantive post, but a company-level policy announcement that belongs to the company-core daily
+run (not yet in `topics/anthropic.md` as of this run's clock, but not radar's story to carry);
+also already covered with practitioner-commentary value-add by today's Simon Willison highlight
+below. Sebastian Raschka's `Is It Still Worth Learning to Code in the Age of AI?` — a career/
+opinion essay, no technique/benchmark/release content, fails the pass-1 technical bar.
+
+**Verified substance (5 checked this run).** `google-research/harness2` (GitHub `git clone
+--depth 1`, README + linked arXiv paper) — a real, detailed recursive-agent-harnessing framework
+with a same-day paper and benchmark deltas, not a bare trending repost. `simonwillison.net`'s
+Claude 5.6 post (WebFetch) — substantive first-look with concrete agentic examples and the new
+Anthropic pretraining-research restriction. Raschka's looped-transformers podcast page (WebFetch)
+— confirmed as the cross-run duplicate above, not a fresh verification. `vespin.dev` and
+`commontraces.org` — both WebFetch DNS failures (outside this session's network allowlist) with a
+curl retry that tunnel-403'd instead; `vespin.dev` turned out to be moot (cross-run dup, see
+above), `commontraces.org` stays unverified (kept on its HN text only, 579 pts/229 comments).
+
+**Highlights (2).** ⭐ **`google-research/harness2`** (`radar/community.md`) — a named-lab
+recursive-agent-harnessing framework (task-level Propose–Probe–Compose + a persistent
+harnessing-level improvement loop) with real cross-benchmark deltas, direct hit on "agent
+harnesses" + "Evals in practice" + "reproducible techniques WITH CODE." ⭐ **Simon Willison's
+Claude 5.6 post** (`radar/practitioner-blogs.md`) — the owner's own daily-tool vendor, a first-look
+with concrete agentic examples plus the new Anthropic LLM-pretraining-research restriction and its
+MITNC-1.0 license. Only 2 picks today (not the usual 3) — `commontraces.org`'s 579-point HN
+reception would otherwise be a strong third, but it stayed unverified (transport blocked) and the
+workflow's own rule keeps an unverified candidate out of highlight consideration regardless of
+score; no other survivor cleared the HIGH-fit-plus-verified bar today.
+
+**Linear: UNAVAILABLE again this run — day 120** (standing since 2026-08-24, recomputed from the
+calendar per the 2026-12-21 deep-dive entry's correction; reconnect attempt via calling the server
+by name was refused again this run too: "Claude Code connected to MCP server Linear again with its
+existing sign-in and was refused. The user needs to sign in."). No review-queue cards created;
+today's 14 items (2 ⭐) are fully covered across `radar/oss-ml-systems.md`, `radar/bigtech-eng.md`,
+`radar/research-institutes.md`, `radar/practitioner-blogs.md`, `radar/mistral-watch.md` and
+`radar/community.md`, and should be backfilled to Linear once reconnected. `google-research/
+harness2` and the Claude 5.6 post are the two items here an owner skimming later would most want
+flagged. No push notification sent this run: the Linear gap is a standing, repeatedly-flagged
+condition (logged in every run since 2026-08-24), and the Anthropic LLM-pretraining-research
+restriction surfaced via the Claude 5.6 highlight is not new information — it is the same policy
+announcement this file's 2026-12-19 `radar/practitioner-blogs.md` entry (Nathan Lambert's
+response) already logged; today's Simon Willison post adds practitioner commentary and concrete
+agentic examples on the same story, not a fresh development.
+
+Commit: `news: radar run 2026-12-22 (+14 items, 2 highlights, Linear unavailable)`.

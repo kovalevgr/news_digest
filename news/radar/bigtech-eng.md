@@ -1,6 +1,6 @@
 ---
 category: bigtech-eng
-updated: 2026-12-20
+updated: 2026-12-22
 ---
 
 # Radar: bigtech-eng
@@ -112,3 +112,7 @@ Appended by the daily routine under weekly headings; format matches topics files
 - **2026-12-15** — [How Netflix Sees Inside GenAI Requests](https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a) — Transport blocked this run: same Medium CAPTCHA wall as the companion post above on both the direct fetch and the Jina retry; the feed carried no summary text, and a WebSearch surfaced only unrelated Netflix-recommendation coverage (GenRec) — kept on title only. MEDIUM-HIGH fit on title/category alone — GenAI-request observability is adjacent to "AI agents in practice" + big-tech post-mortems — out of highlight consideration, unverified.
 - **2026-12-16** — [So much crawling goes to waste. We looked at how to make it smarter.](https://blog.cloudflare.com/crawler-waste-freshness/) — Verified via WebFetch: Cloudflare Radar measured crawler traffic and found roughly one in three crawler requests re-fetches content the crawler already has (no change since the last fetch) — the post breaks down why (weak/missing freshness signals: conditional-request support, sitemaps/`lastmod`, change-frequency hints) and what would let crawlers request only when something actually changed, framed around the AI-crawler boom driving a growing share of bot traffic. MEDIUM-LOW fit — "Engineering post-mortems... from big-tech AI systems," a measurement/infra piece on the web's AI-crawling overhead rather than a builder technique — out of highlight consideration. (Cloudflare's companion "2026 Radar Year in Review" post, also fresh this run, was dropped at triage — general internet-traffic retrospective with no AI-engineering angle.)
 - **2026-12-19** — [Generative Recommendation at Netflix with Semantic IDs](https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4) — Transport blocked this run: direct WebFetch returned HTTP 403, the one Jina retry (`r.jina.ai`) hit the same Medium bot-check wall instead of the article, and the RSS feed's own summary field was empty — kept on title only, same standing Medium-CAPTCHA gap as this file's other recent Netflix entries. From the title: a generative-retrieval recommendation approach using Semantic IDs (discrete learned codes standing in for raw item IDs) for Netflix's recsys. MEDIUM fit — "Engineering post-mortems... from big-tech AI systems" — out of highlight consideration, unverified.
+
+## 2026-W52
+
+- **2026-12-21** — [Building a Real-Time Ads Entity Graph](https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371) — Not independently verified beyond the feed's own (empty) summary this run; the feed carried only the title. From the title: a Netflix engineering post on building a real-time entity graph for ads targeting/measurement. LOW fit — ads/entity-resolution systems engineering rather than a core LLM/agent/inference technique; kept for the "how we built X" big-tech-eng beat (same recurring Netflix source as this file's other entries), out of highlight consideration, unverified.
