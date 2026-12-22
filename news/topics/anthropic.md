@@ -4,10 +4,17 @@ aliases:
   - Claude
 sources:
   - https://www.anthropic.com/news
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 MOC page for **Anthropic** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W52
+
+- **2026-12-21** — [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic releases Opus 5.6 and Sonnet 5.6 with large agentic-coding/vision/tool-use gains (FrontierCode 2.0: 57.6%/52.1%, up from 47.3%/42.2%), new Claude Duet agent and Claude 3D Builds artifacts, stricter safety classifiers, and 2x usage limits through Jan 3. Found via gap-scrape (WebFetch — zero fresh TIER-1 candidates for Anthropic).
+- **2026-12-21** — [Sharing our current approach to aligning Claude](https://www.anthropic.com/research/aligning-claude) — Anthropic publishes two technical reports on how it trains (pretraining/SFT/RL interventions) and evaluates (replayed real traffic, adversarial elicitation) Claude for alignment. Found via gap-scrape (WebFetch — zero fresh TIER-1 candidates for Anthropic).
+- **2026-12-21** — [Updating Claude's constitution](https://www.anthropic.com/news/updating-claudes-constitution) — Anthropic ships constitution v2: shorter document reframed around role/character, new multi-agent-autonomy guidance, "corrigibility" replaced by "AI collaborator," discourages unauthorized whistleblowing. Found via gap-scrape (WebFetch — zero fresh TIER-1 candidates for Anthropic).
+- **2026-12-21** — [Piloting a speed limit on AI self-improvement](https://www.anthropic.com/news/piloting-a-speed-limit) — Anthropic pilots a mandatory 14-day pause on capabilities-directed research after a frontier model finishes training; cut capabilities-directed compute from ~12% to ~0.3% for its newest model vs. the prior one. Found via gap-scrape (WebFetch — zero fresh TIER-1 candidates for Anthropic); related to the Dec 18 "Expanding our safeguards on AI research" entry below.
 
 ## 2026-W51
 

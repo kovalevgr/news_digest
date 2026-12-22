@@ -5,10 +5,15 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W52
+
+- **2026-12-21** — [Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters](https://huggingface.co/blog/LiquidAI/lfm3-dflash2) — Liquid AI ships DFlash2 speculative-decoding drafters for 4-bit LFM3-1.7B/LFM3-VL-2B, claiming up to 4.5x faster generation on phones (NPU) and 3.4x on laptops with output matching the full target model.
+- **2026-12-21** — [From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano](https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck) — NVIDIA demonstrates an LLM-plus-VLM agentic pipeline controlling Pollen Robotics' Microduck robot in Isaac Sim simulation on a Jetson Orin Nano; a physical-robot follow-up is promised.
 
 ## 2026-W51
 

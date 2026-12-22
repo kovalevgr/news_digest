@@ -13343,3 +13343,86 @@ response) already logged; today's Simon Willison post adds practitioner commenta
 agentic examples on the same story, not a fresh development.
 
 Commit: `news: radar run 2026-12-22 (+14 items, 2 highlights, Linear unavailable)`.
+
+## 2026-12-22 06:0x UTC — daily — ok (+8 items, 4 companies fresh, Linear unavailable)
+
+`fetch_feeds.py` ran clean (exit 0). `google-deepmind`'s RSS feed again flagged TRAP/not-a-feed —
+the same proxy-side gzip-decode quirk diagnosed on 2026-12-21 (the feed itself is healthy; the
+script has no gzip-aware decode path, still not patched mid-run). `mistral` reported HTTP 304
+not-modified. `openai` and `huggingface` both surfaced genuine fresh TIER-1 candidates — the first
+clean TIER-1 hits in several days. Window since `2026-12-21T04:01:18 UTC` (last successful daily
+run: 2026-12-21 06:0x UTC).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 1 | — | — |
+| anthropic | fetch | 0 | fetch (WebFetch anthropic.com/news) | 4 confirmable Dec 21 items found via fallback |
+| google-deepmind | rss | 0 | websearch + WebFetch (deepmind.google/discover/blog, blog.google unreachable) | TIER-1 TRAP/not-a-feed (gzip quirk, see above); candidate titles seen ("Introducing Gemini Helium" etc.) carry no day-level date and several link to blog.google, outside this env's allowlist — not confirmable, not added |
+| google-research | rss | 0 | websearch | no confirmable Dec 19–22 item; newest found (MedGemma 2, Dec 3) predates the already-captured Dec 18 items |
+| microsoft | rss | 0 | websearch | no confirmable Dec 2026 item newer than the already-captured Dec 11 NeurIPS post |
+| nvidia | rss | 0 | WebFetch (developer.nvidia.com/blog, dated list) | newest post Dec 18 — already captured; nothing Dec 19–22 |
+| xai | jina | 0 | jina (anonymous, worked — 200) → websearch | Jina's "Latest updates" again reads as a stale/cached snapshot (Sep 21 topping the list, same pattern as 2026-12-21); websearch found only an unverified EU-filing mention of "Grok 1.6T" — not confirmable, not used |
+| mistral | rss | 0 | websearch | no confirmable item newer than the already-captured Dec 17 Mistral 5 Nano/Flash |
+| huggingface | rss | 2 | — | — |
+| cursor | rss | 0 | fetch (WebFetch cursor.com/changelog, dated list) | newest entry still Dec 7 — already captured |
+| perplexity | jina | 1 | jina (anonymous, worked cleanly — 200, no JINA_API_KEY needed) | — |
+
+Totals: 8 items, 4 companies fresh (openai, anthropic, huggingface, perplexity) — 9 gap-scrapes
+attempted (anthropic confirmed 4 backfills; the other 8 came back clean/empty).
+
+**8 items confirmed, 0 duplicates, 0 rejected as ads/hiring/roundup.** New week heading `## 2026-W52`
+opened in `topics/openai.md`, `topics/anthropic.md`, `topics/huggingface.md`, `topics/perplexity.md`
+(2026-12-21 is ISO week 52, not 51 — first entries of the new week). 8 new artifacts written under
+`artifacts/2026-12-21-*.md`.
+
+**OpenAI — Voyager.** "Introducing OpenAI Voyager" (Dec 21): an early-access program for emerging
+capabilities, first model GPT-Ada, with company-reported gains in chip design (5.0x reference-core
+throughput, GDPx 37.1 vs. Claude Fable 5.2's 15.6), kernel optimization (>30% throughput gain in
+Codex, SemiAnalysis-estimated ~$100M→~$28M hardware-cost drop), forecasting, and physical
+engineering. GPT-Ada sits at Preparedness Framework "Critical" for cybersecurity.
+
+**Anthropic — four Dec 21 items, all backfilled via gap-scrape (TIER-1 fetch had zero fresh
+candidates).** The single biggest day across the whole run: "Introducing Claude Opus 5.6 and
+Claude Sonnet 5.6" (large agentic-coding/vision/tool-use benchmark gains, new Claude Duet agent and
+Claude 3D Builds artifacts, 2x usage limits through Jan 3); "Sharing our current approach to
+aligning Claude" (two technical reports on training/evaluating alignment); "Updating Claude's
+constitution" (v2 — shorter, reframed around role/character, multi-agent-autonomy guidance,
+"corrigibility" retired for "AI collaborator"); "Piloting a speed limit on AI self-improvement"
+(mandatory 14-day capabilities-research pause post-training; cut capabilities-directed compute from
+~12% to ~0.3% for the newest model). The last item is the direct follow-through on the Dec 18
+"Expanding our safeguards on AI research" entry already in this file.
+
+**Hugging Face — two items.** Liquid AI's DFlash2 speculative-decoding drafters for 4-bit LFM3 (up
+to 4.5x faster on phone NPUs, 3.4x on Apple M5 Max laptops, output matching the full model); NVIDIA's
+Isaac-Sim-to-Jetson agentic control demo for Pollen Robotics' Microduck robot (LLM for tool
+selection, VLM for vision, no quantitative results reported, physical-robot follow-up promised).
+
+**Perplexity — Search API upgrade.** "Improving the Perplexity Search API" (Dec 21): full
+crawl-to-serve rebuild, highest average score (73.3% across 12 benchmark groups) and lowest latency
+(130ms median) among compared competitors (Exa, Parallel) at an unchanged $1/1,000-request price.
+Found via anonymous Jina (still no `JINA_API_KEY`; anonymous access keeps working for this source as
+it has the last several runs).
+
+**xAI Jina result again not used.** Same pattern as 2026-12-21: the `x.ai/news` Jina response's
+"Latest updates" section tops out at a Sep 21, 2026 item, older than items this file already has
+captured — internally inconsistent, not trusted for freshness. WebSearch fallback surfaced only an
+unverified EU training-data filing mentioning a "Grok 1.6T" model (Dec 11); not a primary-source
+confirmation, not added.
+
+**Google DeepMind — TRAP persists, no confirmable item.** Same proxy-side gzip quirk as yesterday
+(feed itself healthy). The `deepmind.google/discover/blog` listing surfaced several December-dated
+titles not yet in this file (e.g. "Introducing Gemini Helium"), but the listing gives month-only
+dates with no day precision and mixes entries already captured in `topics/google-deepmind.md` out of
+strict chronological order — per this workflow's "never invent facts" rule, none were added without
+a confirmable date. `blog.google` (where several candidate URLs resolve) remains outside this
+session's network allowlist, as previously logged.
+
+**Linear: UNAVAILABLE again this run — day 121** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again this run too: "Claude Code connected to MCP server
+Linear again with its existing sign-in and was refused. The user needs to sign in."). No issues
+created. Today's 8 items (openai: 1, anthropic: 4, huggingface: 2, perplexity: 1) are fully covered
+in their topics files and 8 new artifacts, and should be backfilled to Linear once reconnected. The
+Anthropic Opus/Sonnet 5.6 release is High priority (major model launch) and the clearest item an
+owner skimming later would want flagged first.
+
+Commit: `news: daily run 2026-12-22 (+8 items, 4 companies fresh, Linear unavailable)`.

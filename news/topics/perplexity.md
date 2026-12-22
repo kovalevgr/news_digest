@@ -4,10 +4,14 @@ aliases:
   - Perplexity AI
 sources:
   - https://www.perplexity.ai/hub/blog
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 MOC page for **Perplexity** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W52
+
+- **2026-12-21** — [Improving the Perplexity Search API](https://www.perplexity.ai/hub/blog/improving-perplexity-search-api) — Perplexity rebuilds its Search API (crawling through serving), reporting the highest average benchmark score (73.3% across 12 groups) and lowest latency (130ms median) among compared competitors at an unchanged $1/1,000-request price. Found via gap-scrape (anonymous Jina — JINA_API_KEY absent).
 
 ## 2026-W51
 
