@@ -1,6 +1,6 @@
 ---
 category: bigtech-eng
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Radar: bigtech-eng
@@ -116,3 +116,5 @@ Appended by the daily routine under weekly headings; format matches topics files
 ## 2026-W52
 
 - **2026-12-21** — [Building a Real-Time Ads Entity Graph](https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371) — Not independently verified beyond the feed's own (empty) summary this run; the feed carried only the title. From the title: a Netflix engineering post on building a real-time entity graph for ads targeting/measurement. LOW fit — ads/entity-resolution systems engineering rather than a core LLM/agent/inference technique; kept for the "how we built X" big-tech-eng beat (same recurring Netflix source as this file's other entries), out of highlight consideration, unverified.
+- **2026-12-22** — [Introducing Autonomous WAF: The attack is in the pattern](https://blog.cloudflare.com/autonomous-waf/) — Per the feed summary: Autonomous WAF watches a zone's traffic behavior over minutes rather than single-request signatures, correlates slow-burn agentic probing campaigns, and recommends a blocking rule — closed beta, an optional Cloudflare WAF feature. MEDIUM fit — a security-ops response to AI-agent traffic rather than a reproducible builder technique; not independently verified beyond the feed's own summary this run (outside today's verification cap) — out of highlight consideration.
+- **2026-12-22** — [Lessons from the front lines: Defending against AI-powered cyber attacks](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/) — Per the feed summary: incident-response calls are up roughly 3,000% since December 1 as attackers increasingly deploy agentic frameworks against non-production sites, APIs and stolen tokens, with a walkthrough of how those attacks unfold and how to block them. MEDIUM fit — a real attacker-behavior data point on AI-agent misuse, adjacent to "big-tech how-we-built-X" rather than a builder technique; not independently verified beyond the feed's own summary this run — out of highlight consideration.

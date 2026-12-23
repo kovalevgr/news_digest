@@ -13426,3 +13426,86 @@ Anthropic Opus/Sonnet 5.6 release is High priority (major model launch) and the 
 owner skimming later would want flagged first.
 
 Commit: `news: daily run 2026-12-22 (+8 items, 4 companies fresh, Linear unavailable)`.
+
+
+## 2026-12-23 05:0x UTC — radar — ok (+14 items, 1 highlight, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-22T03:02:48 UTC` (last successful radar
+run: 2026-12-22). Source-error shapes, all standing/known: `github-ai` and `latent-space`
+tunnel-403'd (hosts not in this session's network allowlist, flagged by the agent proxy at command
+start too); `reddit` HTTP 404 on its combined-subreddit query (standing failure mode, no retry per
+rule); 3 of 7 `youtube` channels (`yt-gpu-mode`, `yt-karpathy`, `yt-umar-jamil`) HTTP 503'd, the
+other 4 came back clean this run (a partial version of the recurring full-sweep 503 pattern).
+38 raw candidates surfaced across 3 categories with signal; 14 confirmed after dedup + triage.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 0 | 0 | - |
+| bigtech-eng | 2 | 2 | `github-ai`/`netflix` tunnel/HTTP-403 (no fresh items from either anyway) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 0 | 0 | `latent-space` tunnel-403 |
+| youtube | 11 | 0 | 3/7 channels HTTP 503 |
+| community | 25 | 12 | `reddit` HTTP 404 |
+| mistral-watch | 0 | 0 | - |
+
+**Cross-run dedup (caught before writing).** `Upload your agent logs to accelerate open-source LLM
+research` (`commontraces.org`, via `hn-trend-llm`, now 932 pts/267 comments) is the exact
+canonical-URL repeat of yesterday's `radar/community.md` entry (2026-12-21, then 579 pts/229
+comments, same still-rising HN thread) — dropped, not re-added. Within `hn-show-rag`, the Apollo-11
+focus-music Show HN also surfaced via `hn-show-ai50`; the libc-string-benchmark Show HN also
+surfaced via `hn-show-mcp`; the vizbin Show HN also surfaced via `hn-show-agents` — each counted
+once before triage, all three then dropped at triage below anyway.
+
+**Triage detail — dropped (pass 1, not a technical builder's content or off-topic for this
+radar).** `hn-show-rag`/`hn-show-mcp`/`hn-show-agents`/`hn-show-ai50` (8 unique Show HN posts
+across the four queries) — none were actually about RAG, MCP, or agents; all keyword false
+positives from the Algolia query strings (a Lisp PID-1 init project, a native macOS Immich app, a
+libc benchmark, a focus-music mixer, an SVG editor, a file-format-recovery tool, an EU stock-price
+API) — dropped as off-topic/consumer-app, not AI content. `yt-mlst`'s 9 items were all sub-60-second
+YouTube "Shorts" quote-clips (no description, no linked episode) spanning neuroscience/philosophy
+asides (brain slicing, physicalism, mirror circuits) alongside a few AI-adjacent titles (Potemkin
+understanding, visual-reasoning shortcuts, RL value functions, hallucination-from-yes/no) — dropped
+the lot: a bare provocative title with zero fetchable substance fails the pass-1 technical bar
+regardless of topic, and 9 near-identical thin items would have blown the day's budget on its own.
+`yt-sentdex`'s "Anthropic Massively Broadens Claude's AI Research Blocks" — a reaction/recap video
+of the Anthropic policy news already covered in today's company-core `topics/anthropic.md` run and
+yesterday's radar highlight (Simon Willison's post) — no new technical content, company-core's
+story not radar's. `yt-latent-space`'s YC-reinvention talk (Jared Friedman) — career/org-strategy
+content, not a technique/benchmark/release. `HKUDS/Vibe-Trading` and `scenario-labs/skills` (GitHub
+trending) — both read as product marketing on inspection (a themed "vibe-coded" trading-agent
+wiki page, a skills-marketplace promo page), dropped per pass 1.
+
+**Verified substance (5 checked this run).** `huggingface.co/papers/2612.36998` ("Looping Can
+Improve LLM Self-Assessment," WebFetch) — confirmed real, with concrete calibration numbers across
+six benchmarks and a linked code repo, not an abstract-only placeholder. `huggingface.co/spaces/
+OpenEvals/local-llm-leaderboard` (WebFetch) — inconclusive: the Space's static-SDK shell returned
+only title/org/like-count, no README or benchmarked-model list surfaced. `commontraces.org`,
+`tufalabs.ai`, `www.xda-developers.com` — all three WebFetch DNS failures (outside this session's
+network allowlist) with a curl retry that each tunnel-403'd instead; `commontraces.org` turned out
+moot (cross-run dup, see above), the other two stay unverified (kept on title/lobsters-score only).
+
+**Highlights (1).** ⭐ **"Looping Can Improve LLM Self-Assessment"** (`radar/community.md`) — the
+only survivor clearing both the HIGH-fit bar (direct hit on "Evals in practice" + "Reproducible
+techniques WITH CODE") and verification this run; a cheap, concrete calibration lever (looping
+beats longer explicit reasoning for cost-per-ECE-point) with code at `github.com/ShiyuNee/LoopConf`.
+Only 1 pick today (not the usual 2-3) — `tufalabs.ai`'s compression piece and the Pangram-detector
+write-up both read as plausible HIGH-fit "reproducible technique" candidates by title, but both
+stayed unverified (`tufalabs.ai`/`www.xda-developers.com` outside the network allowlist) and the
+workflow's own rule keeps an unverified candidate out of highlight consideration regardless of
+score; no other survivor cleared the bar today.
+
+**Linear: UNAVAILABLE again this run — day 121** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again this run too: "Claude Code connected to MCP server
+Linear again with its existing sign-in and was refused. The user needs to sign in."). No
+review-queue cards created; today's 14 items (1 ⭐) are fully covered across `radar/bigtech-eng.md`
+and `radar/community.md`, and should be backfilled to Linear once reconnected. The LoopConf
+self-assessment paper is the one item here an owner skimming later would most want flagged. No push
+notification sent this run: the Linear gap is a standing, repeatedly-flagged condition (logged in
+every run since 2026-08-24), and nothing else today crosses the bar for an unprompted interruption
+— a single verified HIGH-fit highlight on a quiet day, with everything else either dropped at
+triage or kept unverified pending a wider network allowlist.
+
+Commit: `news: radar run 2026-12-23 (+14 items, 1 highlight, Linear unavailable)`.
