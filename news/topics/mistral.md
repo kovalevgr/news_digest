@@ -4,10 +4,14 @@ aliases:
   - Mistral
 sources:
   - https://mistral.ai/rss.xml
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 MOC page for **Mistral AI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W52
+
+- **2026-12-22** — [Mistral Discovery: Frontier AI in the hands of scientists](https://mistral.ai/news/mistral-discovery/) — Mistral launches a new research team pairing scientists with open frontier models (physics/chemistry/materials), plus two new open-weight reasoning models (Mistral 5 Flash, Nano) claimed to lead open-weight models on physics/math benchmarks.
 
 ## 2026-W51
 

@@ -13509,3 +13509,33 @@ every run since 2026-08-24), and nothing else today crosses the bar for an unpro
 triage or kept unverified pending a wider network allowlist.
 
 Commit: `news: radar run 2026-12-23 (+14 items, 1 highlight, Linear unavailable)`.
+
+## 2026-12-23 06:0x UTC — daily — ok
+
+Window since `2026-12-22T04:01:43 UTC` (last successful daily run: 2026-12-22 06:0x UTC; ~26h window).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss | 1 | - | - |
+| anthropic | fetch | 0 | fetch | latest posts (Opus/Sonnet 5.6, aligning Claude, constitution, speed limit) all 2026-12-21, predate window |
+| google-deepmind | rss | 1 | - | - |
+| google-research | rss | 1 | - | - |
+| microsoft | rss, websearch | 0 | websearch | no in-window post with confirmed URL (search indexes stale/undated) |
+| nvidia | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Dec 8/7/3 |
+| xai | jina | 0 | jina | x.ai/news now redirects to spacexsi.com/news (standing xAI/SpaceX branding, see note below); newest listed posts Sep–Oct 2026, long predate window |
+| mistral | rss | 1 | - | - |
+| huggingface | rss, websearch | 0 | websearch | no in-window post with confirmed URL; closest candidate (Dec 16 "Memo Series") predates window and is thinly sourced |
+| cursor | rss, websearch | 0 | websearch | no in-window changelog entry confirmed |
+| perplexity | websearch | 0 | websearch | no JINA_API_KEY set, skipped straight to WebSearch per CLAUDE.md; closest candidate (Dec 17 "Perplexity for Engineering") predates window |
+
+Totals: 4 items, 4 companies fresh, 0 errors (7 gap-scrapes attempted, all empty in-window).
+
+**New items.** `openai` — "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra" (GPT-6.3 Astra model update: financial-reasoning gains, new financial search index, Company Screeners, Office cross-app continuity; partners BBVA/Evercore/Millennium/Cantor Fitzgerald/a16z). `google-deepmind` — "Bringing real-time security oversight to AI agents" (code-first action-level oversight agent for agentic workflows, Allow/Ask/Deny verdicts; 4x/~3x/2x attack-reduction figures across three eval setups; rolling out in Antigravity + Gemini app). `google-research` — "Embedding-free topic discovery in Google Shopping" (CLIOPE: LLM-only taxonomy discovery with DP guarantees, no vector embeddings; powers Merchant Center "AI insights"; post itself has no quantitative results, defers to two linked arXiv papers). `mistral` — "Mistral Discovery: Frontier AI in the hands of scientists" (new research team + two open-weight reasoning models, Mistral 5 Flash/Nano, claimed-leading on physics/math benchmarks — self-reported numbers, IMO/Putnam judged by an independent frontier model). All four confirmed as genuine company announcements (not ads/hiring/roundups), one artifact each, carrying source URLs.
+
+**xAI branding note (not a news item — no confirmable dated post in window).** `x.ai/news` now redirects to `spacexsi.com/news`, titled "News: Research, Product & Company Updates | SpaceX Super Intelligence" — consistent with the "xAI joins SpaceX" item already captured in `topics/xai.md` (dated Feb 2, 2026), not a new event. Flagging only because the redirect target changed from previous runs; no action taken, no item added (no dated post this run).
+
+**Gap-scrape ladder (7 companies, 0 found).** `anthropic` (WebFetch) — all four visible posts dated 2026-12-21, already captured last run, predate this run's window. `xai` (Jina via curl) — see branding note above; newest dated items Sep–Oct 2026. `microsoft`/`nvidia`/`huggingface`/`cursor`/`perplexity` (no fetch/jina tier configured for these in `sources.json`, or Jina known-blocked without a key per CLAUDE.md for perplexity) — went straight to WebSearch; none returned a confirmable, dated, in-window post on the company's own domain. One fallback attempt per company, no loops, per workflow rule.
+
+**Linear: UNAVAILABLE again this run — day 122** (standing since 2026-08-24; reconnect attempt via calling the server by name was refused again this run too: "Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No issues created. Today's 4 items (openai: 1, google-deepmind: 1, google-research: 1, mistral: 1) are fully covered in their topics files and 4 new artifacts, and should be backfilled to Linear once reconnected. No single item here rises to the level of an unprompted push notification on its own (steady cadence of company-blog posts, nothing safety-critical or breaking); the standing Linear gap is reported here per the daily routine, not pushed.
+
+Commit: `news: daily run 2026-12-23 (+4 items, 4 companies fresh, Linear unavailable)`.

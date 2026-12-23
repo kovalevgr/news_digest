@@ -5,10 +5,14 @@ aliases:
   - Gemini
 sources:
   - https://deepmind.google/blog/rss.xml
-updated: 2026-12-17
+updated: 2026-12-23
 ---
 
 MOC page for **Google DeepMind** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W52
+
+- **2026-12-22** — [Bringing real-time security oversight to AI agents](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents) — DeepMind launches a built-in security oversight agent that screens each AI-agent action before execution against prompt-injection/misuse; 4x fewer successful attacks than an AI-only monitor, rolling out in Google Antigravity and the Gemini app.
 
 ## 2026-W51
 

@@ -4,13 +4,14 @@ aliases:
   - Open AI
 sources:
   - https://openai.com/news/rss.xml
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 MOC page for **OpenAI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W52
 
+- **2026-12-22** — [The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra](https://openai.com/index/chatgpt-financial-services-updates) — OpenAI updates ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, a dedicated financial search index, Company Screeners, and new data/tool partnerships (LSEG, Grata, S&P Global, Datasite).
 - **2026-12-21** — [Introducing OpenAI Voyager](https://openai.com/index/voyager) — OpenAI launches Voyager, an early-access program giving select companies and research organizations access to its most advanced emerging capabilities via a new model, GPT-Ada; reported gains in chip design (5.0x reference-core throughput), kernel optimization (>30% in Codex), forecasting, and physical engineering.
 
 ## 2026-W51

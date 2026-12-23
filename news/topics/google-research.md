@@ -4,10 +4,14 @@ aliases:
   - Google AI
 sources:
   - https://research.google/blog/rss/
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 MOC page for **Google Research** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W52
+
+- **2026-12-22** — [Embedding-free topic discovery in Google Shopping](https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/) — Google Research introduces CLIOPE, an LLM-driven topic-discovery framework with differential-privacy guarantees that skips vector embeddings entirely; now powering "AI insights" in Google Merchant Center.
 
 ## 2026-W51
 
