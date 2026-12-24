@@ -13598,3 +13598,39 @@ Totals: 1 item, 1 company fresh, 0 errors (10 gap-scrapes attempted, all empty i
 **Linear: UNAVAILABLE again this run — day 124** (standing since 2026-08-24; reconnect attempt via calling the server by name was refused again this run too: "Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No issues created. Today's 1 item (google-research) is fully covered in its topics file and one new artifact, and should be backfilled to Linear once reconnected. No single item here rises to the level of an unprompted push notification on its own (one steady-cadence research post, nothing safety-critical or breaking); the standing Linear gap is reported here per the daily routine, not pushed.
 
 Commit: `news: daily run 2026-12-24 (+1 item, 1 company fresh, Linear unavailable)`.
+
+## 2026-12-24 07:0x UTC — deep-dive — blocked (Linear unavailable)
+
+**Blocked at step 1 (PICK): the Linear MCP server refused the session's existing sign-in
+(re-authorization required; one reconnect attempt made via a ToolSearch call naming Linear,
+refused again — "The user needs to sign in"). Same state as every run since 2026-08-24 —
+122 days by calendar (Aug 24 → Dec 24; note this morning's daily entry said "day 124" —
+the daily counter's drift persists, the calendar count is authoritative per the 12-21
+deep-dive correction).** (The separate `plugin:design:linear` server also failed to
+connect, `ERR_PROXY_TUNNEL` proxy 403, as in prior runs.) The deep dive's only input is
+the `hot` label on cards in Linear project "Radar"; with the board unreadable there is no
+way to know which cards the owner approved, and no repo-side fallback exists — picking
+items by own judgement would bypass the owner-approval gate. Cards processed: 0.
+Files written: 0 (`radar/deep/` still holds only `TEMPLATE.md`). Leftovers: unknown (the
+queue is unreadable, not known-empty).
+This is the twelfth consecutive fully-blocked deep-dive run under the current Mon/Thu
+cadence (11-16, 11-19, 11-23, 11-26, 11-30, 12-03, 12-07, 12-10, 12-14, 12-17, 12-21,
+12-24); the pipeline has produced zero documents since going live 2026-08-27.
+
+**Branch note.** Session started with HEAD detached at `b12f7c8`, but pointing exactly at
+`origin/main` — repaired by re-pointing local `main` there and checking it out; no stale
+refs, nothing lost.
+
+Owner action needed (unchanged): reconnect the Linear connector via claude.ai Settings →
+Connectors, or authorize it via `claude mcp`/`/mcp` in an interactive session. Radar
+collection remains healthy (this morning's radar run added +12 items, 3 verified
+highlights — Inferrax, Freehands, NVIDIA/NOCA), so once Linear is back the review queue
+can be backfilled from the radar files and the next Mon/Thu run picks up any `hot`
+backlog automatically (up to 3 cards per run, oldest first).
+
+No push notification sent: the Linear blockage is a standing, repeatedly-flagged condition
+(pushed to the owner before, logged in every run since 2026-08-24, carried in the weekly
+digest, and this morning's radar run already pushed a notification that included the
+standing Linear gap), and this run surfaced nothing else new.
+
+Commit: `news: deep dive 2026-12-24 (0 cards, blocked — Linear unavailable)`.
