@@ -4,13 +4,14 @@ aliases:
   - Google AI
 sources:
   - https://research.google/blog/rss/
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 MOC page for **Google Research** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W52
 
+- **2026-12-23** — [Transforming raw NMR spectra into precise molecular structures](https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/) — Google Research introduces a scientist-guided multi-agent system (built on Gemini 4 Argon + NMRNet) that infers molecular 2D/3D structure from experimental NMR data, reaching 95% top-1 / 100% top-3 exact match on 20 curated NMRBank problems — roughly double the single-agent baseline.
 - **2026-12-22** — [Embedding-free topic discovery in Google Shopping](https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/) — Google Research introduces CLIOPE, an LLM-driven topic-discovery framework with differential-privacy guarantees that skips vector embeddings entirely; now powering "AI insights" in Google Merchant Center.
 
 ## 2026-W51

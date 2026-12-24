@@ -13570,3 +13570,31 @@ Totals: 37 raw candidates, 12 confirmed, 7 source errors (no gap-scrape ladder f
 **Push notification: sent this run.** Three verified, independently-reproducible HIGH-fit highlights in one day (Inferrax, Freehands, NOCA) is well above the recent daily norm (the last several runs landed 1–2, often unverified) — worth surfacing now rather than waiting for the owner to open the files, on top of the standing (now day-123) Linear gap.
 
 Commit: `news: radar run 2026-12-24 (+12 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-24 06:0x UTC — daily — ok
+
+Window since `2026-12-23T04:01:27 UTC` (last successful daily run: 2026-12-23 06:0x UTC; ~26h window).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss, websearch | 0 | websearch | no in-window post confirmed beyond Dec 21 Voyager/GPT-Ada item already captured |
+| anthropic | fetch | 0 | fetch | all visible posts still dated 2026-12-21, already captured; a "December 24, 2026" label above the Opus/Sonnet 5.6 entry carries no title/URL of its own — a date header, not a new item |
+| google-deepmind | rss, websearch | 0 | websearch | no in-window post with confirmed URL (search returned stale/undated cache) |
+| google-research | rss | 1 | - | - |
+| microsoft | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Dec 23 is a wp-json fragment, not a dated blog post |
+| nvidia | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Dec 10 |
+| xai | jina | 0 | jina | x.ai/news redirects to spacexsi.com/news (standing branding); newest listed items long predate window |
+| mistral | rss, websearch | 0 | websearch | no in-window post with confirmed URL; search returned only older items (May/Oct 2026) |
+| huggingface | rss, websearch | 0 | websearch | no in-window post with confirmed URL; closest candidate (Dec 16 "Memo Series") already predates window from prior runs |
+| cursor | rss, websearch | 0 | websearch | no in-window changelog entry confirmed; latest confirmable Dec 7, already captured |
+| perplexity | jina | 0 | jina | anonymous Jina worked cleanly this run (no 403) — page shows only Dec 21/18/17/Nov 18 items, all already captured; no new post in window |
+
+Totals: 1 item, 1 company fresh, 0 errors (10 gap-scrapes attempted, all empty in-window).
+
+**New item.** `google-research` — "Transforming raw NMR spectra into precise molecular structures" (scientist-guided multi-agent system, built on Gemini 4 Argon + the open NMRNet/Uni-Mol spectral simulator + chemistry-validity rule checks, infers molecular 2D/3D structure straight from experimental NMR data; 95% top-1 / 100% top-3 exact match on 20 curated NMRBank problems, ~2x the single-agent Gemini 4 Argon baseline, beating GPT-6-Astra/Gemini 4 Carbon/Claude Opus 5.5/Gemini 4 Neon on the same set per the post's bar chart). Confirmed as a genuine research announcement (not an ad/hiring/roundup), one artifact written, source URL carried.
+
+**Gap-scrape ladder (10 companies, 0 found).** `anthropic` (WebFetch) — same four Dec 21 posts as yesterday; the page's "December 24, 2026" label has no post attached, noted but not treated as an item. `xai` (Jina via curl) — redirect target unchanged, newest items long predate window. `perplexity` (Jina via curl) — notably, anonymous Jina did NOT 403 this run (contrast with the standing JINA_API_KEY-needed note in CLAUDE.md); still zero new items, nothing to backfill. `openai`/`google-deepmind`/`microsoft`/`nvidia`/`mistral`/`huggingface`/`cursor` (no fetch/jina tier in `sources.json`) — went straight to WebSearch; none returned a confirmable, dated, in-window post on the company's own domain. One fallback attempt per company, no loops, per workflow rule.
+
+**Linear: UNAVAILABLE again this run — day 124** (standing since 2026-08-24; reconnect attempt via calling the server by name was refused again this run too: "Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No issues created. Today's 1 item (google-research) is fully covered in its topics file and one new artifact, and should be backfilled to Linear once reconnected. No single item here rises to the level of an unprompted push notification on its own (one steady-cadence research post, nothing safety-critical or breaking); the standing Linear gap is reported here per the daily routine, not pushed.
+
+Commit: `news: daily run 2026-12-24 (+1 item, 1 company fresh, Linear unavailable)`.

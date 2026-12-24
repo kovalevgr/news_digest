@@ -5,25 +5,25 @@
     "last_run": "2026-08-08T16:27:06.940454+00:00"
   },
   "https://cursor.com/changelog/rss.xml": {
-    "last_run": "2026-12-23T06:01:43.118768+00:00"
+    "last_run": "2026-12-24T06:01:37.492616+00:00"
   },
   "https://deepmind.google/blog/rss.xml": {
-    "etag": "\"TQpx1A\"",
+    "etag": "\"N8JNAQ\"",
     "last_modified": "Wed, 28 Oct 2026 17:00:58 GMT",
-    "last_run": "2026-12-23T06:01:43.118768+00:00"
+    "last_run": "2026-12-24T06:01:37.492616+00:00"
   },
   "https://developer.nvidia.com/blog/feed": {
     "etag": "\"b96bfe2ecf0662859c6cf932db9eb979\"",
     "last_modified": "Mon, 21 Dec 2026 21:03:59 GMT",
-    "last_run": "2026-12-23T06:01:43.118768+00:00"
+    "last_run": "2026-12-24T06:01:37.492616+00:00"
   },
   "https://huggingface.co/blog/feed.xml": {
     "etag": "W/\"7ab6-uNwIQk9yXLaP4w7f+q0san3cZSQ\"",
-    "last_run": "2026-12-23T06:01:43.118768+00:00"
+    "last_run": "2026-12-24T06:01:37.492616+00:00"
   },
   "https://mistral.ai/rss.xml": {
     "etag": "W/\"2aa5d19821b457254c38834e29f5df79-ssl\"",
-    "last_run": "2026-12-23T06:01:43.118768+00:00"
+    "last_run": "2026-12-24T06:01:37.492616+00:00"
   },
   "https://news.microsoft.com/source/feed/": {
     "etag": "W/\"76d6f012764bed16bc53f3ae441962f1\"",
@@ -31,15 +31,15 @@
     "last_run": "2026-08-08T16:27:06.940454+00:00"
   },
   "https://openai.com/news/rss.xml": {
-    "last_run": "2026-12-23T06:01:43.118768+00:00"
+    "last_run": "2026-12-24T06:01:37.492616+00:00"
   },
   "https://research.google/blog/rss/": {
-    "last_modified": "Tue, 22 Dec 2026 15:57:40 GMT",
-    "last_run": "2026-12-23T06:01:43.118768+00:00"
+    "last_modified": "Wed, 23 Dec 2026 15:21:10 GMT",
+    "last_run": "2026-12-24T06:01:37.492616+00:00"
   },
   "https://www.microsoft.com/en-us/research/feed/": {
-    "etag": "\"f78b27ef0a6c213fb8eeb3e8dec8fc42\"",
-    "last_modified": "Wed, 23 Dec 2026 05:47:11 GMT",
-    "last_run": "2026-12-23T06:01:43.118768+00:00"
+    "etag": "\"9175ce32579bd58872ea26398f36bfb1\"",
+    "last_modified": "Thu, 24 Dec 2026 01:36:54 GMT",
+    "last_run": "2026-12-24T06:01:37.492616+00:00"
   }
 }
