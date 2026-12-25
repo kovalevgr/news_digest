@@ -13669,3 +13669,31 @@ Totals: 16 raw candidates, 9 confirmed, 10 source errors (no gap-scrape ladder f
 **Push notification: not sent.** A quiet day (1 highlight, routine volume) on top of an already-reported standing Linear gap — nothing new here rises to push-worthy on its own.
 
 Commit: `news: radar run 2026-12-25 (+9 items, 1 highlight, Linear unavailable)`.
+
+## 2026-12-25 06:0x UTC — daily — ok (0 items, Linear unavailable)
+
+Window since `2026-12-24T04:01:22 UTC` (last successful daily run: 2026-12-24 06:0x UTC; ~26h window).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Dec 22 ("GPT-6.3 Astra" ChatGPT Financial Services update), already captured |
+| anthropic | fetch | 0 | fetch | all visible posts still dated 2026-12-21, already captured; page shows a bare "December 25, 2026" date heading with no title/URL attached — noted, not treated as an item |
+| google-deepmind | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Dec 22 (security-oversight-agent post), already captured; search returned only stale Sep/May cache |
+| google-research | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Dec 23 (NMR-spectra post), already captured; search surfaced only pre-window items (Dec 15 year-in-review, Dec 4 "Commitment tuning", Dec 3 MedGemma 2) |
+| microsoft | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Nov 16 ("TokenEconomizer"), well outside window |
+| nvidia | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Dec 10 |
+| xai | jina | 0 | jina | anonymous Jina blocked this run (401 AuthenticationRequiredError, "blocked from performing anonymous queries" — same root cause as the usual 403 AbuseAlleviation: no JINA_API_KEY) |
+| mistral | rss, websearch | 0 | websearch | no in-window post with confirmed URL; search returned only stale items (June 2026 and earlier) |
+| huggingface | rss, websearch | 0 | websearch | no in-window post with confirmed URL; closest candidate (Dec 16 "Memo Series") already predates window from prior runs |
+| cursor | rss, websearch | 0 | websearch | no in-window changelog entry confirmed; latest confirmable Dec 7, already captured |
+| perplexity | websearch | 0 | websearch | no JINA_API_KEY set, skipped straight to WebSearch per CLAUDE.md; closest candidate (Dec 17 "Perplexity for Engineering", third-party report not Perplexity's own blog) predates window and isn't a primary-source hit anyway |
+
+Totals: 0 items, 0 companies fresh, 0 errors (11 gap-scrapes attempted — all 11 companies had zero TIER-1 candidates — all empty in-window).
+
+**Gap-scrape ladder (11 companies, 0 found).** Every tracked company returned zero fresh TIER-1 candidates from `fetch_feeds.py` this run (several via HTTP 304 not-modified: nvidia, mistral, huggingface), so all 11 went through the ladder. `anthropic` (WebFetch) and `xai` (Jina via curl, blocked) got their configured tier; the other 9 (rss-only in `sources.json`, no fetch/jina tier) went straight to WebSearch per the gap-scrape rule. None produced a confirmable, dated, in-window post on the company's own domain — a quiet holiday-week day across the board. One fallback attempt per company, no loops, per workflow rule.
+
+**Linear: UNAVAILABLE again this run — day 123 by calendar** (standing since 2026-08-24; reconnect attempt via calling the server by name was refused again this run too: "Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No issues to create or backfill — zero new items this run.
+
+**Push notification: not sent.** A fully quiet day (0 new items across all 11 companies) on top of an already-repeatedly-reported standing Linear gap — nothing here is push-worthy; this morning's radar run already carried the day's one piece of actual news (Neutrino-2 highlight) and the standing Linear status.
+
+Commit: `news: daily run 2026-12-25 (+0 items, 0 companies fresh, Linear unavailable)`.
