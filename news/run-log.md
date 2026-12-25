@@ -13634,3 +13634,38 @@ digest, and this morning's radar run already pushed a notification that included
 standing Linear gap), and this run surfaced nothing else new.
 
 Commit: `news: deep dive 2026-12-24 (0 cards, blocked — Linear unavailable)`.
+
+## 2026-12-25 05:0x UTC — radar — ok (+9 items, 1 highlight, Linear unavailable)
+
+Window since `2026-12-24T03:02:55 UTC` (last successful radar run: 2026-12-24 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 1 | 1 | - |
+| bigtech-eng | 0 | 0 | 1 (`github-ai` feed: tunnel-403, host not in this session's allowlist) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 0 | 0 | 1 (`latent-space` feed: tunnel-403, host not in this session's allowlist) |
+| youtube | 0 | 0 | 7 (all channels: HTTP 503) |
+| community | 15 | 8 | 1 (`reddit`: HTTP 404) |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 16 raw candidates, 9 confirmed, 10 source errors (no gap-scrape ladder for radar sources, per workflow — all logged and skipped, no retries). A quiet day overall: most of the day's raw-candidate volume (15 of 16) sat in `community`, and most of that collapsed on dedup/pass-1.
+
+**Dedup catch.** `erfanzar/inferrex` (Inferrax) resurfaced today via the `hn-trend-llm` query (same GitHub URL already captured 2026-12-23 under `hn-show-*`, with yesterday's ⭐ highlight entry in `radar/community.md`) — confirmed duplicate by canonical-URL match against the target file, not re-added, no second highlight.
+
+**Triage detail — dropped.** The `hn-show-*` queries again threw up cross-query keyword false-positives with no real AI/ML content, all consumer apps or games: "Show HN: Cubicles" (a tile-matching web game, "built thanks to AI" only as a build-tool mention; matched both `hn-show-ai50` and `hn-show-rag`), "Show HN: Wikimile" (a Wikipedia/geolocation game; matched both `hn-show-rag` and `hn-show-mcp`), "Show HN: Rarewords" (a vocabulary game; matched `hn-show-rag`) — none clear the pass-1 technical bar. `Roh29/qwen-image-21-uncensored` (HF trending Spaces) dropped as a low-quality/NSFW-adjacent trending demo riding the image-gen trending charts rather than a genuine technical signal.
+
+**Triage detail — kept, with notes.** `ianchitdas/Jade` (HN Show, `hn-show-agents`) recurred from yesterday's drop list (12-24 dropped it sight-unseen as "a thin note-app pitch"); today's `git clone --depth 1` README read shows a real, substantial local-first Markdown app (Tauri/Rust/React/CodeMirror 6) — but its own roadmap explicitly defers all AI/agent functionality to Phases 3-4, so the HN title's agent angle isn't delivered yet. Kept as a regular item, not a highlight. `[Show HN: Tracking HN sentiment on AI labs and their models]` (487 pts) — its own domain, `www.adriankrebs.ch`, does not resolve from this session's network (outside the allowlist); kept on title/points only, unverified. Three HF daily papers (`Organizational AGI`, `PixRenderer`, `MoRA-World`) and two HF trending models/one trending Space (`tencent/Hy4.1-flash`, `FermionResearch/Neutrino-2`, `neuphonic/neutts-mini-1`) all got a WebFetch pass for concrete numbers; two (`PixRenderer`, `Organizational AGI`) sit in `interests.md`'s explicit LOW buckets (video-gen; no-code academic paper) despite real substance, kept for radar-file strength per the "still worthy if technically strong" rule.
+
+**Verified substance (1 highlight candidate checked this run — a light day for strong candidates).** `FermionResearch/Neutrino-2` (WebFetch, model card) — confirmed real: a third-party 10.87× compression of Thinking Machines Lab's Inkling-2-Mini to 4.80GB, 98.8% accuracy retention across nine benchmarks (86.97% vs. 88.01%), 100+ tok/s on a fanless M5 MacBook Air and 2,073 tok/s at batch 288 on one H100 — a direct, reproducible "runs on my hardware" story with numbers, not a bare trending-chart entry.
+
+**Highlights (1).** ⭐ **Neutrino-2** (`FermionResearch/Neutrino-2`, `radar/community.md`) — today's only pick: a compression/distillation result squarely in "Local/self-hosted models... runs on my hardware," with concrete before/after accuracy and throughput numbers. No second or third highlight today — the day's other strong-looking items (`tencent/Hy4.1-flash`, `Organizational AGI`) stayed MEDIUM/LOW on the owner-fit lens (large-model release without a hardware story; no-code position paper) rather than highlight-grade.
+
+**Linear: UNAVAILABLE again this run — day 123** (standing since 2026-08-24; reconnect attempt via calling the server by name was refused again this run too: "Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No review-queue cards created; today's 9 items (1 ⭐) are fully covered across `radar/oss-ml-systems.md` and `radar/community.md`, and should be backfilled to Linear once reconnected.
+
+**Push notification: not sent.** A quiet day (1 highlight, routine volume) on top of an already-reported standing Linear gap — nothing new here rises to push-worthy on its own.
+
+Commit: `news: radar run 2026-12-25 (+9 items, 1 highlight, Linear unavailable)`.

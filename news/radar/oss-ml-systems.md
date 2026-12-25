@@ -1,6 +1,6 @@
 ---
 category: oss-ml-systems
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Radar: oss-ml-systems
@@ -199,3 +199,4 @@ Appended by the daily routine under weekly headings; format matches topics files
 
 - **2026-12-21** — [Customizing PyTorch Linux Wheels for Managed Software Stacks](https://pytorch.org/blog/customizing-pytorch-linux-wheels-for-managed-software-stacks/) — Not independently verified beyond the feed's own summary this run (outside today's verification cap). Per the summary: PyTorch adds a user-provided hook for customizing runtime-dependency packaging in downstream Linux wheels, letting distributors with independently managed accelerator software stacks bundle selected libraries instead of PyTorch's own defaults. LOW-MEDIUM fit — packaging/build-infra engineering adjacent to "Local/self-hosted models" rather than a modeling technique; out of highlight consideration, unverified.
 - **2026-12-23** — [Optimizing DeepSeek-V4.1-Flash on H200 with SGLang PD Disaggregation — Part II](https://lmsys.org/blog/2026-12-23-deepseek-v41-flash-h200-1p1d) — Verified via WebFetch: SGLang prefill/decode disaggregation tuning for DeepSeek-V4.1-Flash on 8×H200 (4 prefill/4 decode) — tail CUDA graphs, an FP8 decode indexer, MegaMoE/MegaMHC kernel fusion, KV-transfer overlap. Final config cuts mean end-to-end latency 21.05–24.12% across four workloads at a 0.93 cache hit rate; a two-host replay cuts mean time-to-first-token 4.80%. MEDIUM-HIGH fit — "GPU/kernel engineering" + inference-serving cost/perf, concrete reproducible numbers — out of highlight consideration (infra-tuning writeup, not a new tool/technique the owner would run directly).
+- **2026-12-25** — [vllm release v0.36.0](https://github.com/vllm-project/vllm/releases/tag/v0.36.0) — Verified via `git clone --depth 1` (tag commit): the latest commit on the tag is a CI/infra change mirroring release images to the Hugging Face container registry (#71253); no feature-level release-note text available at fetch time. MEDIUM-LOW fit — vLLM is a dedicated special-watch source, but this bump's visible change is infra-only — out of highlight consideration.
