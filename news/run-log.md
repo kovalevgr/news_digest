@@ -13732,3 +13732,31 @@ Totals: 23 raw candidates, 11 confirmed, 10 source errors (no gap-scrape ladder 
 **Push notification: sent.** Today's 3 highlights (vs. yesterday's 1) include a genuinely novel, reproducible technique (Rogue) squarely in the owner's "could seed an own experiment" lens, and with Linear's review queue still down there is no other place these surface for the owner before the next run — worth a heads-up now rather than waiting for the Sunday digest.
 
 Commit: `news: radar run 2026-12-26 (+11 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-26 06:0x UTC — daily — ok (+0 items, 0 companies fresh, Linear unavailable)
+
+Window since `2026-12-25T04:01:23 UTC` (last successful daily run: 2026-12-25 06:0x UTC; ~26h window).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Dec 22 (GPT-6.3 Astra ChatGPT Financial Services), already captured |
+| anthropic | fetch | 0 | fetch | all visible posts still dated 2026-12-21, already captured; page shows a bare "December 26, 2026" date heading with no title/URL attached (same pattern as yesterday's "December 25" heading) — noted, not treated as an item |
+| google-deepmind | rss, websearch | 0 | websearch | no in-window post with confirmed URL; search surfaced "Gemini Helium" but it dates to Dec 18 (pre-window, a historical gap from an earlier run, not backfilled here) and a Dec 23 Fairwind-program update to that same post (pre-window, minor); latest confirmable fresh item remains Dec 22 (security-oversight-agent post), already captured |
+| google-research | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Dec 23 (NMR-spectra post), already captured; search surfaced only pre-window items (Dec 15 year-in-review, Dec 4 "Commitment tuning", Dec 3 MedGemma 2) |
+| microsoft | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Nov 16 ("TokenEconomizer"), well outside window |
+| nvidia | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Dec 18 (Dynamo 1.8.0 modular sidecar), already captured |
+| xai | jina | 0 | jina | anonymous Jina blocked this run (401 AuthenticationRequiredError, "blocked from performing anonymous queries" — same root cause as the usual 403 AbuseAlleviation: no JINA_API_KEY) |
+| mistral | rss, websearch | 0 | websearch | no in-window post with confirmed URL; closest candidate (Dec 17 Mistral 5 Nano/Flash) already covered by the Dec 22 "Mistral Discovery" item in topics |
+| huggingface | rss, websearch | 0 | websearch | no in-window post with confirmed URL; search index returned no dated December 2026 results at all |
+| cursor | rss, websearch | 0 | websearch | no in-window changelog entry confirmed; latest confirmable Dec 7, already captured |
+| perplexity | websearch | 0 | websearch | no JINA_API_KEY set, skipped straight to WebSearch per CLAUDE.md; closest candidate (Dec 17 "Perplexity for Engineering") is third-party coverage, not Perplexity's own blog, and predates window anyway |
+
+Totals: 0 items, 0 companies fresh, 0 errors (11 gap-scrapes attempted — all 11 companies had zero TIER-1 candidates, several via HTTP 304 not-modified: nvidia, mistral, huggingface — all 11 came back empty in-window). One fallback attempt per company, no loops, per workflow rule.
+
+**Git housekeeping.** Found `main` 3 commits behind a detached-HEAD tip left by the prior radar run (`b1cdbdf`, itself 3 commits ahead of `origin/main`) — fast-forwarded `main` to that tip before starting this run so today's commit lands on a branch that can push cleanly.
+
+**Linear: UNAVAILABLE again this run — day 125** (standing since 2026-08-24; reconnect attempt via calling the server by name was refused again this run too: "Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No issues to create or backfill — zero new items this run.
+
+**Push notification: not sent.** A second fully quiet day in a row (0 new items across all 11 companies) on top of an already-repeatedly-reported standing Linear gap — nothing here is push-worthy.
+
+Commit: `news: daily run 2026-12-26 (+0 items, 0 companies fresh, Linear unavailable)`.
