@@ -13697,3 +13697,38 @@ Totals: 0 items, 0 companies fresh, 0 errors (11 gap-scrapes attempted — all 1
 **Push notification: not sent.** A fully quiet day (0 new items across all 11 companies) on top of an already-repeatedly-reported standing Linear gap — nothing here is push-worthy; this morning's radar run already carried the day's one piece of actual news (Neutrino-2 highlight) and the standing Linear status.
 
 Commit: `news: daily run 2026-12-25 (+0 items, 0 companies fresh, Linear unavailable)`.
+
+## 2026-12-26 05:0x UTC — radar — ok (+11 items, 3 highlights, Linear unavailable)
+
+Window since `2026-12-25T03:02:47 UTC` (last successful radar run: 2026-12-25 05:0x UTC).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 0 | 0 | - |
+| bigtech-eng | 0 | 0 | 1 (`github-ai` feed: tunnel-403, host not in this session's allowlist) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 1 | 0 | 1 (`latent-space` feed: tunnel-403, host not in this session's allowlist) |
+| youtube | 0 | 0 | 7 (all channels: HTTP 503) |
+| community | 22 | 11 | 1 (`reddit`: HTTP 429) |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 23 raw candidates, 11 confirmed, 10 source errors (no gap-scrape ladder for radar sources, per workflow — all logged and skipped, no retries). A busier community day — the `hn-show-*` queries again threw a wide net of cross-query duplicates, and `github-trending` turned up three distinct, substantial agent-engineering repos in one run.
+
+**Triage detail — dropped (pass 1, not real technical/engineering content).** `eugeneyan` (`practitioner-blogs`) published "2026 Year in Review" — a personal reflection post (new job, apartment), no technical content; dropped despite the source's usual strength. Consumer-app/game survivors off the `hn-show-*` queries, none clearing the technical bar: "Show HN: Open-source Pixel Art games harness" (cross-matched `hn-show-ai50`+`hn-show-rag`, a Rust/Lua game engine with only an incidental AI-moderation mention), "Show HN: Rejigged" (a LEGO Technic design generator — hobby project, Opus-assisted but not itself an AI technique), "Show HN: Swift Native" (a Swift-on-Android UI framework PoC, "inspired by" an agent-built project but not about agents itself), "Show HN: Wikimile" (cross-matched `hn-show-rag`+`hn-show-mcp`, a Wikipedia geocaching game, no real AI content) and "Show HN: Microsprite" (`hn-show-mcp`; a pixel-art editor whose MCP export is incidental, not an agent-tool story). `nextlevelbuilder/ui-ux-pro-max-skill` (`github-trending`) dropped as product marketing that survived the config filters (README is mostly a language-flag badge wall and a support-the-project pitch). `f/prompts.chat` (`github-trending`) dropped as a prompt gallery/content aggregator, not engineering content. `hacksider/Deep-Live-Cam` (`github-trending`) dropped — a recurring viral face-swap/deepfake tool resurfacing on the trending mirror rather than new engineering signal, and not a fit for this file's technical-builder lens.
+
+**Triage detail — kept, with notes.** `kalil0321/reverse-api-engineer` (`github-trending`) — an agent-driven HAR-capture-to-typed-client tool, MEDIUM-HIGH fit on the README excerpt alone, outside today's 5-slot verification cap. `inclusionAI/Ling-3.3-flash` (HF trending models) kept MEDIUM fit, unverified — a sizeable open-weight release with no confirmed "runs on my hardware" angle this run. `DataifyResearch/Minimax-h3_Singularity_V3` and `AST-1320/Wan-2.2-14B-Image-to-Video-Lightning` (HF trending models/Spaces) both sit in `interests.md`'s explicit video-generation LOW bucket — kept for trending-signal strength per the "still worthy if technically strong" rule; the Wan-2.2 Space carries an older (2026-11-25) creation date despite surfacing on today's trending-diff. `DeepFakeShield/Deepfake-Detection-Image-Video-Face-Liveness` (HF trending Spaces) kept LOW-MEDIUM, safety/detection tooling adjacent to "Evals in practice" but not a named bucket. `code.jsoftware.com`'s "Handwritten Digit Recognition" essay (lobste.rs, score 1) kept LOW-MEDIUM — classic ML-in-J content, a different technical register than most of this file's LLM focus, per the "never filter lobsters by score" rule.
+
+**Transport blocked.** "The Grug Brained AI-Developer: An LLM appendix" (lobste.rs, score 35) — `blog.remote-mcp.com` does not resolve from this session's network (outside the allowlist; one curl retry also tunnel-403'd) — kept on title/score only, HIGH fit by topic ("AI agents in practice") and the lobsters community's strong reception, out of highlight consideration, a candidate for a revisit once the host is reachable.
+
+**Verified substance (5 highlight candidates checked this run — the day's full cap).** `italianconcerto/roguelm` (`git clone`, README+benchmarks) — confirmed real and novel: a Givens-rotation method for de-refusing open-weight LLMs without a refusal-direction vector, benchmarked against Heretic 2.1.0 on two model families with a concrete delivered-answer/MMLU-Pro table. `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF` (WebFetch, model card) — confirmed real: a looped 4B GGUF with a clean 1-to-4-loop accuracy table (AIME25 74.8→94.6, SWE-bench 47.1→65.5) and llama.cpp/Metal build steps. `earendil-works/pi` (`git clone`, README) — confirmed real: a mature, actively-developed agent-harness monorepo (TypeScript SDK, RPC, telemetry, durable runtime), not a demo. `google-gemini/demolab` (`git clone`, README) — confirmed real: four official Gemini-team coding-agent skills with self-reported blind-eval win rates, kept as a strong regular item rather than a highlight (frontend/design-skill angle, a step removed from the owner's inference/agent-harness core interest vs. today's top 3). `blog.remote-mcp.com` ("Grug Brained AI-Developer") — verification attempt blocked by network allowlist (see above); item kept unverified, out of highlight consideration.
+
+**Highlights (3 — today's full cap).** ⭐ **Rogue** (`italianconcerto/roguelm`, HN Show 76 pts) — a genuinely new, reproducible model-editing technique with code and a real benchmark table, today's top pick on "Reproducible techniques WITH CODE." ⭐ **NVIDIA Dory2.0-4B-GGUF** — a "pick your own compute/accuracy point" looped-model GGUF release, direct hit on "Local/self-hosted models." ⭐ **Pi** (`earendil-works/pi`) — a serious, extensible coding-agent harness with an SDK and RPC surface, direct hit on "AI agents in practice: agent harnesses." All three in `radar/community.md`.
+
+**Linear: UNAVAILABLE again this run — day 124** (standing since 2026-08-24; reconnect attempt via calling the server by name was refused again this run too: "Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No review-queue cards created; today's 11 items (3 ⭐) are fully covered in `radar/community.md` and should be backfilled to Linear once reconnected.
+
+**Push notification: sent.** Today's 3 highlights (vs. yesterday's 1) include a genuinely novel, reproducible technique (Rogue) squarely in the owner's "could seed an own experiment" lens, and with Linear's review queue still down there is no other place these surface for the owner before the next run — worth a heads-up now rather than waiting for the Sunday digest.
+
+Commit: `news: radar run 2026-12-26 (+11 items, 3 highlights, Linear unavailable)`.
