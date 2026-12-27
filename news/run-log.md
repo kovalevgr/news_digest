@@ -13760,3 +13760,108 @@ Totals: 0 items, 0 companies fresh, 0 errors (11 gap-scrapes attempted — all 1
 **Push notification: not sent.** A second fully quiet day in a row (0 new items across all 11 companies) on top of an already-repeatedly-reported standing Linear gap — nothing here is push-worthy.
 
 Commit: `news: daily run 2026-12-26 (+0 items, 0 companies fresh, Linear unavailable)`.
+
+## 2026-12-27 05:0x UTC — radar — ok (+4 items, 3 highlights, Linear unavailable)
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-26T03:03:30 UTC` (last successful radar
+run: 2026-12-26 05:0x UTC). Two source-error shapes, both standing/known: `github-ai` and
+`latent-space` tunnel-403'd (hosts not in this session's network allowlist, flagged by the agent
+proxy at command start too); all 7 `youtube` channels returned HTTP 503 (full-subset failure this
+run, not the usual partial pattern); `reddit` HTTP 404 on its combined-subreddit query (standing
+failure mode, no retry per rule). 21 raw candidates surfaced, all in `community` (every other
+category empty this run — a notably quiet day outside HN/GitHub-trending/HF-trending); 18 unique
+after same-URL cross-query collapses (`pixelart.studio` ai50+rag, Apple "Atlas" app rag+agents,
+`swift-native` rag+agents); 4 confirmed after dedup + triage (1 routed to `radar/mistral-watch.md`
+by content, not source category, matching the standing Unsloth-GGUF precedent from 2026-12-21).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 0 | 0 | - |
+| bigtech-eng | 0 | 0 | 1 (`github-ai` tunnel-403) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 0 | 0 | 1 (`latent-space` tunnel-403) |
+| youtube | 0 | 0 | 7 (all channels HTTP 503) |
+| community | 21 | 4 | 1 (`reddit` HTTP 404) |
+| mistral-watch | 0 | 0 | - |
+
+**Git housekeeping.** Session started on a detached HEAD 4 commits ahead of `main`/`origin/main`
+(the 2026-12-25/26 radar+daily commits, left un-fast-forwarded by a prior run). Fast-forwarded
+`main` to that tip (`git merge --ff-only`); `origin/main` already had the same tip, so nothing
+further to push on that front — today's commit lands cleanly on top.
+
+**Cross-run dedup (caught before writing).** `Show HN: Rogue – Edit open-weight language models
+without using a refusal vector` (`italianconcerto/roguelm`) resurfaced verbatim (91 pts/13 comments
+today) — exact canonical-URL repeat of yesterday's ⭐ top pick, already in `radar/community.md`
+under 2026-12-25 — dropped, not re-added. `neuphonic/neutts-mini-1` (today via `hf-trending-models`,
+the model-card URL) is the same project as the `hf-trending-spaces` Space entry already in
+`radar/community.md` under 2026-12-25 (same model, demo vs. card page) — treated as the same story,
+dropped despite today's WebFetch surfacing far more technical detail (37M-param speech model + 10.7M
+audio decoder, Android latency benchmarks, #1 on the Open TTS Leaderboard) than the thin Space-page
+verification did at the time; not amended into the existing entry per this file's append-only
+convention. `webml-community/songpress-studio` is an exact canonical-URL repeat of the 2026-12-21
+entry — dropped.
+
+**Triage detail — dropped (pass 1, not a technical builder's content or off-topic for this radar).**
+`Show HN: Open-source Pixel Art games harness` (pixelart.studio, 96 pts) — consumer game-engine
+launch, incidental AI-clone-detection feature; same call as yesterday's drop of the identical item
+(it's a repeat, Dec 25 item resurfacing in today's Algolia window). `Show HN: Last Page`
+(stickman browser game, 31 pts) — no AI content. `Show HN: Atlas: on-device Wikipedia and on-device
+AI` (apps.apple.com, 11 pts) — a consumer App Store app using on-device models (Apple Foundation
+Model/Gemma 4); on-topic by theme ("Local/self-hosted models") but no code, no benchmark, just a
+feature list — explicit "consumer-app launches (HN)" drop criterion. `Show HN: Rejigged` (LEGO
+Technic design generator, 88 pts) and `Show HN: Swift Native` (Swift/Fabric cross-platform PoC,
+44 pts) — both repeats of items this file already dropped on 2026-12-26 for the same reasons (hobby
+project; "inspired by" an agent-built project but not itself about agents). `Show HN: Microsprite`
+(pixel-art editor, 52 pts) — MCP export incidental, same repeat-drop as 2026-12-26.
+`ccch1mneyyy/dsh-Go` and `ccch1mneyyy/dsh-TUI` (GitHub trending) — a multi-platform client/TUI for
+"DSH" (a coding-agent harness wrapper), both READMEs are mostly language-flag badge walls and
+download links for the same marketing-forward ecosystem — product marketing that survived the
+config filters. `Gamer92000/echo-dot-assist` (GitHub trending) — a Home Assistant voice-satellite
+project repurposing old Amazon Echo hardware; real engineering but no AI/ML/agent content, off-topic
+for this radar. `armanlife/arman-vpn-client` (GitHub trending) — a Firefox VPN client, unrelated to
+AI. `mlflow/mlflow` (GitHub trending) — a well-known, mature project resurfacing on the trending
+mirror with no specific release or new-content signal in this run's feed excerpt — no distinguishing
+story, same "recurring viral resurfacing, not new engineering signal" call as prior drops of
+established projects on this feed.
+
+**Verified substance (6 candidates checked this run — one over the nominal 5-slot cap, a deliberate
+call given 9 of 10 categories returned zero candidates today).** `RavenscarAI/WholeChip` (`git clone`,
+README + committed benchmark logs) — confirmed real and substantial: a from-scratch Swift Metal 4.1
+FP8 training engine for Apple M6, with raw JSON/JSONL logs for every claimed number and 32/32 tests
+passing. `pydantic/monty` (`git clone`, README) — confirmed real: a mature, CI/codecov/CodSpeed-
+tracked secure Python sandbox from the Pydantic team, already powering Pydantic AI's "Code Mode."
+`ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF` (WebFetch, model card) — confirmed real: a
+named, novel per-tensor quantization method (GSQ-RCO) with a clean bits-per-weight / retained-task-
+average table. `neuphonic/neutts-mini-1` (WebFetch, model card) — confirmed real and detailed, but
+ruled a duplicate of the existing Dec 25 Space entry (see cross-run dedup above), so not re-added.
+`TelperionAI/capabilities-index` and `webml-community/songpress-studio` (WebFetch, Space pages) —
+both gated/JS-rendered pages yielded no content beyond title and like count; `songpress-studio`
+turned out to be a dedup match anyway (see above), `capabilities-index` stays an unverified regular
+item.
+
+**Highlights (3 — today's cap).** ⭐ **WholeChip** (`RavenscarAI/WholeChip`, HN Show 19 pts) — a
+reproducible, fully-logged Swift/Metal 4.1 FP8 training engine unlocking idle Apple M6 hardware,
+today's top pick on "Local/self-hosted models" + "Reproducible techniques WITH CODE." ⭐ **Monty**
+(`pydantic/monty`) — a serious, production-grade secure sandbox for agent-executed code from a
+known team, direct hit on "AI agents in practice: agent harnesses." ⭐ **NemoChonk-Nano GSQ-RCO GGUF**
+(`ISTA-DASLab`) — a genuinely new per-tensor quantization method applied to Mistral's own model,
+double hit on "Local/self-hosted models: quantization" + the "Mistral: everything" special watch
+(written to `radar/mistral-watch.md`, not `radar/community.md`, per content). All three independently
+verified with real technical substance, not marketing shells.
+
+**Linear: UNAVAILABLE again this run — day 126** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again this run too: "Claude Code connected to MCP server
+Linear again with its existing sign-in and was refused. The user needs to sign in."). No
+review-queue cards created; today's 4 items (3 ⭐) are fully covered in `radar/community.md` and
+`radar/mistral-watch.md` and should be backfilled to Linear once reconnected.
+
+**Push notification: sent.** Three genuinely verified, non-marketing technical highlights today
+(a reproducible Apple-Silicon training engine, a production agent-sandboxing tool, and a named new
+quantization method on Mistral's own model) — squarely in the owner's "could seed an own experiment"
+lens — and with Linear's review queue still down (day 126) there is no other place these surface for
+the owner before the next run.
+
+Commit: `news: radar run 2026-12-27 (+4 items, 3 highlights, Linear unavailable)`.
