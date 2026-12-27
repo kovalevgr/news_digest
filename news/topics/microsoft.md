@@ -5,13 +5,14 @@ aliases:
   - Copilot
 sources:
   - https://www.microsoft.com/en-us/research/feed/
-updated: 2026-12-11
+updated: 2026-12-27
 ---
 
 MOC page for **Microsoft** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W50
 
+- **2026-12-14** — [Small model edits can remove AI refusal behavior, but a training-based defense persists](https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/) — Microsoft tests its "Fool's Gold" defense (making harmful AI answers unreliable) against Sparbliterate, a new refusal-removal technique; the defense stays effective. Backfilled: missed by prior runs' fallbacks, confirmed today via primary source WebFetch.
 - **2026-12-11** — [Research Shaping the Future of AI: Microsoft at NeurIPS 2026](https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/) — Microsoft showcases its NeurIPS 2026 presence (175 accepted papers, 7 orals); oral papers report concrete results in visual navigation, chain-of-thought, bias audits, robust synchronization, and 3D reconstruction.
 
 ## 2026-W49

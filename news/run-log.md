@@ -13865,3 +13865,31 @@ lens — and with Linear's review queue still down (day 126) there is no other p
 the owner before the next run.
 
 Commit: `news: radar run 2026-12-27 (+4 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-27 06:0x UTC — daily — ok (+1 item, 1 company fresh, Linear unavailable)
+
+Window since `2026-12-26T04:01:39 UTC` (last successful daily run: 2026-12-26 06:0x UTC; ~26h window).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss, websearch | 0 | websearch | no in-window post with confirmed URL; latest confirmable Dec 22 (ChatGPT Financial Services GPT-6.3 Astra) and Dec 21 (Voyager), both already captured; search surfaced a Dec 23 "Research acceleration" research update but no confirmed primary URL — not added |
+| anthropic | fetch | 0 | fetch | all visible posts still dated Dec 21, already captured; the Dec 27 "Announcements" category label on the page shows no title/URL attached, same bare-heading pattern as prior days — noted, not treated as an item |
+| google-deepmind | rss, websearch | 0 | websearch | TIER-1 304 not-modified (a transient first-pass TRAP/not-a-feed read did not reproduce on retry); fetched the feed directly to confirm — most recent entry remains Dec 22 (security oversight agent), already captured |
+| google-research | rss, websearch | 0 | websearch | TIER-1 0 fresh; fetched the feed directly to confirm — most recent is Dec 23 (NMR spectra), already captured; a Dec 18 privacy-policy piece ("Europe's search data sharing mandate") is off-topic for AI-news tracking, not added |
+| microsoft | rss, websearch | 1 | websearch | TIER-1 304 not-modified; WebSearch surfaced a Dec 14 post ("Fool's Gold" defense vs. Sparbliterate refusal-removal) missed by every daily run since — confirmed via direct WebFetch of the primary blog, backfilled |
+| nvidia | rss, websearch | 0 | websearch | TIER-1 304 not-modified; no in-window post; latest confirmable Dec 18 (Dynamo 1.8.0 modular sidecar), already captured |
+| xai | jina | 0 | jina | anonymous Jina blocked this run (401 AuthenticationRequiredError, "blocked from performing anonymous queries") — same root cause as usual 403 AbuseAlleviation: no JINA_API_KEY |
+| mistral | rss, websearch | 0 | websearch | TIER-1 304 not-modified; no in-window post; closest candidate (Dec 17 Mistral 5 Nano/Flash) already captured under the Dec 22 "Mistral Discovery" week section |
+| huggingface | rss, websearch | 0 | websearch | TIER-1 304 not-modified; search surfaced only secondary/translated roundups with no official HF blog URL — not actionable |
+| cursor | rss, websearch | 0 | websearch | TIER-1 304 not-modified; latest confirmable Dec 7 ("Multiplayer Agents Everywhere you Work"), already captured |
+| perplexity | websearch | 0 | websearch | no JINA_API_KEY set, skipped straight to WebSearch; closest candidate (Dec 17 "Perplexity for Engineering") is third-party coverage and already captured in topics; no in-window post found |
+
+Totals: 1 item (backfilled), 1 company fresh (Microsoft), 0 errors (11 gap-scrapes attempted — all 11 companies had zero TIER-1 fresh candidates this run; one fallback attempt per company, no loops, per workflow rule).
+
+**TIER-1 anomaly.** The first `fetch_feeds.py` invocation logged `[google-deepmind] ... TRAP/not-a-feed — skip`; a clean re-run immediately after returned a normal `304 not modified` for the same URL/ETag. Treated as a transient response, not a real trap (the URL is not on the TRAP list in `companies.md`); confirmed directly against the live feed this run — no change to config.
+
+**Backfill note.** Microsoft's Dec 14 "Fool's Gold vs. Sparbliterate" post sat in the gap between the Dec 11 (NeurIPS) and Dec 16+ runs' WebSearch fallbacks for twelve days without being caught — likely a search-visibility miss rather than a feed issue (the RSS feed's own cursor only started tracking from Aug 8). Added under the existing `## 2026-W50` heading in `topics/microsoft.md`, ordered above the Dec 11 entry, per the `[cursor-backfill]` precedent already used for Cursor/Perplexity in this file.
+
+**Linear: UNAVAILABLE again this run — day 127** (standing since 2026-08-24; reconnect attempt via calling the server by name was refused again this run too: "Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No issue created for today's 1 backfilled item; should be backfilled to Linear once reconnected.
+
+Commit: `news: daily run 2026-12-27 (+1 item, 1 company fresh, Linear unavailable)`.
