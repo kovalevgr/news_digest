@@ -13893,3 +13893,81 @@ Totals: 1 item (backfilled), 1 company fresh (Microsoft), 0 errors (11 gap-scrap
 **Linear: UNAVAILABLE again this run — day 127** (standing since 2026-08-24; reconnect attempt via calling the server by name was refused again this run too: "Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No issue created for today's 1 backfilled item; should be backfilled to Linear once reconnected.
 
 Commit: `news: daily run 2026-12-27 (+1 item, 1 company fresh, Linear unavailable)`.
+
+## 2026-12-27 07:0x UTC — weekly digest 2026-W52 — ok (Linear unavailable)
+
+ISO week resolved from today's date (2026-12-27 = 2026-W52, weekday 7). Week span: 21–27 December 2026.
+
+| company | items in `## 2026-W52` | ⭐ (High) |
+| --- | --- | --- |
+| anthropic | 4 | 3 |
+| openai | 2 | 1 |
+| google-research | 2 | 1 |
+| huggingface | 2 | 0 |
+| google-deepmind | 1 | 1 |
+| mistral | 1 | 1 |
+| perplexity | 1 | 0 |
+| microsoft | 0 | — |
+| nvidia | 0 | — |
+| cursor | 0 | — |
+| xai | 0 | — |
+
+Totals: 13 items, 7 of 11 companies fresh, 4 silent. All 13 have an artifact in
+`news/artifacts/` with a full `## card` block — every per-item paragraph and every
+`Деталі` bullet in the digest comes from those cards, no outside facts added. All 13
+source URLs diffed clean against the `## 2026-W52` sections of `news/topics/*.md`.
+
+**Week-heading drift check.** `news/topics/*.md` under `## 2026-W52`: zero drift (all 13
+items dated 2026-12-21…23, all inside the week). One misfile found OUTSIDE this week and
+reported in the digest's reconciliation callout rather than silently fixed: today's daily
+run appended the backfilled Microsoft item dated **2026-12-14** under `## 2026-W50` in
+`news/topics/microsoft.md`, but 2026-12-14 is W51. Consequence: that story appears in no
+digest at all (W51 shipped before it was collected; W52 excludes it by date). Not touched
+here — out of this routine's write scope (`news/weeks/` only); flagged for the owner or
+the next daily run.
+
+**Company-news cadence.** The week's company news ends Wednesday: daily runs produced 4
+items on 12-22, 4 on 12-23, 1 on 12-24, 0 on 12-25, 0 on 12-26, 1 on 12-27 (the misfiled
+Microsoft backfill, outside this week). Not a fetch failure — every one of those runs
+walked the full gap-scrape ladder across 10–11 companies and found nothing in-window.
+Holiday week.
+
+**Radar week summary** (written into the digest's `## Radar: підсумок тижня`): 68 items
+under `## 2026-W52` across `news/radar/*.md`, 15 ⭐. The week's seven radar run-log
+entries sum to 71 items and 16 highlight selections — selections bind to the run, file
+rows to publish date; 5 of the 56 `community` rows carry publish dates before 12-21
+(HF trending model cards: 12-10, 12-07, 12-14, 12-19, 11-25). Per category: community 56,
+bigtech-eng 4, oss-ml-systems 3, mistral-watch 2, research-institutes 2,
+practitioner-blogs 1; `inference-infra`, `lab-engineering`, `technical-newsletters` and
+`youtube` all **0** for the week (youtube 0 vs 12 last week — no GPU MODE or other regular
+channel output over the holidays; lab-engineering silent two weeks running). Standing
+source anomalies unchanged: `github-ai` and `latent-space` 403 behind the network
+allowlist, `karpathy-blog` disabled (needs `JINA_API_KEY`), Reddit 429.
+
+**Top-3 of the week:** `erfanzar/inferrex` (95B-A7B MoE in ~23 GiB on an M5 Pro, 1.55×
+faster than full-RAM MLX, 315 pts HN), `RavenscarAI/WholeChip` (Swift/Metal FP8 + ANE
+*training* on a 16GB M6 mini, 2.09–2.40× vs MLX BF16), `nvidia/…Dory2.0-4B-GGUF` (one
+checkpoint, selectable 1–4 loops: AIME25 74.8→94.6, SWE-bench Verified 47.1→65.5).
+Threads written up alongside them: looped architectures (Dory2.0 + Neutrino-2 + the
+LoopConf calibration paper), agent harnesses (harness2 / freehands / pi / monty /
+knolo-core), the third Mistral 5 Nano quantization path (ISTA-DASLab GSQ-RCO), serving
+infra (Cloudflare TEPD, SGLang PD on H200) with Cloudflare's ~3,000% incident-response
+figure set against DeepMind's oversight agent, and Simon Willison's Claude 5.6 read as
+the week's best ready-made article angle.
+
+**Deep dives this week: 0.** Both scheduled runs (12-21 and 12-24) logged as blocked —
+they pick `hot`-labeled cards out of Linear. `news/radar/deep/` still holds only
+`TEMPLATE.md`. Review queue: 0 `hot`-approved, 0 expired, because no cards exist at all.
+
+**Linear: UNAVAILABLE — day 127 of the standing refusal** (since 2026-08-24; this run also
+reconnected to the Linear MCP server with its existing sign-in and was refused:
+"Claude Code connected to MCP server Linear again with its existing sign-in and was
+refused. The user needs to sign in."). Skipped per the routine's connector-absent rule,
+so **both** Linear steps of the weekly section did not run: (4) the digest card
+`📰 Тижневий дайджест 2026-W52` in project "News digest" was NOT created or updated —
+the owner's phone-readable delivery of the digest does not exist this week either; and
+(5) the board week was NOT closed — no "News digest" Todo cards moved to Done, no stale
+Radar review cards retired. Nothing to roll back: no cards were created in the first
+place. Only a new sign-in to the connector restores this.
+
+Commit: `news: weekly digest 2026-W52`.
