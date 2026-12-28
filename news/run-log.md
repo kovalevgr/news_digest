@@ -13971,3 +13971,92 @@ Radar review cards retired. Nothing to roll back: no cards were created in the f
 place. Only a new sign-in to the connector restores this.
 
 Commit: `news: weekly digest 2026-W52`.
+
+## 2026-12-28 05:0x UTC — radar — ok (+10 items, 2 highlights, Linear unavailable)
+
+**Git housekeeping (before this run).** Session started with `HEAD` detached 2 commits ahead of
+`main` — the 2026-12-27 daily run and the 2026-12-27 weekly-digest (2026-W52) commits, made by
+prior sessions but never fast-forwarded onto `main`/pushed. Fast-forwarded `main` to that tip
+(`git merge --ff-only`) and pushed; `origin/main` now matches. No work lost, but flagging the
+pattern — this is the second run in a row to find unpushed commits sitting on a detached HEAD at
+session start (same note on 2026-12-27's radar entry, there 4 commits). Worth the owner checking
+why prior sessions' final push step isn't landing on `main`.
+
+`fetch_radar.py` ran clean (exit 0). Window since `2026-12-27T03:03:13 UTC` (last successful radar
+run: 2026-12-27 05:0x UTC). Source errors, all standing/known: `github-ai` and `latent-space`
+tunnel-403'd (hosts outside this session's network allowlist); all 6 `youtube` channels returned
+HTTP 503; `reddit` HTTP 429 (no retry per rule). 15 raw candidates surfaced, all in `community`
+(every other category empty this run — a second quiet day in a row outside
+HN/GitHub-trending/HF-trending/lobsters). 10 confirmed after dedup + triage.
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 0 | 0 | - |
+| bigtech-eng | 0 | 0 | 1 (`github-ai` tunnel-403) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 0 | 0 | 1 (`latent-space` tunnel-403) |
+| youtube | 0 | 0 | 6 (all channels HTTP 503) |
+| community | 15 | 10 | 1 (`reddit` HTTP 429) |
+| mistral-watch | 0 | 0 | - |
+
+**Cross-run dedup (caught before writing).** `RavenscarAI/WholeChip` resurfaced via `hn-show-rag`
+today (23 pts/5 comments) — exact canonical-URL repeat of the 2026-12-26 ⭐ top pick already in
+`radar/community.md` — dropped, not re-added.
+
+**Triage detail — dropped (pass 1, not a technical builder's content or off-topic for this
+radar).** `Show HN: OpenSurgery` (surgery-practice browser sim, 19 pts) — consumer-app launch, no
+AI content; a false-positive match on the `hn-show-rag` Algolia query. `Show HN: Last Page`
+(stickman browser game, 39 pts) — no AI content, same query false-positive. `google/or-tools`
+(GitHub trending) — Google's combinatorial-optimization suite; mature, no AI/ML focus and no
+release signal in this run's feed excerpt, off-topic for this radar. `HeyPuter/everything`
+(GitHub trending) — an ambitious "rebuild all proprietary software as open source" mono-repo
+(Office/Slack/Photoshop/AutoCAD clones); broad and hype-shaped, no AI/ML content at all.
+
+**Verified substance (5 candidates checked this run, today's nominal cap).**
+`TelegramMessenger/TinyASR` (HF API + raw README) — confirmed real and substantial: Telegram's own
+open-source on-device ASR library, INT4-quantized Zipformer models (~30–38 MiB/language, 75
+languages), training recipes included, concrete cross-device realtime-factor benchmarks.
+`lusor-ai/lusor` (`git clone`, README) — confirmed real: MIT-licensed harness driving real
+iPhone/Android apps from a coding agent, built on the `Pi` runtime with a documented
+`InteractEngine` architecture and a dated AndroidWorld benchmark (116/116, $2.95/run).
+`sergebulaev/linkedin-skills` (`git clone`, README) — confirmed real but thin: a packaged set of
+12 LinkedIn-writing skills, no benchmarks or technical depth beyond the prompts themselves — kept
+for direct relevance to this repo's own writing-studio flow, not for engineering substance.
+`opendatalab/MinerU` (`git clone`, README) — confirmed real: an established, actively maintained
+PDF/Office-to-Markdown/JSON tool for LLM pipelines, no dated release this run.
+`softwaremechanic/ShardStow` (WebFetch, then one curl retry) — both failed: `softwaremechanic.mataroa.blog`
+does not resolve from this session's network (outside the allowlist); kept as a title-only lobsters
+item per the transport-error rule (stays a regular item, out of highlight consideration).
+
+**Not independently verified this run (outside the 5-slot cap; feed summary or trending-listing
+only).** `openai/whisper` (GitHub trending, well-established, no new-release signal — kept because
+it overlaps today's ASR highlight). `Thysrael/Horizon` (GitHub trending) — an AI-powered personal
+news-radar tool, a different implementation of roughly this project's own problem; kept as an
+on-theme reference, unverified. `0x0funky/agent-sprite-forge` (GitHub trending) — agent skills for
+2D game-sprite generation, an "agent-skill-ecosystem" item in the vein of prior `android/skills`/
+`vercel-labs/skills` picks but more product-shaped; unverified. `Tbill7787/wan2-2-i2v-v3jm` and
+`Zenx122/Krea2T-Revamped` (HF trending Spaces) — image/video-gen demo Spaces, LOW fit per
+`interests.md`'s explicit video-generation bucket; kept for trending-signal strength only.
+
+**Highlights (2 — a light day; no padding to the cap of 3).** ⭐ **TinyASR**
+(`TelegramMessenger/TinyASR`) — a real on-device ASR release from a major messaging company with
+concrete benchmarks and training code, direct hit on "Local/self-hosted models" + quantization.
+⭐ **Lusor** (`lusor-ai/lusor`) — a documented agent-harness architecture for driving real phones,
+with a dated benchmark, direct hit on "AI agents in practice: agent harnesses" + "MCP and the
+agent-tool ecosystem." Both independently verified with real technical substance.
+
+**Linear: UNAVAILABLE again this run — day 127** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again: "Claude Code connected to MCP server Linear again
+with its existing sign-in and was refused. The user needs to sign in."). No review-queue cards
+created; today's 10 items (2 ⭐) are fully covered in `radar/community.md` and should be backfilled
+to Linear once reconnected.
+
+**Push notification: sent.** Two genuinely verified technical highlights today (Telegram's own
+on-device ASR model, a real-phone agent-harness with a dated benchmark) on a day where 9 of 10
+radar categories were silent, plus flagging the recurring unpushed-commits pattern and Linear's
+day-127 outage — the owner has no other way to see any of this before the next run.
+
+Commit: `news: radar run 2026-12-28 (+10 items, 2 highlights, Linear unavailable)`.
