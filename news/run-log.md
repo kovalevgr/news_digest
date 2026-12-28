@@ -14060,3 +14060,45 @@ radar categories were silent, plus flagging the recurring unpushed-commits patte
 day-127 outage — the owner has no other way to see any of this before the next run.
 
 Commit: `news: radar run 2026-12-28 (+10 items, 2 highlights, Linear unavailable)`.
+
+## 2026-12-28 06:0x UTC — daily — ok (+1 item, 1 company fresh, Linear unavailable)
+
+**Git housekeeping (before this run).** Session started with `HEAD` detached 3 commits ahead of
+`main`/`origin/main` (the 2026-12-27 daily run, the 2026-12-27 weekly-digest 2026-W52, and the
+2026-12-28 radar run commits — made by prior sessions but never fast-forwarded/pushed). Fast-forwarded
+`main` to that tip and pushed; no work lost. Third run in a row to find this — the pattern (noted on
+2026-12-27's and 2026-12-28's radar entries too) looks structural, not incidental; worth the owner
+checking why prior sessions' final push step isn't landing on `main`.
+
+Window since `2026-12-27T04:01:48 UTC` (last successful daily run: 2026-12-27 06:0x UTC; ~26h window).
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss, websearch | 0 | websearch | TIER-1 0 fresh; WebSearch found no confirmable in-window post (results were stale/foreign-language duplicates of older posts) |
+| anthropic | fetch, websearch | 0 | fetch | WebFetch of the news page shows a bare "December 28, 2026" Announcements-category date with no title/URL attached — same unattributed-heading pattern as prior days, not treated as an item; latest titled post stays Dec 21 |
+| google-deepmind | rss | 1 | — | TIER-1 fresh: "Dedicated cryptanalysis safeguards for Gemini" (2026-12-27) |
+| google-research | rss, websearch | 0 | websearch | TIER-1 0 fresh; WebSearch's most recent confirmable post is Dec 23 (NMR spectra), already captured |
+| microsoft | rss, websearch | 0 | websearch | TIER-1 0 fresh; WebSearch's most recent confirmable post is Dec 14 (Fool's Gold vs. Sparbliterate), already captured |
+| nvidia | rss, websearch | 0 | websearch | TIER-1 0 fresh; WebSearch's most recent confirmable post is Dec 10 (OptiX coding agents), already captured |
+| xai | jina | 0 | jina | anonymous Jina blocked (401 AuthenticationRequiredError, "blocked from performing anonymous queries") — same standing cause as prior runs: no JINA_API_KEY |
+| mistral | rss, websearch | 0 | websearch | TIER-1 0 fresh; WebSearch's most recent confirmable item is Dec 17 (Mistral 5 Nano/Flash), already captured |
+| huggingface | rss, websearch | 0 | websearch | TIER-1 0 fresh; WebSearch surfaced only unverified third-party roundups, no official HF blog URL in-window |
+| cursor | rss, websearch | 0 | websearch | TIER-1 0 fresh; WebSearch's most recent confirmable release is Dec 7 (multiplayer agents), already captured |
+| perplexity | websearch | 0 | websearch | no JINA_API_KEY set, skipped straight to WebSearch per standing failure-mode rule; most recent confirmable post is Dec 21 (Search API rebuild), already captured |
+
+Totals: 1 item (Google DeepMind), 1 company fresh, 0 errors (10 gap-scrapes attempted — all 10
+remaining companies had zero TIER-1 fresh candidates this run; one fallback attempt per company, no
+loops, per workflow rule).
+
+**New item.** Google DeepMind updated its Generative AI Prohibited Use Policy to explicitly ban
+using Gemini to break widely used cryptographic schemes, and added matching safeguards to the Gemini
+Carbon/Neon models — following the Dec 2 NSA/CISA/ONCD post-quantum-migration advisory. Defensive
+security work and cryptography education/research stay allowed. Artifact:
+`news/artifacts/2026-12-27-google-deepmind-cryptanalysis-safeguards.md`.
+
+**Linear: UNAVAILABLE again this run — day 128** (standing since 2026-08-24; reconnect attempt via
+calling the server by name was refused again: "Claude Code connected to MCP server Linear again with
+its existing sign-in and was refused. The user needs to sign in."). No issue created for today's 1
+item; should be backfilled to Linear once reconnected.
+
+Commit: `news: daily run 2026-12-28 (+1 item, 1 company fresh, Linear unavailable)`.

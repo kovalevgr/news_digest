@@ -5,13 +5,14 @@ aliases:
   - Gemini
 sources:
   - https://deepmind.google/blog/rss.xml
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 MOC page for **Google DeepMind** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W52
 
+- **2026-12-27** — [Dedicated cryptanalysis safeguards for Gemini](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) — DeepMind updates its Prohibited Use Policy to ban using Gemini to break widely used cryptographic schemes and adds matching safeguards to Gemini Carbon/Neon, following the NSA/CISA post-quantum migration advisory; defensive security and cryptography education/research stay allowed.
 - **2026-12-22** — [Bringing real-time security oversight to AI agents](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents) — DeepMind launches a built-in security oversight agent that screens each AI-agent action before execution against prompt-injection/misuse; 4x fewer successful attacks than an AI-only monitor, rolling out in Google Antigravity and the Gemini app.
 
 ## 2026-W51
