@@ -14183,3 +14183,39 @@ Totals: 8 confirmed items, 3 highlights, 9 source errors (1 host-blocked, 7 YouT
 **Linear: UNAVAILABLE again this run — day 129** (standing since 2026-08-24; reconnect attempt via calling the server by name was refused again — "Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No review-queue cards created; today's 8 items (3 ⭐) are fully covered in `radar/oss-ml-systems.md`, `radar/bigtech-eng.md` and `radar/community.md` and should be backfilled to Linear once reconnected.
 
 Commit: `news: radar run 2026-12-29 (+8 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-29 06:0x UTC — daily — ok (+3 items, 1 company fresh, Linear unavailable)
+
+Window since `2026-12-28T04:01:44 UTC` (last successful daily run: 2026-12-28 06:0x UTC; ~26h window).
+
+`python3 news/scripts/fetch_feeds.py`: 0 fresh TIER-1 candidates for all 11 companies.
+`google-deepmind`'s `rss.xml` logged `TRAP/not-a-feed` — **investigated, not a real trap**: manual `curl --compressed` + a raw `urllib.request` repro (no `Accept-Encoding` sent, server gzips anyway) both confirm `deepmind.google/blog/rss.xml` still serves valid, well-formed RSS (101 `<title>` entries, newest `pubDate` Sun 27 Dec 2026 14:50:31 — the cryptanalysis-safeguards item already captured); `fetch_feeds.py`'s `fetch_one()` never gunzips the response body, so `raw.decode(charset)` throws and the source gets misclassified as a feed-content trap. Likely a new server-side gzip default (unlike the genuine HTML traps in `companies.md`'s warning block, which return 200 with a readable but wrong body). Not fixed in this run (out of scope for a research-only routine); flagging for the owner — `fetch_one()` should check/handle `Content-Encoding: gzip` via `gzip.decompress()` before decoding. Confirmed via the decompressed feed that nothing fresh was missed for deepmind because of this (see below).
+
+10 remaining companies (zero TIER-1 fresh) gap-scraped per their ladder (one fallback attempt each, no loops):
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss, websearch, webfetch | 3 | webfetch (openai.com/news) | WebSearch results were thin/unconfirmable aggregator mirrors; direct WebFetch of openai.com/news gave a clean dated+categorized list. 3 items confirmed, backfilled from Dec 21/23 (missed by the runs on those days); category filter applied (`Science`, `Safety and Alignment`, `Company` categories seen on the page but dropped per `category_keep` — e.g. "GPT-Ada helps physicists..." (Science), "An update on OpenAI's approach to safety cases" (Safety and Alignment), "Opening an OpenAI Office in Canada" (Company) all excluded) |
+| anthropic | fetch | 0 | fetch | Same standing pattern as recent runs: WebFetch shows a bare "December 29, 2026" Announcements-category heading with no title/URL attached — not treated as an item. Latest titled post stays Dec 21 (already captured) |
+| google-deepmind | rss (false TRAP, see above), webfetch | 0 | webfetch | Manually decompressed the real feed — newest item is still the already-captured Dec 27 cryptanalysis post; a general blog-listing page also surfaced "Introducing Gemini Helium" at month-only precision, but it is NOT in deepmind.google's own feed (likely blog.google-only) and `blog.google` is not resolvable in this cloud env (`getaddrinfo ENOTFOUND`) — left unconfirmed, not added |
+| google-research | rss, websearch | 0 | websearch | Most recent confirmable post stays Dec 23 (NMR structure elucidation), already captured |
+| microsoft | rss, webfetch | 0 | webfetch | Newest post on the blog index is still Dec 14 (Fool's Gold vs. Sparbliterate), already captured; also checked an undated "KLS conjecture" post surfaced by an earlier search — confirmed via WebFetch to be dated October 21, 2026, well outside any window, not added |
+| nvidia | rss, webfetch | 0 | webfetch | Newest post on developer.nvidia.com/blog is still Dec 18 (modular Dynamo sidecar), already captured |
+| xai | jina, websearch | 0 | websearch | Anonymous Jina still blocked (401 AuthenticationRequiredError — standing cause, no `JINA_API_KEY`); WebSearch surfaced only secondary reporting of Musk social-media posts (Grok 4.8/3.6T training plans) with no corresponding x.ai/news post found — x.ai/news itself returned only a stale Sept-2026 cached snapshot via search, nothing confirmable added |
+| mistral | rss, webfetch | 0 | webfetch | Newest post on mistral.ai/news is still Dec 22 (Mistral Discovery), already captured |
+| huggingface | rss, webfetch | 0 | webfetch | Newest **official-org** candidates on the generic /blog listing were several individual community posts (FINAL-Bench, lucifertrj, BreadStudio, ambi-smiles, tngtech, lerobot, kapturecx, kelseye, Dec 22–26) — personal/community blog posts, not the kind of established-org item this file has carried; held back per "confirm each candidate is a real announcement" (these fit the radar's community signal better, and today's radar run already covers HF trending separately) |
+| cursor | rss, webfetch | 0 | webfetch | Newest changelog entry is still Dec 7 (multiplayer agents), already captured |
+| perplexity | jina, websearch | 0 | websearch | Anonymous Jina blocked (401, same standing cause); WebSearch's two Dec candidates (Perplexity for Engineering Dec 17, Search API rebuild Dec 21) are both already captured |
+
+Totals: 3 items (OpenAI), 1 company fresh, 0 errors (10 gap-scrapes attempted beyond the false-trap investigation above; one fallback attempt per company, no loops).
+
+**New items (OpenAI, all backfilled from Dec 21/23 — missed by the gap-scrapes run on those days, confirmed today via primary-source WebFetch of openai.com/news):**
+- **Introducing GPT-6.2 Cyber** (2026-12-21, Product) — OpenAI's strongest model yet for finding/patching exploits; 82.7% arbitrary code execution on ExploitBench Plus vs. 63.5% Gemini Titanium / 36.5% Mythos 5.2; limited to Daybreak Red customers. Artifact: `news/artifacts/2026-12-21-openai-gpt-6-2-cyber.md`.
+- **Addendum to GPT-6.3 Astra System Card: GPT-Ada** (2026-12-21, Publication) — system-card addendum for the Voyager-program model; Critical cybersecurity / High bio-chem & AI-self-improvement ratings; 96.97% GPQA Diamond. Artifact: `news/artifacts/2026-12-21-openai-gpt-ada-system-card-addendum.md`.
+- **Animating worlds** (2026-12-23, Research) — GPT-Ada-powered fully editable 3D animation tools for artists, Voyager-program early access only. Artifact: `news/artifacts/2026-12-23-openai-animating-worlds.md`.
+
+**Linear: UNAVAILABLE again this run — standing since 2026-08-24 (day 129 by calendar).** Reconnect attempt via calling the server by name was refused again ("Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). The separate `plugin:design:linear` server also failed to connect (`ERR_PROXY_TUNNEL`, proxy 403), as in prior runs. No issues created for today's 3 items; should be backfilled to Linear once reconnected. Owner action needed (unchanged): reconnect via claude.ai Settings → Connectors, and add the connector to this routine's own Connectors settings (routine-level grant, separate from the account-level reconnect).
+
+**Git housekeeping.** Session started with local `main` behind `origin/main` by the prior radar-run commit (detached HEAD at the radar commit, matching remote). Fast-forwarded `main` to `origin/main` and checked it out before starting; no conflicts, no lost work.
+
+Commit: `news: daily run 2026-12-29 (+3 items, 1 company fresh, Linear unavailable)`.

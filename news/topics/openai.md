@@ -4,15 +4,18 @@ aliases:
   - Open AI
 sources:
   - https://openai.com/news/rss.xml
-updated: 2026-12-23
+updated: 2026-12-29
 ---
 
 MOC page for **OpenAI** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
 
 ## 2026-W52
 
+- **2026-12-23** — [Animating worlds](https://openai.com/index/animating-worlds/) — OpenAI previews GPT-Ada-powered fully editable 3D animation tools for artists (lighting, character timing, camera control), with examples simulating currents across 9M grid cells and tracing 12M+ light paths; early access limited to Voyager program participants. Backfilled: missed by prior gap-scrapes, confirmed today via primary source (WebFetch openai.com/news).
 - **2026-12-22** — [The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra](https://openai.com/index/chatgpt-financial-services-updates) — OpenAI updates ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, a dedicated financial search index, Company Screeners, and new data/tool partnerships (LSEG, Grata, S&P Global, Datasite).
 - **2026-12-21** — [Introducing OpenAI Voyager](https://openai.com/index/voyager) — OpenAI launches Voyager, an early-access program giving select companies and research organizations access to its most advanced emerging capabilities via a new model, GPT-Ada; reported gains in chip design (5.0x reference-core throughput), kernel optimization (>30% in Codex), forecasting, and physical engineering.
+- **2026-12-21** — [Introducing GPT-6.2 Cyber](https://openai.com/index/introducing-gpt-6-2-cyber/) — OpenAI launches GPT-6.2 Cyber, its strongest model yet for finding/patching exploits and testing its own fixes; 82.7% arbitrary code execution on ExploitBench Plus (vs. 63.5% Gemini Titanium, 36.5% Mythos 5.2); limited to select Daybreak Red customers (incl. via Amazon Bedrock). Backfilled: missed by prior gap-scrapes, confirmed today via primary source.
+- **2026-12-21** — [Addendum to GPT-6.3 Astra System Card: GPT-Ada](https://deploymentsafety.openai.com/gpt-ada) — OpenAI publishes a system-card addendum for GPT-Ada (the Voyager-program model), rated Critical for cybersecurity and High for bio/chem and AI self-improvement; 96.97% GPQA Diamond, 95.0% arbitrary code execution on a Chrome-renderer exploit test. Backfilled: missed by prior gap-scrapes, confirmed today via primary source.
 
 ## 2026-W51
 
