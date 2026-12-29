@@ -14147,3 +14147,39 @@ morning), but to retract this morning's unpushed-commits alarm before the owner 
 time investigating a non-issue.
 
 Commit: `news: deep dive 2026-12-28 (0 cards, blocked — Linear unavailable)`.
+
+## 2026-12-29 05:0x UTC — radar — ok (+8 items, 3 highlights, Linear unavailable)
+
+Window since `2026-12-28T03:02:44 UTC` (fetch_radar.py's own cursor state).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 3 | 3 | - |
+| bigtech-eng | 1 | 1 | - |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 0 | 0 | 1 (`latent-space` — proxy 403, `www.latent.space` not on this session's network allowlist) |
+| youtube | 0 | 0 | 7 (all 7 YouTube feeds — HTTP 503 across the board; treated as a transient platform-wide block, no fallback ladder for radar sources) |
+| community | 13 (pre-dedup, incl. cross-source repeats) | 4 | 1 (`reddit` — HTTP 404, not the usual 429; skipped, no retry) |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 8 confirmed items, 3 highlights, 9 source errors (1 host-blocked, 7 YouTube 503s, 1 reddit 404), 0 companies lost beyond the above.
+
+**Triage detail.**
+
+- `github-ai` (bigtech-eng) and `latent-space` (practitioner-blogs) both failed with the SAME proxy 403 as `fetch_radar.py`'s own output: `github.blog` and `www.latent.space` are not on this cloud environment's current network allowlist — a config/environment gap, not a source problem. Worth the owner adding both hosts to the "Test" environment's allowlist.
+- All 7 YouTube RSS feeds (`yt-ai-engineer`, `yt-gpu-mode`, `yt-karpathy`, `yt-latent-space`, `yt-mlst`, `yt-sentdex`, `yt-umar-jamil`) returned HTTP 503 — read as a platform-wide transient block (new today, not a per-feed trap), logged and moved on per the no-fallback-ladder rule.
+- `reddit` returned HTTP 404 (not the documented 429) — same "skip, don't retry" handling applies; worth a look if it recurs (the `/top/.rss` path may have changed).
+- **Dedup catch:** `hf-trending-models` re-surfaced `ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF` (now trending score 248, was 194) — already written to `mistral-watch.md` on 2026-12-24 (snapshot-diff re-emitted it as a "new entrant" after it dropped off and re-entered the trending list); skipped as a duplicate, not re-added.
+- **HN cross-search dedup:** "Show HN: Stem Fission" (hn_id 51094636) was returned by both the `inference` and `RAG` Show-HN searches; "Show HN: Multiplayer ADE for Teams Alignment" / Chord (hn_id 51081274) was returned by the `RAG`, `MCP` and `agents` searches. Both counted once in `community.md`.
+- **Pass-1 drops (technical bar / off-topic, 4 items):** "Show HN: Domegle" (P2P video-chat app, no AI content — a keyword-mismatch hit from the `RAG` query), "Show HN: OpenSurgery" (browser surgical-training sim — robotics/3D, no AI-engineering angle, also a `RAG` query mismatch), "Show HN: yacht simulator" (non-AI, same query-mismatch pattern), and `yushui2022/Moltskin-Browser` (GitHub trending — an "anti-detect fingerprint browser" pitched for AI-agent automation; dropped as a detection-evasion-shaped product listing rather than genuine engineering content, not the kind of signal this radar is meant to surface).
+- **Borderline drop:** `Viggle/Qwen-Image-2.1-viggle-turbo` (HF trending Spaces) — a video-style-transfer demo Space with no disclosed technique beyond being a Gradio app; read as product-marketing-shaped rather than engineering content, dropped at triage pass 1.
+- **sand-ai/MAGI-2** going from `-preview` (this file's 2026-11-27 entry) to a full release lines up with today's two inference-engine day-0 posts (vLLM-Omni, SGLang Diffusion) — kept the release itself as a LOW-fit community anchor alongside the two highlighted engineering posts.
+- **Verification:** 4 of the 5 highlight-candidate slots used — `vLLM-Omni MAGI-2 day0`, `SGLang Diffusion+Miles MAGI-2 day0`, `vime v0.4.0` (all WebFetch, all substantive, all promoted to highlight) and the Netflix post-mortem (WebFetch 403 on both URL variants — the file's standing Medium-bot-check wall; the browser-UA curl retry this workflow calls for was blocked by this session's own permission controls this run, not a network/host issue — item kept, no highlight per the transport-error rule).
+- Highlight count: 3/3 slots used (`vLLM-Omni MAGI-2 day0`, `SGLang Diffusion+Miles MAGI-2 day0`, `vime v0.4.0` — all in `oss-ml-systems.md`).
+
+**Linear: UNAVAILABLE again this run — day 129** (standing since 2026-08-24; reconnect attempt via calling the server by name was refused again — "Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No review-queue cards created; today's 8 items (3 ⭐) are fully covered in `radar/oss-ml-systems.md`, `radar/bigtech-eng.md` and `radar/community.md` and should be backfilled to Linear once reconnected.
+
+Commit: `news: radar run 2026-12-29 (+8 items, 3 highlights, Linear unavailable)`.
