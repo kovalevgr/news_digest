@@ -14257,3 +14257,31 @@ Totals: 15 confirmed items, 3 highlights, 8 source errors (1 host-blocked, 6 You
 **Push notification: sent.** Three genuinely verified technical highlights today (AmaFloat's lossless BF16 compression runtime, Google/Inferact's vLLM-Omni Cloud TPU backend, and Meta+AMD's `index_select` kernel fix), and with Linear's review queue still down (day 130) there is no other place these surface for the owner before the next run — worth a heads-up now.
 
 Commit: `news: radar run 2026-12-30 (+15 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-30 06:0x UTC — daily — ok (+0 items, 0 companies fresh, Linear unavailable)
+
+Window since `2026-12-29T04:01:23 UTC` (last successful daily run: 2026-12-29 06:0x UTC; ~26h window).
+
+`python3 news/scripts/fetch_feeds.py`: 0 fresh TIER-1 candidates for all 11 companies (3 sources — nvidia, mistral, huggingface — returned `304 not modified`; the rest returned 0 new entries past their cursors). Gap-scraped all 11 per their ladder (one fallback attempt each, no loops):
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss, webfetch | 0 | webfetch (openai.com/news) | 9 posts visible (Dec 21–23); the 3 already-new since last run are already captured (Voyager, GPT-6.2 Cyber, GPT-Ada addendum, Animating worlds, ChatGPT Financial Services). Remaining 3 fall outside `category_keep` and were dropped per the fail-closed filter: "A Sonnet for Another Machine" (Safety and Alignment), "An update on OpenAI's approach to safety cases" (Safety and Alignment), "Opening an OpenAI Office in Canada" (Company) |
+| anthropic | fetch | 0 | fetch (anthropic.com/news) | All 4 visible posts (Dec 21: Opus 5.6/Sonnet 5.6, aligning-Claude report, constitution update, self-improvement speed limit) already captured. Page showed a bare "December 30, 2026" Announcements heading with no title/URL attached — not treated as an item, same standing pattern as prior runs |
+| google-deepmind | rss, webfetch | 0 | webfetch | Newest item on deepmind.google's own feed/blog is still the already-captured Dec 27 cryptanalysis post; "Introducing Gemini Helium" again surfaced at month-only precision on a blog.google URL — same as 2026-12-29, left unconfirmed (not deepmind.google's own feed) |
+| google-research | rss, webfetch | 0 | webfetch | Newest post is still Dec 23 (NMR structure elucidation), already captured |
+| microsoft | rss, webfetch | 0 | webfetch | Newest post on the Research blog index is still Dec 14 (refusal-behavior model edits), already captured |
+| nvidia | rss, webfetch | 0 | webfetch | Newest post on developer.nvidia.com/blog is still Dec 18 (modular Dynamo sidecar), already captured |
+| xai | jina, websearch | 0 | websearch | Anonymous Jina still blocked (401 AuthenticationRequiredError, standing cause, no `JINA_API_KEY`); WebSearch surfaced only Musk social-media reports (Grok 4.8/3.6T training plans, usage-limit promo) with no corresponding dated x.ai/news post — the official page's cached snapshot via search still shows only August entries, nothing confirmable added |
+| mistral | rss, webfetch | 0 | webfetch | Newest post on mistral.ai/news is still Dec 22 (Mistral Discovery), already captured |
+| huggingface | rss, webfetch | 0 | webfetch | The only two Dec-21-or-later posts on the generic /blog listing (LiquidAI's DFlash2 drafters, NVIDIA's Microduck Isaac-Sim post) are already captured; everything else visible is either older or community/individual (relative-dated, no clear org) |
+| cursor | rss, webfetch | 0 | webfetch | The only Dec-7-or-later changelog entry (Multiplayer Agents Everywhere you Work) is already captured |
+| perplexity | jina, websearch | 0 | websearch | Anonymous Jina still blocked (same 401 cause); WebSearch's clearest Dec item (Perplexity for Engineering, Dec 17) is already captured. Secondary mentions of unreleased "Bumblebee" and a query-compression research post surfaced with no confirmable date/URL on perplexity.ai/hub/blog — left unconfirmed, not added |
+
+Totals: 0 items, 0 companies fresh, 0 errors — a genuinely quiet day: every gap-scrape across all 11 companies confirmed its most recent visible post is already in `topics/`, or (OpenAI) correctly filtered by category, or (xAI/Perplexity) unconfirmable via the available fallback transports. First run since this file's history began logging with zero new items across the board.
+
+**Linear: UNAVAILABLE again this run — standing since 2026-08-24 (day 131 by calendar).** Reconnect attempt via calling the server by name was refused again ("Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). Moot for this run (0 new items, nothing to create), but the standing reconnect is still owner action needed: reconnect via claude.ai Settings → Connectors, and grant the connector to this routine specifically.
+
+**Git housekeeping.** Session started detached at `7dc2bdb` (today's radar-run commit), local `main` behind by 4 commits. Fetched and fast-forwarded `main` to `origin/main` (`7dc2bdb`) before starting; no conflicts, no lost work.
+
+Commit: `news: daily run 2026-12-30 (+0 items, 0 companies fresh, Linear unavailable)`.
