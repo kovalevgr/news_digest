@@ -14219,3 +14219,39 @@ Totals: 3 items (OpenAI), 1 company fresh, 0 errors (10 gap-scrapes attempted be
 **Git housekeeping.** Session started with local `main` behind `origin/main` by the prior radar-run commit (detached HEAD at the radar commit, matching remote). Fast-forwarded `main` to `origin/main` and checked it out before starting; no conflicts, no lost work.
 
 Commit: `news: daily run 2026-12-29 (+3 items, 1 company fresh, Linear unavailable)`.
+
+## 2026-12-30 05:0x UTC — radar — ok (+15 items, 3 highlights, Linear unavailable)
+
+Window since `2026-12-29T03:03:07 UTC` (fetch_radar.py's own cursor state).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 2 | 2 | - |
+| bigtech-eng | 0 | 0 | 1 (`github-ai` — proxy 403, `github.blog` tunnel refused despite being on the env allowlist) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 2 | 2 | 1 (`latent-space` — proxy 403; the feed redirected to bare `latent.space`, which is off the allowlist even though `www.latent.space` is on it) |
+| youtube | 5 | 4 | 6 (`yt-gpu-mode`, `yt-karpathy`, `yt-latent-space`, `yt-mlst`, `yt-sentdex`, `yt-umar-jamil` — all HTTP 503, same platform-wide pattern as 2026-12-29; `yt-ai-engineer` alone was healthy) |
+| community | 26 (pre-dedup, incl. cross-source repeats) | 7 | 1 (`reddit` — HTTP 404, same as 2026-12-29; skipped, no retry) |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 15 confirmed items, 3 highlights, 8 source errors (1 host-blocked, 6 YouTube 503s, 1 reddit 404), 0 companies lost beyond the above.
+
+**Triage detail.**
+
+- **Dedup catch (file-level, not just same-run):** `hn-show-inference`/`hn-show-rag` re-surfaced "Show HN: Stem Fission" (facebookresearch/stem-fission) and `hn-show-rag` re-surfaced "Show HN: Kalino" (anycua/kalino) — both already written to `community.md`'s `2026-W53` section on 2026-12-29. Checked by canonical URL against the file before counting; both skipped as duplicates, not re-added. (HN's `created_at_i` cursor per query apparently re-admits an item once a *different* Show-HN query sees it for the first time, even after another query already surfaced it yesterday — worth a note for whoever next touches `fetch_radar.py`'s HN adapter, though out of scope for a research-only run.)
+- **Cross-search dedup within today's run:** "Show HN: Chorus Review" was returned by 5 of the 6 Show-HN searches (ai50/inference/rag/mcp/agents); "Show HN: Trapman" by 3 (ai50/rag/agents); "Show HN: Kanti TTS" by 2 (rag/mcp). Each counted once.
+- **Pass-1 drops (technical bar / off-topic, 5 items):** "Show HN: Domegle" (P2P video chat, no AI content — `RAG`-query keyword mismatch, same pattern as 2026-12-29's drop), "Show HN: Learn to crew and skipper a yacht" (3D sim, non-AI, same `RAG`-query mismatch), "Show HN: Poldrix" (a general self-hosted data platform, AGPL — no disclosed AI/ML angle), and two HF trending Spaces (`rafaelcaricio/portrait-acting-studio`, `Roh29/qwen-image-21-uncensored`) — both demo Gradio/static Spaces with no disclosed technique beyond being front-ends, product-marketing-shaped per the same standard applied to `Viggle/Qwen-Image-2.1-viggle-turbo` on 2026-12-29.
+- **Pass-2 / budget drops (6 items, kept out to stay inside the ≤15/day budget — "when in doubt, drop"):** "Show HN: Trapman" (honeypot-for-AI-agents — genuine engineering but a security/anti-bot tangent, not a core-topic match), "Show HN: Kalino" (voice-model alternative — duplicative with Kanti TTS' small-TTS angle and the weaker of the two; also a file-level duplicate per above, doubly out), two of three HF daily papers — "TFM-Rank" (tabular-model ranking, tangential to the owner's LLM/agent core) and "ChangeJEPA" (world-model planning — explicitly LOW per `interests.md`'s robotics/3D bucket), and two GitHub-trending entries — `thisnick/agent-wechat` (an agent-enabled WeChat client, more product than technique) and `NVIDIA/warp` (an established, evergreen GPU-simulation library resurfacing with no new-release signal, robotics-adjacent — explicit LOW bucket). Also dropped the YouTube "AI Engineer Rewind 2026" 24-hour compilation video (lower unique signal than a specific talk — kept the channel's 4 single-topic shorts instead).
+- **Verification (5/5 slots used):** `vLLM-Omni` Cloud TPU backend (WebFetch, substantive, no numbers given but real engineering depth — promoted to highlight), PyTorch `index_select` AMD kernel post (WebFetch, substantive with full benchmark tables — promoted to highlight), `openbmb/MiniCPM-o-5_5` (WebFetch, substantive but the page's own benchmark-comparison sentence is self-contradictory — kept as a strong regular item, not promoted), `AmaLS367/AmaFloat` (`git clone --depth 1` README, substantive with extensive concrete numbers — promoted to highlight), and the YouTube short "The Agent Made Up an Email. The Judge Approved It." (WebFetch returned only YouTube's nav chrome, same standing bot-check wall as every prior YouTube verification attempt — transport failure, item kept as a regular radar entry, not promoted).
+- Highlight count: 3/3 slots used — `Show HN: Running Qwen4-35B-A3B without quantization on a 4GB laptop GPU` (AmaFloat, `community.md`, top pick), `Introducing the Cloud TPU Backend for vLLM-Omni` (`oss-ml-systems.md`, second pick), `From Atomic Contention to 100x Speedups... index_select Backward on AMD GPUs` (`oss-ml-systems.md`, third pick).
+
+**Environment note (informational, no action taken this run):** `github.blog` is listed in this environment's network allowlist (confirmed via `get_environment`) but still returned a proxy tunnel 403 for `github-ai`'s feed fetch this run — a transient or host-specific gap, not a missing-allowlist-entry issue like the recurring `latent.space`/`github.blog`-adjacent misses noted on other days. Not escalated as a new environment-change request since there's no evidence yet it's a standing config gap rather than a one-off.
+
+**Linear: UNAVAILABLE again this run — day 130 by calendar (standing since 2026-08-24).** Reconnect attempt via calling the server by name was refused again ("Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No review-queue cards created; today's 15 items (3 ⭐) are fully covered in `radar/oss-ml-systems.md`, `radar/practitioner-blogs.md`, `radar/youtube.md` and `radar/community.md` and should be backfilled to Linear once reconnected.
+
+**Git housekeeping.** Session started with HEAD detached at `58f28ff` (yesterday's daily commit), local `main` stale at `a89a395`. `git ls-remote` / `git fetch` confirmed `origin/main` was already at `58f28ff` — the prior sessions' pushes had landed; this was the same session-start artifact noted on 2026-12-28/29, not a lost-push issue. Fast-forwarded local `main` to `58f28ff` and checked it out before starting; no conflicts, no lost work.
+
+Commit: `news: radar run 2026-12-30 (+15 items, 3 highlights, Linear unavailable)`.
