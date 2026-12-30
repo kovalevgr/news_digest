@@ -14254,4 +14254,6 @@ Totals: 15 confirmed items, 3 highlights, 8 source errors (1 host-blocked, 6 You
 
 **Git housekeeping.** Session started with HEAD detached at `58f28ff` (yesterday's daily commit), local `main` stale at `a89a395`. `git ls-remote` / `git fetch` confirmed `origin/main` was already at `58f28ff` — the prior sessions' pushes had landed; this was the same session-start artifact noted on 2026-12-28/29, not a lost-push issue. Fast-forwarded local `main` to `58f28ff` and checked it out before starting; no conflicts, no lost work.
 
+**Push notification: sent.** Three genuinely verified technical highlights today (AmaFloat's lossless BF16 compression runtime, Google/Inferact's vLLM-Omni Cloud TPU backend, and Meta+AMD's `index_select` kernel fix), and with Linear's review queue still down (day 130) there is no other place these surface for the owner before the next run — worth a heads-up now.
+
 Commit: `news: radar run 2026-12-30 (+15 items, 3 highlights, Linear unavailable)`.
