@@ -14285,3 +14285,41 @@ Totals: 0 items, 0 companies fresh, 0 errors — a genuinely quiet day: every ga
 **Git housekeeping.** Session started detached at `7dc2bdb` (today's radar-run commit), local `main` behind by 4 commits. Fetched and fast-forwarded `main` to `origin/main` (`7dc2bdb`) before starting; no conflicts, no lost work.
 
 Commit: `news: daily run 2026-12-30 (+0 items, 0 companies fresh, Linear unavailable)`.
+
+## 2026-12-31 05:0x UTC — radar — ok (+7 items, 3 highlights, Linear unavailable)
+
+Window since `2026-12-30T03:02:59 UTC` (fetch_radar.py's own cursor state).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 1 | 1 | - |
+| bigtech-eng | 0 | 0 | 1 (`github-ai` — proxy 403, same `github.blog`-adjacent tunnel-refused pattern as 2026-12-30) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 0 | 0 | 1 (`latent-space` — proxy 403, same standing cause as 2026-12-30: redirects to bare `latent.space`, off the allowlist even though `www.latent.space` is on it) |
+| youtube | 0 | 0 | 7 (`yt-ai-engineer`, `yt-gpu-mode`, `yt-karpathy`, `yt-latent-space`, `yt-mlst`, `yt-sentdex`, `yt-umar-jamil` — all HTTP 503, a platform-wide outage this run, no exceptions today) |
+| community | 24 (pre-dedup, incl. cross-source repeats) | 6 | 1 (`reddit` — HTTP 404, same standing cause as recent runs; skipped, no retry) |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 7 confirmed items, 3 highlights, 9 source errors (1 host-blocked, 7 YouTube 503s, 1 reddit 404), 0 companies lost beyond the above.
+
+**Triage detail.**
+
+- **File-level dedup catch (3 items):** `hn-show-quantization` re-surfaced "Show HN: Running Qwen4-35B-A3B without quantization on a 4GB laptop GPU" (AmaLS367/AmaFloat) — already written to `community.md`'s `2026-W53` section as the 2026-12-29 top pick; `hn-show-rag`/`hn-show-mcp` re-surfaced "Show HN: Kanti TTS" (kantiai.com) and "Show HN: Kalino" (anycua/kalino) — both already captured 2026-12-29. Checked by canonical URL against the file before counting; all three skipped as duplicates, not re-added (same recurring HN-cursor re-admission behavior noted 2026-12-30 — still out of scope for a research-only run).
+- **Same-story dedup (judgement, 2 items):** `hf-trending-models`' `facebook/stem-fission` is the HF model page for the same Meta FAIR release already captured 2026-12-29 via "Show HN: Stem Fission" (facebookresearch/stem-fission on GitHub) — same release, different URL, skipped. `hf-trending-spaces`' `mrfakename/tinyasr` is a GPL-3.0-licensed Space also named "TinyASR" (AIApplication schema, creator mrfakename) — WebFetch only returned the page's client-rendered Svelte shell (no readable body beyond the schema.org block), but the name, license and ASR-on-device subject all point to the same underlying project as the 2026-12-17 TinyASR highlight (Telegram's `tinyasr`/`dkaraush/tinyasr`); treated as same-story under reasonable doubt rather than added as a second entry.
+- **Cross-search dedup within today's run:** "Show HN: Trapman" was returned by 3 of the 5 Show-HN searches (ai50/rag/agents); "Show HN: Strict" by 2 (ai50/mcp); "Show HN: VG" by 2 (rag/mcp); "Show HN: Kanti TTS" by 2 (rag/mcp, already a file-level duplicate above). Each counted once.
+- **Pass-1 drops (technical bar / off-topic, 4 items):** "Show HN: Strict – Peer-to-peer Mac screen sharing powered by Tailscale" (no AI/ML content — `ai50`/`MCP`-query keyword mismatch, same pattern as past runs' off-topic Show-HN catches), "Show HN: Hack is now optimized for iPhone Duo, plus toggle to block AI posts" (a Hacker-News-reader app update; its one AI-adjacent feature is a toggle to *block* AI content, not an engineering technique), "Show HN: Live California utility outage scoreboard and 24h storm replay" (no AI/ML content — `RAG`-query mismatch), and the lobsters item "Anthropic's hidden tracking tool in Claude" (an Axios investigative piece on a product controversy — policy/media coverage, not engineering/technique/benchmark/release content; also better suited to company-core monitoring than this technical radar, and out of scope for this routine either way).
+- **Pass-1 drops (no disclosed technique, 3 items):** `hf-trending-models`' `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` (trending on NSFW-unlock demand for an existing model, not a new technique or release), `hf-trending-spaces`' `codepawl/simready-glb-viewer` (a 3D-asset viewer utility, no disclosed AI/ML component beyond the HF-Spaces hosting), and `hf-trending-spaces`' `selfit-camera/Omni-Image-Editor` (published 2025-12-13 — over a year stale, resurfacing as a trending anomaly with no new-release signal; also sits in `interests.md`'s explicit LOW video/image-gen bucket, doubly out).
+- **Pass-2 drops (2 items, thin evidence):** "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX" (colombo-77/trapman, 191 pts) — a genuine engineering build, but the same security/anti-bot tangent dropped on 2026-12-30 for being off the owner's core topics, now recurring for a second day on the HN feeds; "Show HN: Agnet Native Software Factory" (rpgeeganage/useless_os, 14 pts) — low signal and an ambiguous, possibly-joke-shaped title/repo name, outside today's verification slots, held back rather than guessed at.
+- **Verification (5/5 slots used):** `mattpocock/skills` (`git clone --depth 1` README + skill files, substantive — 17 named skills with a stated rationale per skill, ~60k-subscriber author — promoted to highlight), `OpenDesign-MCP` (`git clone --depth 1` README + AGENTS.md, substantive — concrete per-source index sizes and a real refresh/safety pipeline — promoted to highlight), `OCR Without Neural Nets` (WebFetch of the HF papers page + the linked GitHub repo's README, substantive — full benchmark table against Tesseract, honest limits, live demo — promoted to highlight), the PyTorch TLX-kernels post (WebFetch, substantive — full before/after tables, accuracy-regression CIs, an honestly disclosed memory tradeoff — not promoted, today's 3 highlight slots went to the items above), and `mrfakename/tinyasr` (WebFetch, transport returned only the page's JS/CSS shell — used for the same-story dedup call above, not for a fresh entry).
+- Highlight count: 3/3 slots used — `OCR Without Neural Nets` (`community.md`, top pick), `mattpocock/skills — Skills For Real Engineers` (`community.md`, second pick), `OpenDesign-MCP` (`community.md`, third pick).
+
+**Linear: UNAVAILABLE again this run — day 132 by calendar (standing since 2026-08-24).** Reconnect attempt via calling the server by name was refused again ("Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No review-queue cards created; today's 7 items (3 ⭐) are fully covered in `radar/oss-ml-systems.md` and `radar/community.md` and should be backfilled to Linear once reconnected.
+
+**Git housekeeping.** Session started with local `main` already up to date with `origin/main` (clean working tree, no detached-HEAD artifact this time) — no fast-forward needed before starting.
+
+**Push notification: sent.** Three verified HIGH-fit highlights with no Linear review queue to surface them in otherwise (day 132 down) — a classical-CV OCR technique that beats Tesseract on half its benchmark tasks with 797 lines and zero neural nets, a well-known TypeScript educator's day-to-day agent-skill set, and an MCP server indexing 200k UI components — all genuinely reproducible/usable, worth a heads-up now.
+
+Commit: `news: radar run 2026-12-31 (+7 items, 3 highlights, Linear unavailable)`.
