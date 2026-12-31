@@ -14323,3 +14323,31 @@ Totals: 7 confirmed items, 3 highlights, 9 source errors (1 host-blocked, 7 YouT
 **Push notification: sent.** Three verified HIGH-fit highlights with no Linear review queue to surface them in otherwise (day 132 down) — a classical-CV OCR technique that beats Tesseract on half its benchmark tasks with 797 lines and zero neural nets, a well-known TypeScript educator's day-to-day agent-skill set, and an MCP server indexing 200k UI components — all genuinely reproducible/usable, worth a heads-up now.
 
 Commit: `news: radar run 2026-12-31 (+7 items, 3 highlights, Linear unavailable)`.
+
+## 2026-12-31 06:0x UTC — daily — ok (+0 items, 0 companies fresh, Linear unavailable)
+
+Window since `2026-12-30T04:01:35 UTC` (last successful daily run: 2026-12-30 06:0x UTC; ~26h window, per `fetch_feeds.py`'s own cursor state).
+
+`python3 news/scripts/fetch_feeds.py`: 0 fresh TIER-1 candidates for all 11 companies (3 sources — nvidia, mistral, huggingface — returned `304 not modified`; `google-deepmind`'s rss flagged `TRAP/not-a-feed` for the first time on record for this feed — a transient false positive, same pattern as the recurring one noted 2026-11-10/11, not a standing config issue; the rest returned 0 new entries past their cursors). Gap-scraped all 11 per their ladder (one fallback attempt each, no loops):
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss, webfetch | 0 | webfetch (openai.com/news) | Newest visible post is Dec 23 ("Animating worlds", already captured) plus "A Sonnet for Another Machine" (Dec 23, Safety and Alignment) — correctly filtered by the fail-closed category rule, same as other Safety/Company posts on this page |
+| anthropic | fetch | 0 | fetch (anthropic.com/news) | All 4 Dec-21 posts already captured; newest listed item is a bare "December 31, 2026" section heading with no title/URL attached — not treated as an item, same standing pattern as prior runs |
+| google-deepmind | rss (TRAP/not-a-feed), webfetch | 0 | webfetch | "Introducing Gemini Helium" again surfaced at month-only precision on a blog.google URL with no confirmable day — same as 2026-12-29/30, left unconfirmed; no other new items visible on deepmind.google/blog page 1 |
+| google-research | rss, webfetch | 0 | webfetch | Newest post is still Dec 23 (NMR structure elucidation), already captured |
+| microsoft | rss, webfetch | 0 | webfetch | Newest post on the Research blog index is still Dec 14 (refusal-behavior model edits), already captured |
+| nvidia | rss, webfetch | 0 | webfetch | TIER-1 confirmed 304 not-modified; webfetch of the blog listing showed only Dec 8–17 posts, all already captured or already evaluated/dropped on their original day per standing run-log notes (pure tutorials) |
+| xai | jina (401, no JINA_API_KEY), websearch | 0 | websearch | No x.ai/news post confirmable for Dec 30/31; only secondary coverage of a Dec 25 Musk social-media post about Grok 4.8 training, no corresponding dated x.ai/news URL |
+| mistral | rss, webfetch | 0 | webfetch | TIER-1 confirmed 304 not-modified; webfetch listing newest is still Dec 22 (Mistral Discovery), already captured |
+| huggingface | rss, webfetch | 0 | webfetch | TIER-1 confirmed 304 not-modified; webfetch listing newest absolute-dated post is still Dec 21 (DFlash2/Microduck, already captured) |
+| cursor | rss, webfetch | 0 | webfetch | Newest changelog entry is still Dec 7 (Multiplayer Agents), already captured |
+| perplexity | jina (401, no JINA_API_KEY), websearch | 0 | websearch | No perplexity.ai/hub/blog post confirmable for Dec 30/31; closest WebSearch hits (Dec 17 Perplexity for Engineering, Dec 21 Search API) are already captured |
+
+Totals: 0 items, 0 companies fresh, 0 errors — the second consecutive quiet day across all 11 companies (first was 2026-12-30); every gap-scrape confirmed its most recent visible post is already in `topics/`, correctly category-filtered (OpenAI), or unconfirmable via available fallback transports (xAI/Perplexity, both still blocked on anonymous Jina without `JINA_API_KEY`).
+
+**Linear: UNAVAILABLE again this run — standing since 2026-08-24 (day 133 by calendar).** Reconnect attempt via calling the server by name was refused again ("Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). Moot for this run (0 new items, nothing to create); the standing reconnect is still owner action needed: reconnect via claude.ai Settings → Connectors, and grant the connector to this routine specifically.
+
+**Git housekeeping.** Session started with HEAD detached at `c57e47f` (today's radar-run commit, the live `origin/main` tip), clean working tree. Checked out `main` and fast-forwarded to `origin/main` (already at the same commit) before starting; no conflicts, no lost work.
+
+Commit: `news: daily run 2026-12-31 (+0 items, 0 companies fresh, Linear unavailable)`.
