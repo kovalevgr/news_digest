@@ -14351,3 +14351,43 @@ Totals: 0 items, 0 companies fresh, 0 errors — the second consecutive quiet da
 **Git housekeeping.** Session started with HEAD detached at `c57e47f` (today's radar-run commit, the live `origin/main` tip), clean working tree. Checked out `main` and fast-forwarded to `origin/main` (already at the same commit) before starting; no conflicts, no lost work.
 
 Commit: `news: daily run 2026-12-31 (+0 items, 0 companies fresh, Linear unavailable)`.
+
+## 2026-12-31 07:0x UTC — deep-dive — blocked (Linear unavailable)
+
+**Blocked at step 1 (PICK): the Linear MCP server refused the session's existing sign-in
+(re-authorization required; one reconnect attempt made via a ToolSearch call naming Linear,
+refused again — "The user needs to sign in"). Same state as every run since 2026-08-24 —
+129 days by calendar (Aug 24 → Dec 31; this morning's daily entry said "day 133" — the
+daily counter's drift persists, the calendar count stays authoritative per the 12-21
+deep-dive correction).** (The separate `plugin:design:linear` server also failed to
+connect, `ERR_PROXY_TUNNEL` proxy 403, as in prior runs.) The deep dive's only input is
+the `hot` label on cards in Linear project "Radar"; with the board unreadable there is no
+way to know which cards the owner approved, and no repo-side fallback exists — picking
+items by own judgement would bypass the owner-approval gate. Cards processed: 0.
+Files written: 0 (`radar/deep/` still holds only `TEMPLATE.md`). Leftovers: unknown (the
+queue is unreadable, not known-empty).
+This is the fourteenth consecutive fully-blocked deep-dive run under the current Mon/Thu
+cadence (11-16, 11-19, 11-23, 11-26, 11-30, 12-03, 12-07, 12-10, 12-14, 12-17, 12-21,
+12-24, 12-28, 12-31); the pipeline has produced zero documents since going live 2026-08-27.
+
+**Git housekeeping.** Session started with HEAD detached at `12d51f4` (this morning's
+daily commit), local `main` and local `origin/main` ref both stale at `be846af` — the
+known session-start artifact confirmed harmless in the 12-28 deep-dive correction.
+`git ls-remote` confirmed the real remote `main` was already at `12d51f4`; fast-forwarded
+local `main` be846af→12d51f4 and checked it out. No lost pushes, nothing to repair remotely.
+
+Owner action needed (unchanged): reconnect the Linear connector via claude.ai Settings →
+Connectors (https://claude.ai/customize/connectors), AND add it to this routine under
+Connectors at https://claude.ai/code/routines/trig_01AKS6icTRvmwSuoErmaCfCp — a routine
+run only gets the connectors saved on the routine itself, so reconnecting the account
+alone may not be enough. Radar collection remains healthy (this morning's radar run added
++7 items, 3 verified highlights), so once Linear is back the review queue can be
+backfilled from the radar files and the next Mon/Thu run picks up any `hot` backlog
+automatically (up to 3 cards per run, oldest first).
+
+**Push notification: not sent** — the standing Linear blockage was already pushed to the
+owner this morning (the 12-31 radar run's notification, which led with "day 132 down" /
+no review queue); a second same-day push for the same standing condition adds noise, not
+information. Nothing else in this run was new.
+
+Commit: `news: deep dive 2026-12-31 (0 cards, blocked — Linear unavailable)`.
