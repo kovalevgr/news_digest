@@ -5,7 +5,7 @@ aliases:
   - Gemini
 sources:
   - https://deepmind.google/blog/rss.xml
-updated: 2026-12-28
+updated: 2027-01-01
 ---
 
 MOC page for **Google DeepMind** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
@@ -17,6 +17,7 @@ MOC page for **Google DeepMind** — AI-news items collected daily by the news r
 
 ## 2026-W51
 
+- **2026-12-18** — [Introducing Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) — DeepMind/Google announce Gemini Helium, successor to Gemini 4 Hydrogen, positioned for coding agents and high-volume work, keeping Hydrogen's 1M-token context window; full detail unreachable (blog.google not allowlisted in this cloud env). Backfilled: missed by prior gap-scrapes since 2026-12-18, found today via deepmind.google/blog's listing page, confirmed via secondary coverage (WebSearch).
 - **2026-12-16** — [Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1](https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/) — DeepMind announces Gemini Live 1 and Gemini Live Duplex 1, new real-time conversational models; full detail unreachable (redirects to blog.google, not allowlisted in this cloud env).
 - **2026-12-16** — [Advancing frontier cyber defense with Gemini Titanium](https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/) — DeepMind announces Gemini Titanium, framed around frontier cyber defense; full detail unreachable (redirects to blog.google, not allowlisted in this cloud env).
 - **2026-12-15** — [Gemini Decision 2: A frontier decision model](https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/) — DeepMind announces Gemini Decision 2, successor to the November Gemini Decision 1 fast multimodal-decision model; full detail unreachable (redirects to blog.google, not allowlisted in this cloud env).

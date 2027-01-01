@@ -14428,3 +14428,33 @@ Totals: 10 confirmed items, 2 highlights, 9 source errors (1 `github-ai` proxy-4
 **Push notification: sent.** Two genuinely verified, substantive highlights today (Sebastian Raschka's full-year architecture/training census across 110 models, and a from-scratch PyTorch core rebuild with measured benchmarks) — on top of Linear's review queue still being down (131 days), there is no other place these surface for the owner before the next run.
 
 Commit: `news: radar run 2027-01-01 (+10 items, 2 highlights, Linear unavailable)`.
+
+## 2027-01-01 06:0x UTC — daily — ok (+2 items, 2 companies fresh, Linear unavailable)
+
+Window since `2026-12-31T04:01:58 UTC` (last successful daily run: 2026-12-31 06:0x UTC; ~26h window, per `fetch_feeds.py`'s own cursor state).
+
+`python3 news/scripts/fetch_feeds.py`: 0 fresh TIER-1 candidates for all 11 companies (`google-deepmind`'s rss flagged `TRAP/not-a-feed` again — second time on record, same transient-false-positive pattern as 2026-12-31 and 2026-11-10/11, not a standing config issue; the rest returned 0 new entries past their cursors, several via 304). Gap-scraped all 11 per their ladder (one fallback attempt each, no loops):
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss, webfetch | 0 | webfetch (openai.com/news) | Newest confirmed item still Dec 23 (Animating worlds, already captured); 4 newer-looking posts on the page correctly fail-closed filtered — "A Sonnet for Another Machine" (Dec 23, Safety and Alignment), "An update on OpenAI's approach to safety cases" (Dec 22, Safety and Alignment), "Opening an OpenAI Office in Canada" (Dec 22, Company), "GPT-Ada helps physicists make progress on decades-old problems" (Dec 21, Science) — none in the `{Product, Engineering, Research, Publication, Release}` keep list |
+| anthropic | fetch, webfetch | 0 | webfetch (anthropic.com/news) | Newest visible post still Dec 21 (all 4 already captured); "Expanding our safeguards on AI research" (Dec 18) already captured under `## 2026-W51` |
+| google-deepmind | rss (TRAP/not-a-feed), webfetch | **1** | webfetch (deepmind.google/blog) + WebSearch (blog.google unreachable) | **Backfill:** "Introducing Gemini Helium" (Dec 18) — successor to Gemini 4 Hydrogen, missed by every gap-scrape since its publish date because it lives on blog.google (not allowlisted; same standing block as the Dec 16 Gemini Live Duplex/Titanium misses). Surfaced today only via deepmind.google/blog's listing page; primary source still unreachable, confirmed via secondary coverage (WebSearch) — contested pricing figures across secondary sources deliberately left out of the card. Added to `topics/google-deepmind.md` under `## 2026-W51`, artifact `artifacts/2026-12-18-google-deepmind-gemini-helium.md` |
+| google-research | rss, webfetch | 0 | webfetch (research.google/blog) | Newest post still Dec 23 (NMR structure elucidation), already captured |
+| microsoft | rss, webfetch | 0 | webfetch (microsoft.com/en-us/research/blog) | Newest post still Dec 14 (refusal-behavior model edits), already captured |
+| nvidia | rss, webfetch | 0 | webfetch (developer.nvidia.com/blog) | Newest genuine announcement still Dec 18 (Run Any Inference Engine/Dynamo), already captured; 3 Dec 17 posts visible on the page (Fine-Tune Nemotron w/ PyTorch, OpenShell/NeMo Relay, Torch-TensorRT-RTX) are pure tutorials/how-tos, correctly dropped per the "genuine announcements only" rule, same as prior days |
+| xai | jina (401, no JINA_API_KEY), websearch | 0 | websearch | No x.ai/news post confirmable for Dec 31/Jan 1; WebSearch returned only stale cached snapshots (Oct 2026 and earlier) |
+| mistral | rss, webfetch | 0 | webfetch (mistral.ai/news) | Newest post still Dec 22 (Mistral Discovery), already captured |
+| huggingface | rss, webfetch | **1** | webfetch (huggingface.co/blog) | **Backfill:** "Agentic Resource Discovery 1.0 and Banyan" (Dec 30) — a runtime tool/skill/dataset discovery protocol + indexing service (125,000+ public variables), missed by TIER-1 RSS across the Dec 30–31 gap; confirmed today via direct WebFetch of the primary source. Added to `topics/huggingface.md` under a new `## 2026-W53` heading, artifact `artifacts/2026-12-30-huggingface-agentic-resource-discovery.md` |
+| cursor | rss, webfetch | 0 | webfetch (cursor.com/changelog) | Newest changelog entry still Dec 7 (Multiplayer Agents), already captured |
+| perplexity | jina (401, no JINA_API_KEY), websearch | 0 | websearch | No perplexity.ai/hub/blog post confirmable for Dec 31/Jan 1; WebSearch returned only stale/cached results (up to Dec 2026, none datable to the window) |
+
+Totals: 2 items, 2 companies fresh (google-deepmind, huggingface — both backfills of items the standing blog.google block and a TIER-1 RSS gap had missed), 1 transient TRAP false-positive (deepmind rss), 2 expected Jina 401s (xai/perplexity, no `JINA_API_KEY`), 0 other errors.
+
+**Linear: UNAVAILABLE again this run — 132 days since 2026-08-24 (calendar-accurate count, per the 2027-01-01 05:0x radar entry's correction basis).** Reconnect attempt via calling the server by name was refused again ("Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No cards created for the 2 new items; owner action needed remains: reconnect via claude.ai Settings → Connectors, and grant the connector to this routine specifically.
+
+**Git housekeeping.** Session started with HEAD detached at `10da4b2` (this morning's radar-run commit, the live `origin/main` tip), clean working tree; local `main` was stale at `be846af` (4 commits behind). Fetched and fast-forwarded `main` to `origin/main` — no conflicts, no lost work, same recurring session-start pattern as prior days.
+
+**Push notification: decision.** One genuinely new, substantive item today (Hugging Face's Agentic Resource Discovery/Banyan — a real protocol + indexed service with a concrete author-reported benchmark) on top of the backfilled Gemini Helium model release, against a Linear review queue still down 132 days — both items are only visible in this repo's files until the owner looks. Combined with this morning's radar push (2 highlights, same standing Linear blockage), a second same-day notification would repeat the Linear point without new information; the two new items are genuinely new content though, so notifying with just those, briefly.
+
+Commit: `news: daily run 2027-01-01 (+2 items, 2 companies fresh, Linear unavailable)`.

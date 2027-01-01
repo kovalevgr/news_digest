@@ -5,10 +5,14 @@ aliases:
   - HuggingFace
 sources:
   - https://huggingface.co/blog/feed.xml
-updated: 2026-12-22
+updated: 2027-01-01
 ---
 
 MOC page for **Hugging Face** — AI-news items collected daily by the news routine (see [[workflow]]); newest week on top, one line per item.
+
+## 2026-W53
+
+- **2026-12-30** — [Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data](https://huggingface.co/blog/agentic-resource-discovery) — Hugging Face publishes ARD 1.0, a runtime tool/skill/dataset discovery protocol for AI agents, plus Banyan, a discovery service indexing 125,000+ public variables (SEC, World Bank, Eurostat), free with no API key; authors report 65% less agent wall time and 50% lower inference cost in their own tests.
 
 ## 2026-W52
 
