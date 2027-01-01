@@ -14391,3 +14391,40 @@ no review queue); a second same-day push for the same standing condition adds no
 information. Nothing else in this run was new.
 
 Commit: `news: deep dive 2026-12-31 (0 cards, blocked — Linear unavailable)`.
+
+## 2027-01-01 05:0x UTC — radar — ok (+10 items, 2 highlights, Linear unavailable)
+
+Window since `2026-12-31T03:02:55 UTC` (fetch_radar.py's own cursor state).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 0 | 0 | - |
+| bigtech-eng | 0 | 0 | 1 (`github-ai` — proxy 403, tunnel-refused on `github.blog`, same standing pattern as prior runs) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 2 | 2 | 1 (`latent-space` — proxy 403, same standing `latent.space`-redirect tunnel block) |
+| youtube | 4 | 4 | 6 (`yt-gpu-mode`, `yt-karpathy`, `yt-latent-space`, `yt-mlst`, `yt-sentdex`, `yt-umar-jamil` — all HTTP 503, a platform-wide outage this run; only `yt-ai-engineer` came through clean) |
+| community | 13 (pre-dedup, incl. cross-source repeats) | 4 | 1 (`reddit` — HTTP 404, same standing cause as recent runs; skipped, no retry) |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 10 confirmed items, 2 highlights, 9 source errors (1 `github-ai` proxy-403, 1 `latent-space` proxy-403, 6 YouTube 503s, 1 `reddit` 404), 0 companies lost beyond the above.
+
+**Triage detail.**
+
+- **File-level dedup catch (1 item):** `hn-show-mcp`'s "Show HN: I indexed 200k UI components so Claude stops building its own" (`mishafyi/OpenDesign-MCP`, 22 pts) is the exact same repo already written to `community.md`'s `2026-W53` section as the 2026-12-30 third-pick highlight (via `github-trending` that day) — same canonical URL, checked before counting, skipped as a duplicate rather than re-added or double-highlighted.
+- **Cross-search dedup within today's run (2 stories):** "Show HN: Strict – Peer-to-peer Mac screen sharing powered by Tailscale" was returned by both `hn-show-ai50` and `hn-show-mcp`; "Show HN: Raxis – I rebuilt PyTorch's core to understand how it works" was returned by both `hn-show-rag` and `hn-show-agents`. Each counted once.
+- **Pass-1 drops (off-topic / no disclosed AI-ML content, 3 items):** "Show HN: Strict" (a Tailscale-based Mac screen-sharing tool — no AI/ML content, keyword-match false positive on the `ai50`/`mcp` saved searches); "Show HN: Hack is now optimized for iPhone Duo, plus toggle to block AI posts" (an HN-reader app update whose only AI-adjacent feature is a toggle to *block* AI content); "Show HN: Convert raster images to editable SVGs in the browser – VectorRabbit" (no disclosed AI/ML component, 11 pts).
+- **Pass-2 drop (thin signal, 1 item):** "Show HN: Agnet Native Software Factory" (`rpgeeganage/useless_os`, 14 pts, 0 comments, no feed summary) — ambiguous, possibly-joke-shaped title/repo name; held back rather than guessed at, outside today's verification slots.
+- **`hf-trending-spaces` drops (2 items):** `Lynote/ai-study-guide-maker` (a consumer study-guide demo app, no engineering depth beyond the HF-Spaces hosting) and `linoyts/gnm-face-expression-editor` (a Gradio face-expression demo — sits in `interests.md`'s explicit LOW video/image-gen bucket and thin on disclosed technique either way).
+- **Verification (5/5 slots used):** Sebastian Raschka's "The State of LLMs 2026" (WebFetch, substantive — 110-model architecture/training census with named techniques and linked primary sources — promoted to highlight); `pgmesa/raxis` (`git clone --depth 1` README, substantive — a working from-scratch PyTorch core with a measured side-by-side blog series — promoted to highlight); Simon Willison's "Grok 5 and River-1-Base" (WebFetch, verified but thinner — mostly relayed announcement text with one informal pelican-SVG test — not promoted, MEDIUM fit); `mishafyi/OpenDesign-MCP` (`git clone --depth 1` README, substantive but recognized as today's file-level duplicate above, spent rather than wasted — confirmed the dedup call with certainty); Brendan Gregg's "Performance Prompts" (WebFetch + one curl retry, both blocked — `www.brendangregg.com` does not resolve from this session's network/allowlist — kept on the lobsters title only, out of highlight consideration).
+- Highlight count: 2/3 slots used — "The State of LLMs 2026" (`practitioner-blogs.md`, top pick) and "Raxis" (`community.md`, second pick). No third pick today — the remaining verified candidate (Grok 5 / River-1-Base) was real but thinner, mostly relayed announcement text rather than a technique; per the workflow, padding to 3 is explicitly not the goal.
+
+**Linear: UNAVAILABLE again this run — 131 calendar days since 2026-08-24 (the prior run's "day 132" label carried the previously-flagged daily-counter drift; this count is the calendar-accurate one, same correction basis as the 12-21 deep-dive note).** Reconnect attempt via calling the server by name was refused again ("Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No review-queue cards created; today's 10 items (2 ⭐) are fully covered in `radar/practitioner-blogs.md`, `radar/youtube.md` and `radar/community.md` and should be backfilled to Linear once reconnected.
+
+**Git housekeeping.** Session started with HEAD detached at `4f847ad` (yesterday's deep-dive commit, the live `origin/main` tip); checked out `main`, fetched, and fast-forwarded to `origin/main` (already at the same commit) before starting — no conflicts, no lost work.
+
+**Push notification: sent.** Two genuinely verified, substantive highlights today (Sebastian Raschka's full-year architecture/training census across 110 models, and a from-scratch PyTorch core rebuild with measured benchmarks) — on top of Linear's review queue still being down (131 days), there is no other place these surface for the owner before the next run.
+
+Commit: `news: radar run 2027-01-01 (+10 items, 2 highlights, Linear unavailable)`.
