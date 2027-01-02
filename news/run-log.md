@@ -14495,3 +14495,29 @@ Totals: 2 confirmed items, 2 highlights, 9 source errors (1 `github-ai` proxy-40
 **Push notification: sent.** Two genuinely verified highlights today (a real-time sync tool built specifically for agent dev workflows with a disclosed benchmark, and a from-scratch GBA game-console SCUMM interpreter built autonomously by Claude over two days) — on top of Linear's review queue still being down (131 days) and a newly-discovered 5-commit push backlog from the last two days' runs, both are material the owner would otherwise only see by opening this repo.
 
 Commit: `news: radar run 2027-01-02 (+2 items, 2 highlights, Linear unavailable)`.
+
+## 2027-01-02 06:0x UTC — daily — ok (+1 item, 1 company fresh, Linear unavailable)
+
+Window since `2027-01-01T04:01:20 UTC` (last successful daily run: 2027-01-01 06:0x UTC; ~26h window, per `fetch_feeds.py`'s own cursor state).
+
+`python3 news/scripts/fetch_feeds.py`: 0 fresh TIER-1 candidates for all 11 companies (microsoft, nvidia, mistral returned clean 304 Not Modified; the rest 0 new entries past their cursors, no TRAP flags this run). Gap-scraped all 11 per their ladder (one fallback attempt each, no loops):
+
+| company | searched | found | fell-back | errors |
+| --- | --- | --- | --- | --- |
+| openai | rss, webfetch | 0 | webfetch (openai.com/news) | Newest confirmed item still Dec 23 (Animating worlds), already captured; 4 Dec 21-22 posts visible (Safety and Alignment / Company / Science categories) correctly fail-closed filtered |
+| anthropic | fetch, webfetch | 0 | webfetch (anthropic.com/news) | Newest post still Dec 21 (all 4 already captured); page shows a bare "January 2, 2027" date label in Announcements with no title/link under it — nothing confirmable |
+| google-deepmind | rss, webfetch | 0 | webfetch (deepmind.google/blog) | TIER-1 rss clean this run (no TRAP false-positive, unlike 2026-12-31/2027-01-01); newest already-known item still Dec 27 (cryptanalysis safeguards), already captured; listing page looked cached but surfaced nothing newer |
+| google-research | rss, webfetch | 0 | webfetch (research.google/blog) | Newest post still Dec 23 (NMR structure elucidation), already captured |
+| microsoft | rss (304), webfetch | 0 | webfetch (microsoft.com/en-us/research/blog) | Newest post still Dec 14 (refusal-behavior model edits), already captured |
+| nvidia | rss (304), webfetch | 0 | webfetch (developer.nvidia.com/blog) | Newest genuine announcement still Dec 18 (Run Any Inference Engine/Dynamo), already captured; 4 Dec 16-17 posts visible are tutorials/roundups reusing existing tools (Fine-Tune Nemotron w/ PyTorch, Torch-TensorRT-RTX, OpenShell/NeMo Relay, Holoscan Finance) — correctly dropped per the "genuine announcements only" rule |
+| xai | jina (401, no JINA_API_KEY), websearch | 0 | websearch | No x.ai/news post confirmable for the window; two WebSearch passes (direct + `site:x.ai/news`) returned only stale/inconsistent cached snapshots (Jul–Oct 2026) |
+| mistral | rss (304), webfetch | 0 | webfetch (mistral.ai/news) | Newest post still Dec 22 (Mistral Discovery), already captured |
+| huggingface | rss, webfetch | 0 | webfetch (huggingface.co/blog) | Newest post still the Dec 30/31 Agentic Resource Discovery/Banyan item (backfilled 2027-01-01), already captured |
+| cursor | rss, webfetch | 0 | webfetch (cursor.com/changelog) | Newest changelog entry still Dec 7 (Multiplayer Agents), already captured |
+| perplexity | jina (401, no JINA_API_KEY), websearch | **1** | websearch | **Backfill:** "Perplexity Guardian 1 Decider for cybersecurity" (Dec 16) — a security-decision model (Qwen4-MoE rebuild of Decider v1.3, 4.5x faster, $0.02/M input tokens, API-only), missed by every run since publish because perplexity.ai is DNS-blocked for direct WebFetch and anonymous Jina 401s without `JINA_API_KEY`; surfaced today via WebSearch (primary hub-blog title + secondary coverage, e.g. cryptobriefing.com). Same-day Hydra item was already captured — this is a second, distinct Dec 16 post. Added to `topics/perplexity.md` under `## 2026-W51`, artifact `artifacts/2026-12-16-perplexity-guardian-1-decider.md` |
+
+Totals: 1 item, 1 company fresh (perplexity — backfill of a standing gap), 0 TRAP false-positives this run, 2 expected Jina 401s (xai/perplexity, no `JINA_API_KEY`), 0 other errors.
+
+**Linear: UNAVAILABLE again this run.** Reconnect attempt via calling the server by name was refused again ("Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No card created for today's 1 new item; owner action needed remains: reconnect via claude.ai Settings → Connectors, and grant the connector to this routine specifically.
+
+Commit: `news: daily run 2027-01-02 (+1 item, 1 company fresh, Linear unavailable)`.
