@@ -14458,3 +14458,40 @@ Totals: 2 items, 2 companies fresh (google-deepmind, huggingface — both backfi
 **Push notification: decision.** One genuinely new, substantive item today (Hugging Face's Agentic Resource Discovery/Banyan — a real protocol + indexed service with a concrete author-reported benchmark) on top of the backfilled Gemini Helium model release, against a Linear review queue still down 132 days — both items are only visible in this repo's files until the owner looks. Combined with this morning's radar push (2 highlights, same standing Linear blockage), a second same-day notification would repeat the Linear point without new information; the two new items are genuinely new content though, so notifying with just those, briefly.
 
 Commit: `news: daily run 2027-01-01 (+2 items, 2 companies fresh, Linear unavailable)`.
+
+## 2027-01-02 05:0x UTC — radar — ok (+2 items, 2 highlights, Linear unavailable)
+
+Window since `2027-01-01T03:04:16 UTC` (fetch_radar.py's own cursor state).
+
+| category | raw candidates | confirmed | errors |
+| --- | --- | --- | --- |
+| lab-engineering | 0 | 0 | - |
+| inference-infra | 0 | 0 | - |
+| oss-ml-systems | 0 | 0 | - |
+| bigtech-eng | 0 | 0 | 1 (`github-ai` — proxy 403, same standing tunnel block on `github.blog`) |
+| research-institutes | 0 | 0 | - |
+| technical-newsletters | 0 | 0 | - |
+| practitioner-blogs | 0 | 0 | 1 (`latent-space` — proxy 403, same standing `latent.space`-redirect tunnel block) |
+| youtube | 0 | 0 | 7 (`yt-ai-engineer`, `yt-gpu-mode`, `yt-karpathy`, `yt-latent-space`, `yt-mlst`, `yt-sentdex`, `yt-umar-jamil` — all HTTP 503; a platform-wide outage, worse than 2027-01-01's partial hit) |
+| community | 12 (pre-dedup, incl. cross-search repeats) | 2 | 1 (`reddit` — HTTP 404, same standing cause as recent runs; skipped, no retry) |
+| mistral-watch | 0 | 0 | - |
+
+Totals: 2 confirmed items, 2 highlights, 9 source errors (1 `github-ai` proxy-403, 1 `latent-space` proxy-403, 7 YouTube 503s, 1 `reddit` 404), 0 companies lost beyond the above.
+
+**Triage detail.**
+
+- **Cross-search dedup (2 stories):** "Show HN: OoOpsie – Out-of-order pipeline simulator" was returned by both `hn-show-ai50` and `hn-show-mcp`; "Show HN: PhotoBomb3D – Print any image and fold it into a 3D cube" was returned by all four saved searches (`ai50`, `rag`, `mcp`, `agents`). Each counted once.
+- **Pass-1 drops (keyword-match false positives, no disclosed AI/ML engineering content, 4 items):** "Show HN: OoOpsie" (197 pts — a CPU out-of-order-pipeline visualizer; its own disclaimer mentions "heavy AI assistance" building the site, which is what matched the `ai50`/`mcp` searches, but the content itself is computer-architecture education, not AI/ML); "Show HN: PhotoBomb3D" (54 pts — a fun photo-to-origami-cube tool; "applied agentic engineering" is marketing language for how it was built, not an AI/ML technique); "Show HN: I typeset 27,000 books to make a new literature archive" (Whimsy.FM, 20 pts — an anti-AI book-archive project, no AI/ML content); "Show HN: I built a local-first typesetting studio, Manicule" (33 pts — a document editor, no AI/ML content). Same pattern as prior days' "Strict"/"VectorRabbit" drops.
+- **Verification (2/5 slots used, both promoted):** "Show HN: Yonder – Fast, real-time code sync over SSH for remote dev boxes" (`calebj0seph/yonder`, 23 pts) — `git clone --depth 1` README: a real-time SSH directory sync tool built explicitly "for developers and agents who work with remote dev boxes," with a bundled coding-agent skill and a disclosed, versioned benchmark against Mutagen/Unison/rsync (median of 5 runs) — substantive, promoted to highlight. "Show HN: mi1gba – Run Monkey Island 1 on a GBA" (`iamjackg/mi1gba`, 24 pts) — `git clone --depth 1` README: a ~12k-line SCUMM interpreter for real GBA hardware, written entirely by Claude over two days including a self-written autoplay/bug-finding test harness, fully reproducible build from user-supplied game files — a genuine agentic-coding capability demonstration with working code, not a screenshot stunt — promoted to highlight.
+- No other candidates cleared pass 1 this run (the `inference`, `quantization` and `trend-llm` HN searches, plus `lobsters`, `hf-daily-papers`, `hf-trending-models/spaces`, `smolai` and `github-trending` all returned 0 fresh today).
+- Highlight count: 2/3 slots used — "Yonder" (`community.md`, top pick) and "mi1gba" (`community.md`, second pick). No third pick — nothing else cleared pass 1, let alone verification; per the workflow, padding to 3 is explicitly not the goal.
+
+**YouTube: all 7 channels 503 this run** — worse than 2027-01-01 (6/7 503, `yt-ai-engineer` came through clean that day). A platform-wide outage affecting the feed endpoint, not a config issue; no fallback ladder for radar sources per the workflow, logged and moved on.
+
+**Linear: UNAVAILABLE again this run — 131 calendar days since 2026-08-24.** Reconnect attempt via calling the server by name was refused again ("Claude Code connected to MCP server Linear again with its existing sign-in and was refused. The user needs to sign in."). No review-queue cards created; today's 2 items (both ⭐) are fully covered in `radar/community.md` and should be backfilled to Linear once reconnected.
+
+**Git housekeeping.** Session started with HEAD detached at `fe36922` (2027-01-01's daily-run commit); local `main` was stale at `be846af` (5 commits behind — the 2026-12-30 cursor fix through 2027-01-01's daily run had never been pushed). Checked out `main`, fast-forwarded to `fe36922`, and pushed — `origin/main` was 5 commits behind the actual work done in this repo until this run caught it up. No conflicts, no lost work.
+
+**Push notification: sent.** Two genuinely verified highlights today (a real-time sync tool built specifically for agent dev workflows with a disclosed benchmark, and a from-scratch GBA game-console SCUMM interpreter built autonomously by Claude over two days) — on top of Linear's review queue still being down (131 days) and a newly-discovered 5-commit push backlog from the last two days' runs, both are material the owner would otherwise only see by opening this repo.
+
+Commit: `news: radar run 2027-01-02 (+2 items, 2 highlights, Linear unavailable)`.
